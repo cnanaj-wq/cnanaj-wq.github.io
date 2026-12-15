@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Veloriax Assurance Labs · Cédric NANA</title>
+<meta name="description" content="Pourquoi le ratio sinistres / primes dérive-t-il, et que lancer lundi ? Un écart de 813 800 € localisé, trois modèles et cinq actions chiffrées en fourchette.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/veloriax-assurance.html">
+<meta property="og:title" content="Veloriax Assurance Labs · Cédric NANA">
+<meta property="og:description" content="Pourquoi le ratio sinistres / primes dérive-t-il, et que lancer lundi ? Un écart de 813 800 € localisé, trois modèles et cinq actions chiffrées en fourchette.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/veloriax-assurance.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>Veloriax Assurance Labs</h1>
+    <p class="d-q">Pourquoi le ratio sinistres / primes dérive-t-il, et que lancer lundi ?</p>
+    <p class="d-a">Un écart de 813 800 € localisé, trois modèles et cinq actions chiffrées en fourchette.</p>
+    <p class="d-tags"><span class="tag">Qlik Sense</span><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Serveur MCP</span><span class="tag">LLM local</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/veloriax-assurance-labs/" rel="noopener">Essayer la démo en ligne <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/veloriax-assurance-labs" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>S/P 2026 pour une cible de 68 %</dt><dd>70,6 %</dd></div>
+      <div><dt>de charge au-delà de la cible</dt><dd>813 800 €</dd></div>
+      <div><dt>KPI gouvernés</dt><dd>12</dd></div>
+      <div><dt>scénarios simulés par action</dt><dd>5 000</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/veloriax-assurance.jpg" alt="La synthèse : où se forme l'écart à la cible, par région et par garantie." width="1280" height="800" decoding="async">
+      <figcaption>La synthèse : où se forme l'écart à la cible, par région et par garantie.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Une direction technique IARD (habitation et garantie loyers impayés) voit son ratio sinistres / primes dériver. Le tableau de bord dit combien ; il ne dit ni pourquoi, ni ce qui va arriver, ni quoi faire.</p></section>
+      <section><h2>Données</h2><p>Données synthétiques : 12 000 contrats, 418 863 mouvements, 31,8 M€ de primes. Aucun chiffre ne provient d'un assureur réel.</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Fiabiliser : 12 KPI gouvernés (définition, règle, propriétaire) et 8 contrôles de chargement bloquants dans Qlik Sense.</li><li>Comprendre : 12 volets métier ; les dégâts des eaux pèsent 39,8 % de la charge.</li><li>Anticiper : 3 modèles Python validés sur une période jamais vue (dégâts des eaux à 10 mois, coût final d'un sinistre, premier impayé à 90 jours).</li><li>Agir : 5 actions chiffrées en fourchette sur 5 000 tirages, un responsable pour chacune.</li><li>Demander : un copilote en lecture seule qui cite ses sources ; une réponse contenant un nombre absent des sources est rejetée.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>Auvergne-Rhône-Alpes (441 760 €), Occitanie et Provence-Alpes-Côte d'Azur concentrent l'écart.</li><li>963 contrats à risque élevé de dégât des eaux sans détecteur ; 455 recours non encaissés (588 047 €).</li><li>Sur le prochain trimestre, S/P médian de 72,4 % avec le plan contre 73,4 % sans ; le plan fait mieux dans 94 % des scénarios.</li><li>Ajuster les provisions dégrade le S/P à court terme (− 2,08 points) mais évite une mauvaise surprise à la clôture : l'arbitrage est affiché.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>La cible de 68 % ne se rejoint pas en un trimestre, et je préfère l'écrire. Les modèles battent une règle simple sans être spectaculaires (AUC 0,64 contre 0,57) : leur valeur tient dans les listes de dossiers qu'ils produisent. La règle que je garde pour l'IA : les chiffres sont calculés, jamais rédigés.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="migration-spotfire-qlik.html"><span class="muted">Projet suivant</span><span class="next-title">Migration Spotfire vers Qlik Sense</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>

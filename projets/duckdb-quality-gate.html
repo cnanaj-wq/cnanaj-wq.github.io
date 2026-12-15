@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DuckDB Quality Gate · Cédric NANA</title>
+<meta name="description" content="Peut-on bloquer des KPI financiers faux sans ralentir la chaîne ? Quatre contrôles SQL pour 2,8 secondes de plus sur 9,6 millions de lignes.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/duckdb-quality-gate.html">
+<meta property="og:title" content="DuckDB Quality Gate · Cédric NANA">
+<meta property="og:description" content="Peut-on bloquer des KPI financiers faux sans ralentir la chaîne ? Quatre contrôles SQL pour 2,8 secondes de plus sur 9,6 millions de lignes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/duckdb-quality-gate.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>DuckDB Quality Gate</h1>
+    <p class="d-q">Peut-on bloquer des KPI financiers faux sans ralentir la chaîne ?</p>
+    <p class="d-a">Quatre contrôles SQL pour 2,8 secondes de plus sur 9,6 millions de lignes.</p>
+    <p class="d-tags"><span class="tag">DuckDB</span><span class="tag">SQL</span><span class="tag">Apache Airflow</span><span class="tag">PostgreSQL</span><span class="tag">Python</span></p>
+    <div class="actions">
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/duckdb-quality-gate" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>magasins dans 18 pays</dt><dd>450</dd></div>
+      <div><dt>de lignes testées</dt><dd>9,6 M</dd></div>
+      <div><dt>contrôles SQL automatiques</dt><dd>4</dd></div>
+      <div><dt>sur le plus gros volume</dt><dd>+2,8 s</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/duckdb-quality-gate.jpg" alt="Le déroulé de la porte qualité, avant la publication des KPI." width="1280" height="800" decoding="async">
+      <figcaption>Le déroulé de la porte qualité, avant la publication des KPI.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Un réseau fictif de 450 magasins, dans 18 pays et 14 devises, envoie chaque jour ses ventes et ses rapports de clôture. Fichier manquant, fichier en double, écart entre ventes et clôture : un pipeline entièrement vert peut produire des KPI faux.</p></section>
+      <section><h2>Données</h2><p>Un générateur déterministe : 450 magasins, 18 pays, 14 devises, jusqu'à 9 560 242 lignes par jour. Les mesures sont réelles et dépendent du poste.</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Charger les fichiers du jour en couches bronze, silver et gold.</li><li>Exécuter quatre contrôles SQL dans DuckDB avant publication : complétude, unicité, cohérence ventes et clôture, KPI.</li><li>Bloquer la publication si un contrôle bloquant échoue ; la dernière version validée reste en ligne.</li><li>Orchestrer avec Airflow et rejouer la journée une fois la source corrigée.</li><li>Mesurer le coût des contrôles selon le volume et comparer DuckDB à PostgreSQL.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>Sans contrôle, le fichier manquant d'un magasin déplace le CA France de − 3,2 % et un fichier en double celui des États-Unis de + 3,7 %, sans qu'aucun job échoue.</li><li>Sur 9 560 242 lignes : 27,6 s sans contrôles, 30,4 s avec (médiane de 3 exécutions).</li><li>Les contrôles seuls prennent 3,3 s.</li><li>7 tests automatisés.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>La réussite technique d'un pipeline ne garantit pas la fiabilité des KPI. Trois secondes de plus suffisent pour ne pas publier les anomalies testées ; d'autres anomalies demanderaient d'autres contrôles.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="mistral-conversion.html"><span class="muted">Projet suivant</span><span class="next-title">Conversion d'expressions vérifiée</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>

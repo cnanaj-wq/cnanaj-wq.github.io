@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Brief BI dans Telegram · Cédric NANA</title>
+<meta name="description" content="Un assistant peut-il préparer un brief chiffré sans inventer la cause d'un écart ? Il localise la baisse de marge et nomme les données qui manquent pour l'expliquer.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/brief-bi-telegram.html">
+<meta property="og:title" content="Brief BI dans Telegram · Cédric NANA">
+<meta property="og:description" content="Un assistant peut-il préparer un brief chiffré sans inventer la cause d'un écart ? Il localise la baisse de marge et nomme les données qui manquent pour l'expliquer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/brief-bi-telegram.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>Brief BI dans Telegram</h1>
+    <p class="d-q">Un assistant peut-il préparer un brief chiffré sans inventer la cause d'un écart ?</p>
+    <p class="d-a">Il localise la baisse de marge et nomme les données qui manquent pour l'expliquer.</p>
+    <p class="d-tags"><span class="tag">Hermes Agent</span><span class="tag">Telegram</span><span class="tag">Ubuntu</span><span class="tag">systemd</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/hermes-brief-bi/" rel="noopener">Essayer la démo en ligne <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/hermes-brief-bi" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>de chiffre d'affaires</dt><dd>+8,1 %</dd></div>
+      <div><dt>de marge brute</dt><dd>− 2,3 %</dd></div>
+      <div><dt>tests métier</dt><dd>5</dd></div>
+      <div><dt>seul utilisateur autorisé</dt><dd>1</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/hermes-brief-bi.jpg" alt="La version web du lab : le brief, l'exploration et les cinq tests." width="1280" height="800" decoding="async">
+      <figcaption>La version web du lab : le brief, l'exploration et les cinq tests.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Une réunion commerciale commence dans cinq minutes. Le chiffre d'affaires monte : tout va bien ? Pas forcément. L'objectif : envoyer une capture de tableau de bord depuis son téléphone et recevoir un brief chiffré, avec les bonnes questions à poser au responsable commercial.</p></section>
+      <section><h2>Données</h2><p>Deux jeux fictifs. Dans le jeu de démonstration, le CA du réseau progresse de 8,1 % (390 000 € → 421 500 €) mais la marge brute recule de 2,3 % (156 600 € → 152 985 €).</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Héberger : VPS Ubuntu 24.04, compte de service sans droits d'administration.</li><li>Installer Hermes Agent avec le script officiel, relu avant exécution.</li><li>Connecter un bot Telegram limité à un seul identifiant, sans port web entrant.</li><li>Analyser une capture : brief chiffré, faits séparés des hypothèses.</li><li>Explorer les données dans une mini-application ouverte depuis le bot.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>Trois constats chiffrés, un magasin prioritaire et trois questions au responsable, depuis un téléphone.</li><li>Tous les montants se recalculent à partir de la capture ; l'erreur volontaire de 10 000 € est repérée.</li><li>La baisse est localisée (Lyon, puis deux produits) sans cause inventée.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>Imposer de séparer les faits des hypothèses change la qualité d'un brief. Cinq essais sur deux jeux fictifs ne valent pas une validation générale, et l'installation n'est pas prête pour la production : je l'écris dans le projet.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="finance-check.html"><span class="muted">Projet suivant</span><span class="next-title">Finance Check</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>

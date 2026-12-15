@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Qlik Cloud orchestré par Airflow · Cédric NANA</title>
+<meta name="description" content="Comment refuser de publier un chiffre faux quand tous les rechargements sont verts ? Une porte qualité avant la couche finale : un lot livré deux fois est bloqué.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/qlik-airflow.html">
+<meta property="og:title" content="Qlik Cloud orchestré par Airflow · Cédric NANA">
+<meta property="og:description" content="Comment refuser de publier un chiffre faux quand tous les rechargements sont verts ? Une porte qualité avant la couche finale : un lot livré deux fois est bloqué.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/qlik-airflow.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>Qlik Cloud orchestré par Airflow</h1>
+    <p class="d-q">Comment refuser de publier un chiffre faux quand tous les rechargements sont verts ?</p>
+    <p class="d-a">Une porte qualité avant la couche finale : un lot livré deux fois est bloqué.</p>
+    <p class="d-tags"><span class="tag">Apache Airflow</span><span class="tag">Qlik Cloud</span><span class="tag">API REST</span><span class="tag">PostgreSQL</span><span class="tag">GitHub Actions</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/qlik-airflow-lab/workflow.html" rel="noopener">Voir le schéma interactif <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/qlik-airflow-lab" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>lignes de bout en bout</dt><dd>18 189</dd></div>
+      <div><dt>de CA du jour détecté sur un lot en double</dt><dd>+53 %</dd></div>
+      <div><dt>pour clore l'incident qualité</dt><dd>5 min 26 s</dd></div>
+      <div><dt>de reprise automatique après une panne</dt><dd>2 min 42 s</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/qlik-airflow.jpg" alt="Le schéma interactif de la chaîne : nominal, vert mais faux, reprise." width="1280" height="800" decoding="async">
+      <figcaption>Le schéma interactif de la chaîne : nominal, vert mais faux, reprise.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Chez un client Qlik, l'ordonnanceur (Control-M, OpCon, VTOM) sait dire si un rechargement a planté. Il ne sait pas dire si le chiffre d'affaires publié est juste. Un lot livré deux fois donne un rechargement réussi, un tableau de bord frais et un CA faux le lundi matin en comité de direction.</p></section>
+      <section><h2>Données</h2><p>Un ERP source simulé par un générateur déterministe. Le tenant Qlik Cloud, l'API REST, Airflow 3.4 et PostgreSQL sont réels : les incidents sont simulés, leurs effets dans Qlik sont réels.</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Airflow dépose les fichiers dans Qlik Cloud et déclenche les rechargements par l'API.</li><li>Il suit chaque rechargement toutes les 15 secondes, sans bloquer de worker.</li><li>Une porte qualité contrôle les données avant la couche finale : écrire, auditer, puis publier.</li><li>En cas d'écart, la couche finale n'est pas publiée et un mail qualité part.</li><li>Les scripts Qlik sont déployés depuis GitHub Actions.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>Nominal : 18 189 lignes de bout en bout, 4 contrôles conformes, environ une minute.</li><li>Lot livré deux fois : tous les rechargements réussis, CA total + 0,69 %, CA du jour + 53 %. Porte rouge, rien n'est publié.</li><li>Reprise qualité : porte verte, couche finale republiée, incident clos en 5 min 26 s.</li><li>Panne passagère : 2 nouveaux essais automatiques, rétabli en 2 min 42 s sans intervention.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>L'écart sur le total détecte le problème ; l'écart sur la journée montre son ampleur réelle et désigne le lot en cause. Un statut technique vert ne dit rien de la justesse d'un chiffre.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="duckdb-quality-gate.html"><span class="muted">Projet suivant</span><span class="next-title">DuckDB Quality Gate</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Migration Spotfire vers Qlik Sense · Cédric NANA</title>
+<meta name="description" content="Que peut-on automatiser dans une migration BI, et comment le prouver ? 611 valeurs sur 611 conformes après contrôle SQL et correction.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/migration-spotfire-qlik.html">
+<meta property="og:title" content="Migration Spotfire vers Qlik Sense · Cédric NANA">
+<meta property="og:description" content="Que peut-on automatiser dans une migration BI, et comment le prouver ? 611 valeurs sur 611 conformes après contrôle SQL et correction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/migration-spotfire-qlik.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>Migration Spotfire vers Qlik Sense</h1>
+    <p class="d-q">Que peut-on automatiser dans une migration BI, et comment le prouver ?</p>
+    <p class="d-a">611 valeurs sur 611 conformes après contrôle SQL et correction.</p>
+    <p class="d-tags"><span class="tag">Spotfire</span><span class="tag">Qlik Sense Cloud</span><span class="tag">Python</span><span class="tag">IronPython</span><span class="tag">SQL</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/migration-spotfire-qlik-sense/" rel="noopener">Voir le site du projet <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/migration-spotfire-qlik-sense" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>lignes de données fictives</dt><dd>14 892</dd></div>
+      <div><dt>formules converties</dt><dd>103 / 103</dd></div>
+      <div><dt>objets générés</dt><dd>39 / 41</dd></div>
+      <div><dt>valeurs conformes après correction</dt><dd>611 / 611</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/migration-spotfire-qlik.jpg" alt="Le site du projet : deux approches de migration, et leurs résultats contrôlés." width="1280" height="800" decoding="async">
+      <figcaption>Le site du projet : deux approches de migration, et leurs résultats contrôlés.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Orvane Distribution, entreprise fictive, migre son tableau de bord de contrôle de gestion de Spotfire vers Qlik Sense Cloud : synthèse de direction, chiffre d'affaires et marge, agences, écarts budgétaires, BFR et trésorerie.</p></section>
+      <section><h2>Données</h2><p>14 892 lignes de données fictives réparties dans neuf tables CSV.</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Lab 01, à la main : adaptation du modèle, réécriture des expressions, reconstruction des feuilles, sécurité par région.</li><li>Comparaison des indicateurs entre Spotfire et Qlik Sense.</li><li>Lab 02, par scripts : extraction des composants Spotfire et conversion des expressions par règles.</li><li>Reconstruction des objets par les API Qlik Sense.</li><li>Contrôle de toutes les valeurs en SQL, puis correction des écarts détectés.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>Lab 01 : 5 feuilles migrées, 11 indicateurs sur 11 identiques entre les deux outils.</li><li>Lab 02 : 103 formules sur 103 converties, 39 objets sur 41 générés.</li><li>Premier contrôle SQL : 518 valeurs sur 611 conformes ; une erreur de conversion touchait neuf indicateurs.</li><li>Après correction : 611 sur 611, avec un écart toléré de 0,005 par valeur.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>Automatiser une migration ne suffit pas : il faut aussi vérifier ce qu'elle produit. Sans le contrôle SQL, l'erreur de conversion sur neuf indicateurs serait passée inaperçue.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="qlik-airflow.html"><span class="muted">Projet suivant</span><span class="next-title">Qlik Cloud orchestré par Airflow</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>

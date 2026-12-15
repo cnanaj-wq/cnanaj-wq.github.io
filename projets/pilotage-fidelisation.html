@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pilotage de la fidélisation · Cédric NANA</title>
+<meta name="description" content="Quels clients vont résilier, et qui appeler en premier ? 1 039 clients à risque élevé classés, avec une action proposée pour chacun.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/pilotage-fidelisation.html">
+<meta property="og:title" content="Pilotage de la fidélisation · Cédric NANA">
+<meta property="og:description" content="Quels clients vont résilier, et qui appeler en premier ? 1 039 clients à risque élevé classés, avec une action proposée pour chacun.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/pilotage-fidelisation.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>Pilotage de la fidélisation</h1>
+    <p class="d-q">Quels clients vont résilier, et qui appeler en premier ?</p>
+    <p class="d-a">1 039 clients à risque élevé classés, avec une action proposée pour chacun.</p>
+    <p class="d-tags"><span class="tag">Dataiku</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span><span class="tag">Qlik Sense</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/pilotage-fidelisation/" rel="noopener">Essayer la démo en ligne <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/pilotage-fidelisation" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>clients analysés</dt><dd>7 043</dd></div>
+      <div><dt>AUC du modèle retenu</dt><dd>0,860</dd></div>
+      <div><dt>des départs touchés en appelant un tiers des clients</dt><dd>75,7 %</dd></div>
+      <div><dt>valeurs identiques entre Power BI et Qlik Sense</dt><dd>21 / 21</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/pilotage-fidelisation.jpg" alt="Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense." width="1280" height="800" decoding="async">
+      <figcaption>Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Dans un abonnement, la résiliation arrive presque toujours comme une surprise. Un tableau de bord classique constate les départs du mois dernier ; il ne dit pas qui contacter. La direction commerciale pose trois questions : qui risque de partir, combien de revenu est en jeu, qui appeler en priorité et avec quelle action.</p></section>
+      <section><h2>Données</h2><p>Le jeu public Telco Customer Churn : 7 043 clients d'un opérateur télécom, dont 1 869 ont résilié (26,5 %). Côté BI, les codes clients sont pseudonymisés et ni le genre ni l'âge ne sont exposés.</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Fiabiliser : règles de gestion RG01 à RG10 écrites dans Dataiku, aucun doublon, 11 nouveaux clients conservés au lieu d'être supprimés.</li><li>Comprendre : six indicateurs métier, dont l'ancienneté, le nombre de services, la hausse de facture et le contrat sans engagement.</li><li>Prédire : un score de risque par client. Régression logistique retenue pour sa lisibilité (AUC 0,860 sur 1 394 clients test).</li><li>Prioriser : segments élevé (≥ 60 %), moyen et faible, publiés dans une table PostgreSQL pseudonymisée.</li><li>Agir : une action suggérée par client dans Power BI et Qlik Sense, recalcul chaque lundi avec contrôles qualité bloquants.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>1 039 clients actifs à risque élevé, classés, chacun avec une action proposée.</li><li>79 828 $ de revenu mensuel exposé, soit 25,2 % du revenu des clients actifs.</li><li>Sur les clients test, appeler environ un tiers des clients aurait touché 75,7 % des départs.</li><li>Un client sans engagement part 15 fois plus souvent qu'un client engagé deux ans (42,7 % contre 2,8 %).</li><li>Power BI et Qlik Sense affichent les mêmes valeurs, contrôlées contre la base : 21 comparées, 21 identiques.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>Un score seul ne change rien : ce qui sert l'équipe, c'est la liste des clients classés et l'action associée. J'ai aussi choisi de montrer un biais plutôt que de le cacher : l'écart de ciblage sur les seniors (ratio 0,48) est affiché pour que le métier arbitre. Le revenu exposé reste un ordre de grandeur ; l'effet réel des actions se mesure face à un groupe témoin.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="veloriax-assurance.html"><span class="muted">Projet suivant</span><span class="next-title">Veloriax Assurance Labs</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Conversion d'expressions vérifiée · Cédric NANA</title>
+<meta name="description" content="Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ? 1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/mistral-conversion.html">
+<meta property="og:title" content="Conversion d'expressions vérifiée · Cédric NANA">
+<meta property="og:description" content="Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ? 1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/mistral-conversion.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html">Cédric NANA</a>
+    <nav aria-label="Sections">
+      <a href="../index.html#projets">Projets</a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
+    <h1>Conversion d'expressions vérifiée</h1>
+    <p class="d-q">Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ?</p>
+    <p class="d-a">1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.</p>
+    <p class="d-tags"><span class="tag">Python</span><span class="tag">API Mistral</span><span class="tag">Qlik Sense Cloud</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/mistral-ai/" rel="noopener">Voir le site du projet <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/mistral-ai" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt>expressions de difficulté croissante</dt><dd>5</dd></div>
+      <div><dt>lignes de données</dt><dd>10 352</dd></div>
+      <div><dt>conversions conformes sur 5</dt><dd>1 → 5</dd></div>
+      <div><dt>demandes au total</dt><dd>11</dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/mistral-conversion.jpg" alt="Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict." width="1280" height="800" decoding="async">
+      <figcaption>Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict.</figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2>Contexte</h2><p>Migrer un tableau de bord de Spotfire vers Qlik Sense oblige à réécrire chaque expression : les deux outils ne filtrent pas les données de la même façon. La question : un modèle de langage peut-il faire cette réécriture, et peut-on le vérifier sans le croire sur parole ?</p></section>
+      <section><h2>Données</h2><p>Les données fictives d'Orvane Distribution, reprises du projet de migration : 3 tables, 10 352 lignes, 5 expressions.</p></section>
+      <section><h2>Démarche</h2><ol class="steps"><li>Un script recalcule chaque valeur attendue depuis les données, sans Qlik ni Mistral.</li><li>Mistral reçoit l'expression Spotfire et le modèle Qlik, avec les champs renommés.</li><li>Chaque réponse est exécutée dans Qlik Sense Cloud et comparée à la valeur attendue.</li><li>Si elle n'est pas conforme, Mistral reçoit sa réponse et le retour de Qlik, sans la valeur attendue.</li><li>Après deux corrections sans succès, l'expert BI réécrit l'expression à la main.</li></ol></section>
+      <section><h2>Résultats</h2><ul class="results"><li>Premier essai : 1 expression conforme sur 5. Les quatre échecs ont la même cause, une règle de syntaxe des analyses d'ensembles.</li><li>Avec le retour de Qlik Sense : 5 sur 5, en 11 demandes au total.</li><li>Mistral n'a pas trouvé la règle : il l'a contournée en listant les valeurs une à une.</li></ul></section>
+      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>Une conversion peut ressembler à du Qlik correct, se lire très bien et ne rien calculer. C'est la boucle convertir, exécuter, corriger qui fait passer de 1 à 5 sur 5, pas la conversion seule. Cinq expressions ne suffisent pas pour conclure sur un tableau de bord entier.</p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant">
+      <a href="lab-sales-analysis.html"><span class="muted">Projet suivant</span><span class="next-title">Ventes d'un réseau multi-pays</span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Parlons de votre prochain projet data.</h2>
+      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+</footer>
+</body>
+</html>
