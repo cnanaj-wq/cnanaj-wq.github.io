@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
 <title>Pilotage de la fidélisation · Cédric NANA</title>
 <meta name="description" content="Quels clients vont résilier, et qui appeler en premier ? 1 039 clients à risque élevé classés, avec une action proposée pour chacun.">
 <link rel="canonical" href="https://cnanaj-wq.github.io/projets/pilotage-fidelisation.html">
@@ -13,21 +14,28 @@
 <meta property="og:url" content="https://cnanaj-wq.github.io/projets/pilotage-fidelisation.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/js/prefs.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
 <script src="../assets/vendor/motion.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+<body data-title-fr="Pilotage de la fidélisation · Cédric NANA" data-title-en="Customer retention steering · Cédric NANA">
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../index.html">Cédric NANA</a>
-    <nav aria-label="Sections">
-      <a href="../index.html#projets">Projets</a>
+    <a class="brand" href="../index.html" aria-label="Cédric NANA, accueil" data-i18n-attr="aria-label" data-fr="Cédric NANA, accueil" data-en="Cédric NANA, home"><span lang="fr">Du besoin métier au produit Data</span><span lang="en">From business need to data product</span></a>
+    <nav aria-label="Sections" data-i18n-attr="aria-label" data-fr="Sections" data-en="Sections">
+      <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
       <a href="../index.html#mvp">MVP</a>
-      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></a>
       <a href="../index.html#contact">Contact</a>
-      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)" data-i18n-attr="aria-label" data-fr="Télécharger le CV (PDF)" data-en="Download the CV (PDF, in French)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Mode sombre" data-i18n-attr="aria-label" data-fr="Mode sombre" data-en="Dark mode"><svg class="i-moon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z"/></svg><svg class="i-sun" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
+      <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label" data-fr="Langue" data-en="Language">
+        <button type="button" data-set-lang="fr" aria-pressed="true" aria-label="Français" data-i18n-attr="aria-label" data-fr="Français" data-en="French">FR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Anglais" data-i18n-attr="aria-label" data-fr="Anglais" data-en="English">EN</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -35,36 +43,36 @@
 
 <article class="detail">
   <div class="wrap detail-head">
-    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
-    <h1>Pilotage de la fidélisation</h1>
-    <p class="d-q">Quels clients vont résilier, et qui appeler en premier ?</p>
-    <p class="d-a">1 039 clients à risque élevé classés, avec une action proposée pour chacun.</p>
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <h1><span lang="fr">Pilotage de la fidélisation</span><span lang="en">Customer retention steering</span></h1>
+    <p class="d-q"><span lang="fr">Quels clients vont résilier, et qui appeler en premier ?</span><span lang="en">Which customers will cancel, and who should we call first?</span></p>
+    <p class="d-a"><span lang="fr">1 039 clients à risque élevé classés, avec une action proposée pour chacun.</span><span lang="en">1,039 high-risk customers ranked, each with a suggested action.</span></p>
     <p class="d-tags"><span class="tag">Dataiku</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span><span class="tag">Qlik Sense</span></p>
     <div class="actions">
-        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/pilotage-fidelisation/" rel="noopener">Essayer la démo en ligne <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
-        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/pilotage-fidelisation" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/pilotage-fidelisation/" rel="noopener"><span lang="fr">Essayer la démo en ligne</span><span lang="en">Try the live demo</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/pilotage-fidelisation" rel="noopener"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
     </div>
   </div>
   <div class="wrap">
     <dl class="figures">
-      <div><dt>clients analysés</dt><dd>7 043</dd></div>
-      <div><dt>AUC du modèle retenu</dt><dd>0,860</dd></div>
-      <div><dt>des départs touchés en appelant un tiers des clients</dt><dd>75,7 %</dd></div>
-      <div><dt>valeurs identiques entre Power BI et Qlik Sense</dt><dd>21 / 21</dd></div>
+      <div><dt><span lang="fr">clients analysés</span><span lang="en">customers analysed</span></dt><dd><span lang="fr">7 043</span><span lang="en">7,043</span></dd></div>
+      <div><dt><span lang="fr">AUC du modèle retenu</span><span lang="en">AUC of the selected model</span></dt><dd><span lang="fr">0,860</span><span lang="en">0.860</span></dd></div>
+      <div><dt><span lang="fr">des départs touchés en appelant un tiers des clients</span><span lang="en">of churners reached by calling a third of customers</span></dt><dd><span lang="fr">75,7 %</span><span lang="en">75.7%</span></dd></div>
+      <div><dt><span lang="fr">valeurs identiques entre Power BI et Qlik Sense</span><span lang="en">identical values between Power BI and Qlik Sense</span></dt><dd>21 / 21</dd></div>
     </dl>
     <figure class="shot">
-      <img src="../assets/img/pilotage-fidelisation.jpg" alt="Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense." width="1280" height="800" decoding="async">
-      <figcaption>Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense.</figcaption>
+      <img src="../assets/img/pilotage-fidelisation.jpg" alt="Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense." data-i18n-attr="alt" data-fr="Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense." data-en="The online dashboard: same data and same rules as the Power BI and Qlik Sense reports." width="1280" height="800" decoding="async">
+      <figcaption><span lang="fr">Le dashboard en ligne : mêmes données et mêmes règles que les rapports Power BI et Qlik Sense.</span><span lang="en">The online dashboard: same data and same rules as the Power BI and Qlik Sense reports.</span></figcaption>
     </figure>
     <div class="prose">
-      <section><h2>Contexte</h2><p>Dans un abonnement, la résiliation arrive presque toujours comme une surprise. Un tableau de bord classique constate les départs du mois dernier ; il ne dit pas qui contacter. La direction commerciale pose trois questions : qui risque de partir, combien de revenu est en jeu, qui appeler en priorité et avec quelle action.</p></section>
-      <section><h2>Données</h2><p>Le jeu public Telco Customer Churn : 7 043 clients d'un opérateur télécom, dont 1 869 ont résilié (26,5 %). Côté BI, les codes clients sont pseudonymisés et ni le genre ni l'âge ne sont exposés.</p></section>
-      <section><h2>Démarche</h2><ol class="steps"><li>Fiabiliser : règles de gestion RG01 à RG10 écrites dans Dataiku, aucun doublon, 11 nouveaux clients conservés au lieu d'être supprimés.</li><li>Comprendre : six indicateurs métier, dont l'ancienneté, le nombre de services, la hausse de facture et le contrat sans engagement.</li><li>Prédire : un score de risque par client. Régression logistique retenue pour sa lisibilité (AUC 0,860 sur 1 394 clients test).</li><li>Prioriser : segments élevé (≥ 60 %), moyen et faible, publiés dans une table PostgreSQL pseudonymisée.</li><li>Agir : une action suggérée par client dans Power BI et Qlik Sense, recalcul chaque lundi avec contrôles qualité bloquants.</li></ol></section>
-      <section><h2>Résultats</h2><ul class="results"><li>1 039 clients actifs à risque élevé, classés, chacun avec une action proposée.</li><li>79 828 $ de revenu mensuel exposé, soit 25,2 % du revenu des clients actifs.</li><li>Sur les clients test, appeler environ un tiers des clients aurait touché 75,7 % des départs.</li><li>Un client sans engagement part 15 fois plus souvent qu'un client engagé deux ans (42,7 % contre 2,8 %).</li><li>Power BI et Qlik Sense affichent les mêmes valeurs, contrôlées contre la base : 21 comparées, 21 identiques.</li></ul></section>
-      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>Un score seul ne change rien : ce qui sert l'équipe, c'est la liste des clients classés et l'action associée. J'ai aussi choisi de montrer un biais plutôt que de le cacher : l'écart de ciblage sur les seniors (ratio 0,48) est affiché pour que le métier arbitre. Le revenu exposé reste un ordre de grandeur ; l'effet réel des actions se mesure face à un groupe témoin.</p></section>
+      <section><h2><span lang="fr">Contexte</span><span lang="en">Context</span></h2><p><span lang="fr">Dans un abonnement, la résiliation arrive presque toujours comme une surprise. Un tableau de bord classique constate les départs du mois dernier ; il ne dit pas qui contacter. La direction commerciale pose trois questions : qui risque de partir, combien de revenu est en jeu, qui appeler en priorité et avec quelle action.</span><span lang="en">In a subscription business, cancellation almost always comes as a surprise. A classic dashboard reports last month's departures; it doesn't say who to contact. Sales management asks three questions: who is likely to leave, how much revenue is at stake, and who to call first, with which action.</span></p></section>
+      <section><h2><span lang="fr">Données</span><span lang="en">Data</span></h2><p><span lang="fr">Le jeu public Telco Customer Churn : 7 043 clients d'un opérateur télécom, dont 1 869 ont résilié (26,5 %). Côté BI, les codes clients sont pseudonymisés et ni le genre ni l'âge ne sont exposés.</span><span lang="en">The public Telco Customer Churn dataset: 7,043 customers of a telecom operator, 1,869 of whom cancelled (26.5%). On the BI side, customer IDs are pseudonymised and neither gender nor age is exposed.</span></p></section>
+      <section><h2><span lang="fr">Démarche</span><span lang="en">Approach</span></h2><ol class="steps"><li><span lang="fr">Fiabiliser : règles de gestion RG01 à RG10 écrites dans Dataiku, aucun doublon, 11 nouveaux clients conservés au lieu d'être supprimés.</span><span lang="en">Make it reliable: business rules RG01 to RG10 written in Dataiku, no duplicates, 11 new customers kept instead of deleted.</span></li><li><span lang="fr">Comprendre : six indicateurs métier, dont l'ancienneté, le nombre de services, la hausse de facture et le contrat sans engagement.</span><span lang="en">Understand: six business indicators, including tenure, number of services, bill increase and contract without commitment.</span></li><li><span lang="fr">Prédire : un score de risque par client. Régression logistique retenue pour sa lisibilité (AUC 0,860 sur 1 394 clients test).</span><span lang="en">Predict: a risk score per customer. Logistic regression chosen for readability (AUC 0.860 on 1,394 test customers).</span></li><li><span lang="fr">Prioriser : segments élevé (≥ 60 %), moyen et faible, publiés dans une table PostgreSQL pseudonymisée.</span><span lang="en">Prioritise: high (≥ 60%), medium and low segments, published in a pseudonymised PostgreSQL table.</span></li><li><span lang="fr">Agir : une action suggérée par client dans Power BI et Qlik Sense, recalcul chaque lundi avec contrôles qualité bloquants.</span><span lang="en">Act: a suggested action per customer in Power BI and Qlik Sense, recomputed every Monday with blocking quality checks.</span></li></ol></section>
+      <section><h2><span lang="fr">Résultats</span><span lang="en">Results</span></h2><ul class="results"><li><span lang="fr">1 039 clients actifs à risque élevé, classés, chacun avec une action proposée.</span><span lang="en">1,039 active high-risk customers, ranked, each with a suggested action.</span></li><li><span lang="fr">79 828 $ de revenu mensuel exposé, soit 25,2 % du revenu des clients actifs.</span><span lang="en">$79,828 of monthly revenue exposed, i.e. 25.2% of active customers' revenue.</span></li><li><span lang="fr">Sur les clients test, appeler environ un tiers des clients aurait touché 75,7 % des départs.</span><span lang="en">On test customers, calling about a third of customers would have reached 75.7% of churners.</span></li><li><span lang="fr">Un client sans engagement part 15 fois plus souvent qu'un client engagé deux ans (42,7 % contre 2,8 %).</span><span lang="en">A customer without commitment leaves 15 times more often than one on a two-year contract (42.7% vs 2.8%).</span></li><li><span lang="fr">Power BI et Qlik Sense affichent les mêmes valeurs, contrôlées contre la base : 21 comparées, 21 identiques.</span><span lang="en">Power BI and Qlik Sense show the same values, checked against the database: 21 compared, 21 identical.</span></li></ul></section>
+      <section class="takeaway"><h2><span lang="fr">Ce que j'en retiens</span><span lang="en">What I take away</span></h2><p><span lang="fr">Un score seul ne change rien : ce qui sert l'équipe, c'est la liste des clients classés et l'action associée. J'ai aussi choisi de montrer un biais plutôt que de le cacher : l'écart de ciblage sur les seniors (ratio 0,48) est affiché pour que le métier arbitre. Le revenu exposé reste un ordre de grandeur ; l'effet réel des actions se mesure face à un groupe témoin.</span><span lang="en">A score alone changes nothing: what helps the team is the ranked customer list and the action that goes with it. I also chose to show a bias rather than hide it: the targeting gap for seniors (ratio 0.48) is displayed so the business can decide. Exposed revenue remains an order of magnitude; the real effect of the actions is measured against a control group.</span></p></section>
     </div>
-    <nav class="next" aria-label="Projet suivant">
-      <a href="veloriax-assurance.html"><span class="muted">Projet suivant</span><span class="next-title">Veloriax Assurance Labs</span></a>
+    <nav class="next" aria-label="Projet suivant" data-i18n-attr="aria-label" data-fr="Projet suivant" data-en="Next project">
+      <a href="veloriax-assurance.html"><span class="muted"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></span><span class="next-title"><span lang="fr">Veloriax Assurance Labs</span><span lang="en">Veloriax Insurance Labs</span></span></a>
     </nav>
   </div>
 </article>
@@ -72,16 +80,16 @@
 <footer class="foot" id="contact">
   <div class="wrap foot-in">
     <div>
-      <h2>Parlons de votre prochain projet data.</h2>
-      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+      <h2><span lang="fr">Parlons de votre prochain projet data.</span><span lang="en">Let's talk about your next data project.</span></h2>
+      <p><span lang="fr">Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</span><span lang="en">BI migration, Qlik Sense platform, reliable published figures: I am available as a freelancer, hybrid or remote from the Paris region.</span></p>
     </div>
     <ul class="contact-list">
       <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
       <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
-      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download><span lang="fr">Télécharger le CV (PDF)</span><span lang="en">Download the CV (PDF, in French)</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
     </ul>
   </div>
-  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+  <div class="wrap foot-note"><p><span lang="fr">Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience : la langue et le thème choisis restent dans votre navigateur.</span><span lang="en">The demos use fictitious or public data. No cookies, no analytics: the language and theme you choose stay in your browser.</span></p></div>
 </footer>
 </body>
 </html>

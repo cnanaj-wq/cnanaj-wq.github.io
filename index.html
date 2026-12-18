@@ -1,33 +1,42 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Cédric NANA · Expert Qlik Sense et lead BI &amp; Data</title>
-<meta name="description" content="Portfolio de Cédric NANA, expert Qlik Sense et lead BI &amp; Data : projets BI, data engineering et qualité des données, avec démos en ligne.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Cédric NANA · Consultant senior BI &amp; Data, expert Qlik Sense</title>
+<meta name="description" content="Portfolio de Cédric NANA, consultant senior BI &amp; Data et expert Qlik Sense : du besoin métier au produit Data, projets BI, data engineering, qualité des données et IA appliquée, avec démos en ligne.">
 <link rel="canonical" href="https://cnanaj-wq.github.io/">
-<meta property="og:title" content="Cédric NANA · Expert Qlik Sense et lead BI &amp; Data">
-<meta property="og:description" content="Portfolio de Cédric NANA, expert Qlik Sense et lead BI &amp; Data : projets BI, data engineering et qualité des données, avec démos en ligne.">
+<meta property="og:title" content="Cédric NANA · Consultant senior BI &amp; Data, expert Qlik Sense">
+<meta property="og:description" content="Portfolio de Cédric NANA, consultant senior BI &amp; Data et expert Qlik Sense : du besoin métier au produit Data, projets BI, data engineering, qualité des données et IA appliquée, avec démos en ligne.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cnanaj-wq.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/prefs.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/vendor/motion.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/scene.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+<body data-title-fr="Cédric NANA · Consultant senior BI &amp; Data, expert Qlik Sense" data-title-en="Cédric NANA · Senior BI &amp; Data consultant, Qlik Sense expert">
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html">Cédric NANA</a>
-    <nav aria-label="Sections">
-      <a href="index.html#projets">Projets</a>
+    <a class="brand" href="index.html" aria-label="Cédric NANA, accueil" data-i18n-attr="aria-label" data-fr="Cédric NANA, accueil" data-en="Cédric NANA, home"><span lang="fr">Du besoin métier au produit Data</span><span lang="en">From business need to data product</span></a>
+    <nav aria-label="Sections" data-i18n-attr="aria-label" data-fr="Sections" data-en="Sections">
+      <a href="index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
       <a href="index.html#mvp">MVP</a>
-      <a href="index.html#competences">Compétences</a>
+      <a href="index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></a>
       <a href="index.html#contact">Contact</a>
-      <a class="btn btn-small" href="assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <a class="btn btn-small" href="assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)" data-i18n-attr="aria-label" data-fr="Télécharger le CV (PDF)" data-en="Download the CV (PDF, in French)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Mode sombre" data-i18n-attr="aria-label" data-fr="Mode sombre" data-en="Dark mode"><svg class="i-moon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z"/></svg><svg class="i-sun" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
+      <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label" data-fr="Langue" data-en="Language">
+        <button type="button" data-set-lang="fr" aria-pressed="true" aria-label="Français" data-i18n-attr="aria-label" data-fr="Français" data-en="French">FR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Anglais" data-i18n-attr="aria-label" data-fr="Anglais" data-en="English">EN</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -37,56 +46,104 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="hero-title">Cédric NANA</h1>
-      <p class="hero-role">Expert Qlik Sense et lead BI &amp; Data, 18&nbsp;ans d'expérience.</p>
-      <p class="hero-lead">Je construis des tableaux de bord et les chaînes de données qui les alimentent. Mon fil rouge&nbsp;: vérifier un chiffre avant qu'il arrive en comité de direction.</p>
+      <p class="hero-role"><span lang="fr">Consultant senior BI &amp; Data | Expert Qlik Sense</span><span lang="en">Senior BI &amp; Data consultant | Qlik Sense expert</span></p>
+      <p class="hero-areas">Analytics Engineering · Data Engineering · Agentic AI</p>
+    </div>
+    <div class="hero-side">
+      <p class="hero-lead"><span lang="fr">Je transforme des problématiques métier en produits Data, de l'expression du besoin à la mise en production.</span><span lang="en">I turn business problems into data products, from requirements to production.</span></p>
+      <p class="hero-text"><span lang="fr">Fort de 18&nbsp;ans d'expérience dans le décisionnel, dont plus de 10&nbsp;ans sur QlikView et Qlik&nbsp;Sense, je conçois des applications analytiques, développe des pipelines de données et automatise les processus de contrôle. J'ai une forte appétence pour l'IA générative et l'IA agentique, et l'envie d'explorer leurs applications dans les environnements Data.</span><span lang="en">With 18&nbsp;years of experience in business intelligence, including 10+&nbsp;years on QlikView and Qlik&nbsp;Sense, I design analytics applications, build data pipelines and automate control processes. I have a strong interest in generative and agentic AI, and a drive to explore how they apply to data environments.</span></p>
+      <p class="hero-text"><span lang="fr">Mon fil rouge : fiabiliser la donnée avant qu'elle ne serve à prendre une décision, qu'elle soit exploitée par un humain ou par une IA.</span><span lang="en">My common thread: making data reliable before it is used to make a decision, whether by a person or by an AI.</span></p>
       <div class="actions">
-        <a class="btn btn-ink" href="#projets">Voir les projets</a>
-        <a class="btn btn-ghost" href="assets/CV_Cedric_NANA.pdf" download><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Télécharger le CV</a>
+        <a class="btn btn-ink" href="#projets"><span lang="fr">Découvrir mes projets</span><span lang="en">Explore my projects</span></a>
+        <a class="btn btn-ghost" href="assets/CV_Cedric_NANA.pdf" download><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span lang="fr">Télécharger mon CV</span><span lang="en">Download my CV</span></a>
       </div>
     </div>
-    
-<figure class="stage is-ko" data-gate="38.3,22.1" data-end="110.3,63.7" data-out="-43.9,82.6">
-  <svg viewBox="78 86 427 285" role="img" aria-labelledby="scene-desc" focusable="false"><g class="iso-slab"><polygon class="f-l" points="100.9,177.2 393.6,346.2 393.6,359.2 100.9,190.2"/><polygon class="f-r" points="393.6,346.2 492.7,289.0 492.7,302.0 393.6,359.2"/><polygon class="f-t" points="200.0,120.0 492.7,289.0 393.6,346.2 100.9,177.2"/></g><g class="iso-sheet"><polygon class="f-l" points="137.0,168.4 186.5,197.0 186.5,200.6 137.0,172.0"/><polygon class="f-r" points="186.5,197.0 240.5,165.8 240.5,169.4 186.5,200.6"/><polygon class="f-t" points="191.0,137.2 240.5,165.8 186.5,197.0 137.0,168.4"/></g><g class="iso-sheet"><polygon class="f-l" points="137.0,161.9 186.5,190.5 186.5,194.1 137.0,165.5"/><polygon class="f-r" points="186.5,190.5 240.5,159.3 240.5,162.9 186.5,194.1"/><polygon class="f-t" points="191.0,130.7 240.5,159.3 186.5,190.5 137.0,161.9"/></g><g class="iso-sheet"><polygon class="f-l" points="137.0,155.4 186.5,184.0 186.5,187.6 137.0,159.0"/><polygon class="f-r" points="186.5,184.0 240.5,152.8 240.5,156.4 186.5,187.6"/><polygon class="f-t" points="191.0,124.2 240.5,152.8 186.5,184.0 137.0,155.4"/></g><g class="iso-packet ok" id="pk1"><polygon class="f-l" points="210.1,171.3 230.4,183.0 230.4,206.4 210.1,194.8"/><polygon class="f-r" points="230.4,183.0 250.7,171.3 250.7,194.8 230.4,206.4"/><polygon class="f-t" points="230.4,159.7 250.7,171.3 230.4,183.0 210.1,171.3"/></g><g class="iso-packet ok" id="pk2"><polygon class="f-l" points="210.1,171.3 230.4,183.0 230.4,206.4 210.1,194.8"/><polygon class="f-r" points="230.4,183.0 250.7,171.3 250.7,194.8 230.4,206.4"/><polygon class="f-t" points="230.4,159.7 250.7,171.3 230.4,183.0 210.1,171.3"/></g><g class="iso-packet ko" id="pk3" transform="translate(-43.9,82.6)"><polygon class="f-l" points="210.1,171.3 230.4,183.0 230.4,206.4 210.1,194.8"/><polygon class="f-r" points="230.4,183.0 250.7,171.3 250.7,194.8 230.4,206.4"/><polygon class="f-t" points="230.4,159.7 250.7,171.3 230.4,183.0 210.1,171.3"/></g><g class="iso-gate"><polygon class="f-l" points="303.6,127.8 314.8,134.3 314.8,212.3 303.6,205.8"/><polygon class="f-r" points="314.8,134.3 326.1,127.8 326.1,205.8 314.8,212.3"/><polygon class="f-t" points="314.8,121.3 326.1,127.8 314.8,134.3 303.6,127.8"/></g><g class="iso-gate"><polygon class="f-l" points="238.3,165.5 249.5,172.0 249.5,250.0 238.3,243.5"/><polygon class="f-r" points="249.5,172.0 260.8,165.5 260.8,243.5 249.5,250.0"/><polygon class="f-t" points="249.5,159.0 260.8,165.5 249.5,172.0 238.3,165.5"/></g><g class="iso-lintel" id="lintel"><polygon class="f-l" points="238.3,153.8 249.5,160.3 249.5,172.0 238.3,165.5"/><polygon class="f-r" points="249.5,160.3 326.1,116.1 326.1,127.8 249.5,172.0"/><polygon class="f-t" points="314.8,109.6 326.1,116.1 249.5,160.3 238.3,153.8"/></g><g class="iso-bar" data-h="1.4"><polygon class="f-l" points="364.4,227.9 386.9,240.9 386.9,277.3 364.4,264.3"/><polygon class="f-r" points="386.9,240.9 409.4,227.9 409.4,264.3 386.9,277.3"/><polygon class="f-t" points="386.9,214.9 409.4,227.9 386.9,240.9 364.4,227.9"/></g><g class="iso-bar" data-h="2.2"><polygon class="f-l" points="398.1,226.6 420.7,239.6 420.7,296.8 398.1,283.8"/><polygon class="f-r" points="420.7,239.6 443.2,226.6 443.2,283.8 420.7,296.8"/><polygon class="f-t" points="420.7,213.6 443.2,226.6 420.7,239.6 398.1,226.6"/></g><g class="iso-bar" data-h="1.8"><polygon class="f-l" points="330.6,237.0 353.1,250.0 353.1,296.8 330.6,283.8"/><polygon class="f-r" points="353.1,250.0 375.6,237.0 375.6,283.8 353.1,296.8"/><polygon class="f-t" points="353.1,224.0 375.6,237.0 353.1,250.0 330.6,237.0"/></g><g class="iso-bar" data-h="2.9"><polygon class="f-l" points="364.4,227.9 386.9,240.9 386.9,316.3 364.4,303.3"/><polygon class="f-r" points="386.9,240.9 409.4,227.9 409.4,303.3 386.9,316.3"/><polygon class="f-t" points="386.9,214.9 409.4,227.9 386.9,240.9 364.4,227.9"/></g><g class="lbl "><rect x="133.5" y="117.1" width="110.4" height="22" rx="11"/><text x="188.7" y="132.6" text-anchor="middle">Fichiers reçus</text></g><g class="lbl lbl-gate"><rect x="246.8" y="98.3" width="70.8" height="22" rx="11"/><text x="282.2" y="113.8" text-anchor="middle">Contrôle</text></g><g class="lbl "><rect x="348.6" y="165.2" width="117.0" height="22" rx="11"/><text x="407.1" y="180.7" text-anchor="middle">Tableau de bord</text></g><g class="lbl lbl-ko" id="ko-tag"><rect x="90.2" y="219.8" width="156.6" height="22" rx="11"/><text x="168.5" y="235.3" text-anchor="middle">Lot en double, arrêté</text></g></svg>
-  <figcaption id="scene-desc" class="sr-only">Illustration : des lots de données passent un contrôle avant d'alimenter un tableau de bord ; un lot en double est arrêté et mis de côté.</figcaption>
-</figure>
   </div>
+  <div class="wrap">
+<figure class="stage3d" id="stage3d" aria-labelledby="scene-title">
+  <figcaption class="scene-bar">
+    <span id="scene-title" class="scene-title"><span lang="fr">Une chaîne de données, du fichier reçu au tableau de bord</span><span lang="en">A data pipeline, from incoming file to dashboard</span></span>
+    <span class="scene-help"><span lang="fr">Faites glisser pour tourner autour de la scène. Clavier : flèches, + et −.</span><span lang="en">Drag to orbit the scene. Keyboard: arrows, + and −.</span></span>
+  </figcaption>
+  <div class="stage-grid">
+    <div class="viewport" id="viewport" tabindex="0" role="img" aria-label="Scène 3D de la chaîne de données. Flèches pour tourner, + et − pour zoomer." data-i18n-attr="aria-label" data-fr="Scène 3D de la chaîne de données. Flèches pour tourner, + et − pour zoomer." data-en="3D scene of the data pipeline. Arrows to rotate, + and − to zoom." style="--yaw:-28deg;--pitch:58deg;--zoom:.5">
+      <div class="world" id="world" data-plan="{&quot;sources&quot;:[{&quot;kind&quot;:&quot;CSV&quot;,&quot;x&quot;:80,&quot;y&quot;:120},{&quot;kind&quot;:&quot;XLSX&quot;,&quot;x&quot;:80,&quot;y&quot;:225},{&quot;kind&quot;:&quot;XML&quot;,&quot;x&quot;:80,&quot;y&quot;:330},{&quot;kind&quot;:&quot;JSON&quot;,&quot;x&quot;:80,&quot;y&quot;:435},{&quot;kind&quot;:&quot;API&quot;,&quot;x&quot;:210,&quot;y&quot;:110},{&quot;kind&quot;:&quot;DB&quot;,&quot;x&quot;:210,&quot;y&quot;:220},{&quot;kind&quot;:&quot;CRM&quot;,&quot;x&quot;:210,&quot;y&quot;:330},{&quot;kind&quot;:&quot;CLOUD&quot;,&quot;x&quot;:210,&quot;y&quot;:440}],&quot;bronze&quot;:{&quot;x&quot;:410,&quot;z&quot;:22},&quot;silver&quot;:{&quot;x&quot;:640,&quot;z&quot;:44},&quot;gate1&quot;:{&quot;x&quot;:768,&quot;z&quot;:44},&quot;gold&quot;:{&quot;x&quot;:880,&quot;z&quot;:66},&quot;gate2&quot;:{&quot;x&quot;:1008,&quot;z&quot;:66},&quot;dash&quot;:{&quot;x&quot;:1100,&quot;y&quot;:280,&quot;z&quot;:12},&quot;laneMin&quot;:170,&quot;laneMax&quot;:390,&quot;bars&quot;:[&quot;files&quot;,&quot;db&quot;,&quot;crm&quot;,&quot;api&quot;,&quot;cloud&quot;]}" style="--W:1240px;--D:560px"><div class="ground"></div><div class="cub src-zone" style="--x:30px;--y:50px;--z:0px;--w:250px;--d:460px;--h:8px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub flat-zone" style="--x:40px;--y:66px;--z:8px;--w:80px;--d:420px;--h:6px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub stack" style="--x:52px;--y:86px;--z:14px;--w:56px;--d:68px;--h:12px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb src" style="--x:80px;--y:120px;--z:26px"><div class="bb-in"><span class="doc doc-csv"><span class="doc-ext">CSV</span></span></div></div><div class="cub stack" style="--x:52px;--y:191px;--z:14px;--w:56px;--d:68px;--h:12px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb src" style="--x:80px;--y:225px;--z:26px"><div class="bb-in"><span class="doc doc-xlsx"><span class="doc-ext">XLSX</span></span></div></div><div class="cub stack" style="--x:52px;--y:296px;--z:14px;--w:56px;--d:68px;--h:12px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb src" style="--x:80px;--y:330px;--z:26px"><div class="bb-in"><span class="doc doc-xml"><span class="doc-ext">XML</span></span></div></div><div class="cub stack" style="--x:52px;--y:401px;--z:14px;--w:56px;--d:68px;--h:12px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb src" style="--x:80px;--y:435px;--z:26px"><div class="bb-in"><span class="doc doc-json"><span class="doc-ext">JSON</span></span></div></div><div class="bb src" style="--x:210px;--y:110px;--z:8px"><div class="bb-in"><span class="src-ico"><span class="api-ico">{ }</span><span class="src-name">API</span></span></div></div><div class="bb src" style="--x:210px;--y:220px;--z:8px"><div class="bb-in"><span class="db"><svg viewBox="0 0 40 48" aria-hidden="true"><ellipse cx="20" cy="8" rx="17" ry="6"/><path d="M3 8v32c0 3.3 7.6 6 17 6s17-2.7 17-6V8"/><path d="M3 19c0 3.3 7.6 6 17 6s17-2.7 17-6M3 30c0 3.3 7.6 6 17 6s17-2.7 17-6" fill="none"/></svg><span class="db-name"><span lang="fr">Base</span><span lang="en">Database</span></span></span></div></div><div class="bb src" style="--x:210px;--y:330px;--z:8px"><div class="bb-in"><span class="src-ico"><svg viewBox="0 0 40 40" class="crm-ico" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="4"/><circle cx="15" cy="18" r="5"/><path d="M7 30c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5M25 15h8M25 21h8" fill="none"/></svg><span class="src-name">CRM</span></span></div></div><div class="bb src" style="--x:210px;--y:440px;--z:8px"><div class="bb-in"><span class="src-ico"><svg viewBox="0 0 120 64" class="cloud-ico" aria-hidden="true"><path d="M30 58h62a20 20 0 0 0 2-40 28 28 0 0 0-53-6A22 22 0 0 0 30 58z"/></svg><span class="src-name">Cloud</span></span></div></div><div class="bb lbl" style="--x:80px;--y:62px;--z:16px"><div class="bb-in"><span class="tagline tag-flat"><span lang="fr">Fichiers plats</span><span lang="en">Flat files</span></span></div></div><div class="bb lbl" style="--x:155px;--y:528px;--z:8px"><div class="bb-in"><span class="tagline "><b>Sources</b> <span lang="fr">fichiers, API, bases, CRM, cloud</span><span lang="en">files, API, databases, CRM, cloud</span></span></div></div><div class="cub layer bronze" style="--x:310px;--y:100px;--z:0px;--w:200px;--d:360px;--h:22px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb lbl" style="--x:410px;--y:478px;--z:22px"><div class="bb-in"><span class="tagline "><b>Bronze</b> <span lang="fr">chargement</span><span lang="en">load</span></span></div></div><div class="cub layer silver" style="--x:540px;--y:100px;--z:0px;--w:200px;--d:360px;--h:44px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb lbl" style="--x:640px;--y:478px;--z:44px"><div class="bb-in"><span class="tagline "><b>Silver</b> <span lang="fr">transformation</span><span lang="en">transform</span></span></div></div><div class="arch" id="gate1" style="--x:759px;--y:112px"><div class="arch-face" style="--o:0px"><svg viewBox="0 0 200 336" preserveAspectRatio="none" aria-hidden="true"><path class="arch-band" d="M0 0A200 168 0 0 1 0 336L0 304A170 136 0 0 0 0 32Z"/><path class="arch-line" d="M0 13A188 155 0 0 1 0 323" fill="none"/></svg></div><div class="arch-face" style="--o:9px"><svg viewBox="0 0 200 336" preserveAspectRatio="none" aria-hidden="true"><path class="arch-band" d="M0 0A200 168 0 0 1 0 336L0 304A170 136 0 0 0 0 32Z"/><path class="arch-line" d="M0 13A188 155 0 0 1 0 323" fill="none"/></svg></div><div class="arch-face" style="--o:18px"><svg viewBox="0 0 200 336" preserveAspectRatio="none" aria-hidden="true"><path class="arch-band" d="M0 0A200 168 0 0 1 0 336L0 304A170 136 0 0 0 0 32Z"/><path class="arch-line" d="M0 13A188 155 0 0 1 0 323" fill="none"/></svg></div></div><div class="cub arch-foot" style="--x:752px;--y:104px;--z:0px;--w:32px;--d:30px;--h:10px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub arch-foot" style="--x:752px;--y:418px;--z:0px;--w:32px;--d:30px;--h:10px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb lbl" style="--x:768px;--y:278px;--z:212px"><div class="bb-in"><span class="qg-badge"><b>QG 1</b><small><span lang="fr">chaîne de traitement</span><span lang="en">processing chain</span></small></span></div></div><div class="cub layer gold" style="--x:780px;--y:100px;--z:0px;--w:200px;--d:360px;--h:66px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb lbl" style="--x:880px;--y:478px;--z:66px"><div class="bb-in"><span class="tagline "><b>Gold</b> <span lang="fr">modèle</span><span lang="en">model</span></span></div></div><div class="arch" id="gate2" style="--x:999px;--y:112px"><div class="arch-face" style="--o:0px"><svg viewBox="0 0 200 336" preserveAspectRatio="none" aria-hidden="true"><path class="arch-band" d="M0 0A200 168 0 0 1 0 336L0 304A170 136 0 0 0 0 32Z"/><path class="arch-line" d="M0 13A188 155 0 0 1 0 323" fill="none"/></svg></div><div class="arch-face" style="--o:9px"><svg viewBox="0 0 200 336" preserveAspectRatio="none" aria-hidden="true"><path class="arch-band" d="M0 0A200 168 0 0 1 0 336L0 304A170 136 0 0 0 0 32Z"/><path class="arch-line" d="M0 13A188 155 0 0 1 0 323" fill="none"/></svg></div><div class="arch-face" style="--o:18px"><svg viewBox="0 0 200 336" preserveAspectRatio="none" aria-hidden="true"><path class="arch-band" d="M0 0A200 168 0 0 1 0 336L0 304A170 136 0 0 0 0 32Z"/><path class="arch-line" d="M0 13A188 155 0 0 1 0 323" fill="none"/></svg></div></div><div class="cub arch-foot" style="--x:992px;--y:104px;--z:0px;--w:32px;--d:30px;--h:10px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub arch-foot" style="--x:992px;--y:418px;--z:0px;--w:32px;--d:30px;--h:10px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb lbl" style="--x:1008px;--y:278px;--z:212px"><div class="bb-in"><span class="qg-badge"><b>QG 2</b><small><span lang="fr">tableau de bord</span><span lang="en">dashboard</span></small></span></div></div><div class="cub dash-base" style="--x:1060px;--y:170px;--z:0px;--w:150px;--d:220px;--h:12px"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub bar3d" style="--x:1120px;--y:190px;--z:12px;--w:30px;--d:26px;--h:4px" id="b3-files"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub bar3d" style="--x:1120px;--y:228px;--z:12px;--w:30px;--d:26px;--h:4px" id="b3-db"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub bar3d" style="--x:1120px;--y:266px;--z:12px;--w:30px;--d:26px;--h:4px" id="b3-crm"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub bar3d" style="--x:1120px;--y:304px;--z:12px;--w:30px;--d:26px;--h:4px" id="b3-api"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="cub bar3d" style="--x:1120px;--y:342px;--z:12px;--w:30px;--d:26px;--h:4px" id="b3-cloud"><i class="fc f-top"></i><i class="fc f-front"></i><i class="fc f-back"></i><i class="fc f-left"></i><i class="fc f-right"></i></div><div class="bb lbl" style="--x:1135px;--y:400px;--z:110px"><div class="bb-in"><span class="tagline "><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></span></div></div><div class="roof" style="--x:300px;--y:90px;--z:300px;--w:780px;--d:380px"></div><div class="lineage" style="--x:410px;--y:280px;--z:22px;--h:278px"><i></i></div><div class="lineage" style="--x:640px;--y:280px;--z:44px;--h:256px"><i></i></div><div class="lineage" style="--x:880px;--y:280px;--z:66px;--h:234px"><i></i></div><div class="bb gov" style="--x:330px;--y:96px;--z:300px"><div class="bb-in"><span class="gov-chip">Catalogue</span></div></div><div class="bb gov" style="--x:480px;--y:96px;--z:300px"><div class="bb-in"><span class="gov-chip"><span lang="fr">Dictionnaire des KPI</span><span lang="en">KPI dictionary</span></span></div></div><div class="bb gov" style="--x:630px;--y:96px;--z:300px"><div class="bb-in"><span class="gov-chip"><span lang="fr">Lignage</span><span lang="en">Lineage</span></span></div></div><div class="bb gov" style="--x:780px;--y:96px;--z:300px"><div class="bb-in"><span class="gov-chip"><span lang="fr">Règles qualité</span><span lang="en">Quality rules</span></span></div></div><div class="bb gov" style="--x:930px;--y:96px;--z:300px"><div class="bb-in"><span class="gov-chip"><span lang="fr">Droits d'accès</span><span lang="en">Access rights</span></span></div></div><div class="bb gov" style="--x:1080px;--y:96px;--z:300px"><div class="bb-in"><span class="gov-chip"><span lang="fr">Journal d'audit</span><span lang="en">Audit log</span></span></div></div><div class="bb lbl" style="--x:690px;--y:96px;--z:400px"><div class="bb-in"><span class="tagline tag-gov"><b><span lang="fr">Gouvernance des données</span><span lang="en">Data governance</span></b> <span lang="fr">sur toute la chaîne</span><span lang="en">across the whole chain</span></span></div></div><div class="flows" id="flows"></div></div>
+    </div>
+    <aside class="dash" id="dash" aria-label="Tableau de bord alimenté par la scène" data-i18n-attr="aria-label" data-fr="Tableau de bord alimenté par la scène" data-en="Dashboard fed by the scene">
+  <div class="dash-head"><b><span lang="fr">Tableau de bord</span><span lang="en">Dashboard</span></b><span><span lang="fr">Données simulées, en direct</span><span lang="en">Simulated data, live</span></span></div>
+  <div class="kpis">
+    <div class="kpi"><span class="kpi-l"><span lang="fr">Lignes publiées</span><span lang="en">Rows published</span></span><span class="kpi-v" id="k-rows">0</span></div>
+    <div class="kpi"><span class="kpi-l"><span lang="fr">Taux de qualité</span><span lang="en">Quality rate</span></span><span class="kpi-v" id="k-qual">—</span></div>
+    <div class="kpi"><span class="kpi-l"><span lang="fr">Lots rejetés</span><span lang="en">Batches rejected</span></span><span class="kpi-v" id="k-rej">0</span></div>
+    <div class="kpi"><span class="kpi-l"><span lang="fr">Fraîcheur</span><span lang="en">Freshness</span></span><span class="kpi-v" id="k-fresh">—</span></div>
+  </div>
+  <div class="charts">
+    <figure class="chart"><figcaption><span lang="fr">Qualité, cible 95 %</span><span lang="en">Quality, 95% target</span></figcaption>
+      <svg viewBox="0 0 120 70" class="gauge" aria-hidden="true"><path class="g-bg" d="M12 62a48 48 0 0 1 96 0"/><path class="g-val" id="g-val" d="M12 62a48 48 0 0 1 96 0" pathLength="100" stroke-dasharray="0 100"/><line class="g-target" x1="60" y1="8" x2="60" y2="22" transform="rotate(81 60 62)"/><text x="60" y="58" id="g-txt">—</text></svg></figure>
+    <figure class="chart"><figcaption><span lang="fr">Dimensions qualité</span><span lang="en">Quality dimensions</span></figcaption>
+      <svg viewBox="-64 -54 128 108" class="radar" aria-hidden="true"><g class="r-grid"></g><polygon class="r-val" id="r-val" points="0,0"/><g class="r-lbl"></g></svg></figure>
+    <figure class="chart chart-wide"><figcaption><span lang="fr">Lignes publiées par source</span><span lang="en">Rows published by source</span></figcaption>
+      <svg viewBox="0 0 240 64" class="bars" id="bars" aria-hidden="true"></svg></figure>
+  </div>
+  <table class="detail">
+    <caption class="sr-only"><span lang="fr">Derniers lots traités</span><span lang="en">Latest batches processed</span></caption>
+    <thead><tr><th scope="col"><span lang="fr">Heure</span><span lang="en">Time</span></th><th scope="col"><span lang="fr">Lot</span><span lang="en">Batch</span></th><th scope="col" class="num"><span lang="fr">Lignes</span><span lang="en">Rows</span></th><th scope="col"><span lang="fr">Statut</span><span lang="en">Status</span></th></tr></thead>
+    <tbody id="detail"><tr class="empty"><td colspan="4"><span lang="fr">En attente du premier lot…</span><span lang="en">Waiting for the first batch…</span></td></tr></tbody>
+  </table>
+</aside>
+  </div>
+  <div class="scene-ctrl" role="toolbar" aria-label="Commandes de la scène" data-i18n-attr="aria-label" data-fr="Commandes de la scène" data-en="Scene controls">
+    <button type="button" data-cam="left" aria-label="Tourner à gauche" data-i18n-attr="aria-label" data-fr="Tourner à gauche" data-en="Rotate left">◀</button>
+    <button type="button" data-cam="right" aria-label="Tourner à droite" data-i18n-attr="aria-label" data-fr="Tourner à droite" data-en="Rotate right">▶</button>
+    <button type="button" data-cam="up" aria-label="Vue plus haute" data-i18n-attr="aria-label" data-fr="Vue plus haute" data-en="Higher view">▲</button>
+    <button type="button" data-cam="down" aria-label="Vue plus rasante" data-i18n-attr="aria-label" data-fr="Vue plus rasante" data-en="Lower view">▼</button>
+    <button type="button" data-cam="in" aria-label="Rapprocher" data-i18n-attr="aria-label" data-fr="Rapprocher" data-en="Zoom in">+</button>
+    <button type="button" data-cam="out" aria-label="Éloigner" data-i18n-attr="aria-label" data-fr="Éloigner" data-en="Zoom out">−</button>
+    <button type="button" data-cam="top"><span lang="fr">Vue de dessus</span><span lang="en">Top view</span></button>
+    <button type="button" data-cam="side"><span lang="fr">Vue de face</span><span lang="en">Front view</span></button>
+    <button type="button" data-cam="reset"><span lang="fr">Vue initiale</span><span lang="en">Reset view</span></button>
+    <button type="button" id="flow-toggle" aria-pressed="false"><span class="ft-pause">Pause</span><span class="ft-play"><span lang="fr">Lecture</span><span lang="en">Play</span></span></button>
+  </div>
+  <p class="sr-only"><span lang="fr">Des fichiers plats (CSV, XLSX, XML, JSON), des appels d'API et des tables issues d'une base, d'un CRM et du cloud passent par trois couches : bronze pour le chargement, silver pour la transformation, gold pour le modèle. Une première arche de contrôle qualité (Quality Gate QG 1) vérifie la chaîne de traitement, une seconde (QG 2) le tableau de bord ; les lots rejetés sont mis de côté. Le tableau de bord affiche quatre indicateurs, une jauge de qualité, un radar, un histogramme et le détail des derniers lots. Une couche de gouvernance couvre l'ensemble.</span><span lang="en">Flat files (CSV, XLSX, XML, JSON), API calls and tables from a database, a CRM and the cloud go through three layers: bronze to load, silver to transform, gold for the model. A first quality arch (Quality Gate QG 1) checks the processing chain, a second one (QG 2) the dashboard; rejected batches are set aside. The dashboard shows four indicators, a quality gauge, a radar, a bar chart and the latest batches. A governance layer covers the whole chain.</span></p>
+</figure></div>
 </section>
 
 <section class="block" id="projets" aria-labelledby="projets-title">
   <div class="wrap">
-    <div class="block-head">
-      <h2 id="projets-title">Projets</h2>
-      <p>Neuf projets sur données fictives ou publiques. Chacun part d'une question métier, montre la démarche et donne des résultats mesurés.</p>
+    <div class="block-head block-head-big">
+      <h2 id="projets-title"><span class="big-n">19</span> <span lang="fr">projets</span><span lang="en">projects</span></h2>
+      <p><span lang="fr">Sur données fictives ou publiques. Chacun part d'une question métier, montre la démarche et donne des résultats mesurés.</span><span lang="en">On fictitious or public data. Each one starts from a business question, shows the approach and gives measured results.</span></p>
     </div>
     <div class="filter" role="group" aria-labelledby="filter-label">
-      <p id="filter-label" class="filter-label">Filtrer par technologie, comme une sélection Qlik&nbsp;: les projets associés restent en blanc, les autres passent en gris.</p>
+      <p id="filter-label" class="filter-label"><span lang="fr">Filtrer par technologie, comme une sélection Qlik&nbsp;: les projets associés restent en blanc, les autres passent en gris.</span><span lang="en">Filter by technology, like a Qlik selection: associated projects stay white, the others turn grey.</span></p>
       <div class="chips">
-        <button type="button" class="chip" aria-pressed="false" data-tech="Python">Python</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Qlik">Qlik</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="PostgreSQL">PostgreSQL</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="SQL">SQL</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Airflow">Airflow</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="IA générative">IA générative</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Power BI">Power BI</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Cloud">Cloud</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="API">API</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Docker">Docker</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="CI/CD">CI/CD</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Dataiku">Dataiku</button>
-        <button type="button" class="chip" aria-pressed="false" data-tech="Spotfire">Spotfire</button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Python"><span class="chip-name">Python</span><span class="chip-n" aria-label=", 14 projets" data-i18n-attr="aria-label" data-fr=", 14 projets" data-en=", 14 projects">14</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="SQL"><span class="chip-name">SQL</span><span class="chip-n" aria-label=", 11 projets" data-i18n-attr="aria-label" data-fr=", 11 projets" data-en=", 11 projects">11</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Qlik"><span class="chip-name">Qlik</span><span class="chip-n" aria-label=", 7 projets" data-i18n-attr="aria-label" data-fr=", 7 projets" data-en=", 7 projects">7</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="IA générative"><span class="chip-name"><span lang="fr">IA générative</span><span lang="en">Generative AI</span></span><span class="chip-n" aria-label=", 7 projets" data-i18n-attr="aria-label" data-fr=", 7 projets" data-en=", 7 projects">7</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Cloud"><span class="chip-name">Cloud</span><span class="chip-n" aria-label=", 6 projets" data-i18n-attr="aria-label" data-fr=", 6 projets" data-en=", 6 projects">6</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Docker"><span class="chip-name">Docker</span><span class="chip-n" aria-label=", 5 projets" data-i18n-attr="aria-label" data-fr=", 5 projets" data-en=", 5 projects">5</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Airflow"><span class="chip-name">Airflow</span><span class="chip-n" aria-label=", 4 projets" data-i18n-attr="aria-label" data-fr=", 4 projets" data-en=", 4 projects">4</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="API"><span class="chip-name">API</span><span class="chip-n" aria-label=", 4 projets" data-i18n-attr="aria-label" data-fr=", 4 projets" data-en=", 4 projects">4</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Web"><span class="chip-name">Web</span><span class="chip-n" aria-label=", 4 projets" data-i18n-attr="aria-label" data-fr=", 4 projets" data-en=", 4 projects">4</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Power BI"><span class="chip-name">Power BI</span><span class="chip-n" aria-label=", 3 projets" data-i18n-attr="aria-label" data-fr=", 3 projets" data-en=", 3 projects">3</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="CI/CD"><span class="chip-name">CI/CD</span><span class="chip-n" aria-label=", 2 projets" data-i18n-attr="aria-label" data-fr=", 2 projets" data-en=", 2 projects">2</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Dataiku"><span class="chip-name">Dataiku</span><span class="chip-n" aria-label=", 1 projets" data-i18n-attr="aria-label" data-fr=", 1 projets" data-en=", 1 projects">1</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Spotfire"><span class="chip-name">Spotfire</span><span class="chip-n" aria-label=", 1 projets" data-i18n-attr="aria-label" data-fr=", 1 projets" data-en=", 1 projects">1</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-tech="Looker"><span class="chip-name">Looker</span><span class="chip-n" aria-label=", 1 projets" data-i18n-attr="aria-label" data-fr=", 1 projets" data-en=", 1 projects">1</span></button>
       </div>
-      <p class="filter-status" aria-live="polite"><span id="filter-count">9 projets</span> <button type="button" class="clear" hidden>Effacer la sélection</button></p>
+      <p class="filter-status" aria-live="polite"><span id="filter-count" data-total="19"><span lang="fr">19 projets</span><span lang="en">19 projects</span></span> <button type="button" class="clear" hidden><span lang="fr">Effacer la sélection</span><span lang="en">Clear selection</span></button></p>
     </div>
     <ul class="cards" role="list">
-      <li class="card" data-tags="Dataiku|Python|PostgreSQL|Power BI|Qlik">
+      <li class="card" data-tags="Dataiku|Python|SQL|Power BI|Qlik">
         <a class="card-link" href="projets/pilotage-fidelisation.html">
           <span class="card-img"><img src="assets/img/pilotage-fidelisation.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Pilotage de la fidélisation</span>
-            <span class="card-q">Quels clients vont résilier, et qui appeler en premier ?</span>
-            <span class="card-a">1 039 clients à risque élevé classés, avec une action proposée pour chacun.</span>
-            <span class="card-tags"><span class="tag" data-tag="Dataiku">Dataiku</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="PostgreSQL">PostgreSQL</span><span class="tag" data-tag="Power BI">Power BI</span><span class="tag" data-tag="Qlik">Qlik Sense</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Démo en ligne</span>
+            <span class="card-title"><span lang="fr">Pilotage de la fidélisation</span><span lang="en">Customer retention steering</span></span>
+            <span class="card-q"><span lang="fr">Quels clients vont résilier, et qui appeler en premier ?</span><span lang="en">Which customers will cancel, and who should we call first?</span></span>
+            <span class="card-a"><span lang="fr">1 039 clients à risque élevé classés, avec une action proposée pour chacun.</span><span lang="en">1,039 high-risk customers ranked, each with a suggested action.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Dataiku">Dataiku</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="Power BI">Power BI</span><span class="tag" data-tag="Qlik">Qlik Sense</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></span>
           </span>
         </a>
       </li>
@@ -94,11 +151,11 @@
         <a class="card-link" href="projets/veloriax-assurance.html">
           <span class="card-img"><img src="assets/img/veloriax-assurance.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Veloriax Assurance Labs</span>
-            <span class="card-q">Pourquoi le ratio sinistres / primes dérive-t-il, et que lancer lundi ?</span>
-            <span class="card-a">Un écart de 813 800 € localisé, trois modèles et cinq actions chiffrées en fourchette.</span>
-            <span class="card-tags"><span class="tag" data-tag="Qlik">Qlik Sense</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="Python">scikit-learn</span><span class="tag" data-tag="IA générative">Serveur MCP</span><span class="tag" data-tag="IA générative">LLM local</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Démo en ligne</span>
+            <span class="card-title"><span lang="fr">Veloriax Assurance Labs</span><span lang="en">Veloriax Insurance Labs</span></span>
+            <span class="card-q"><span lang="fr">Pourquoi le ratio sinistres / primes dérive-t-il, et que lancer lundi ?</span><span lang="en">Why is the loss ratio drifting, and what should we launch on Monday?</span></span>
+            <span class="card-a"><span lang="fr">Un écart de 813 800 € localisé, trois modèles et cinq actions chiffrées en fourchette.</span><span lang="en">A €813,800 gap pinpointed, three models and five actions costed as ranges.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Qlik">Qlik Sense</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="Python">scikit-learn</span><span class="tag" data-tag="IA générative"><span lang="fr">Serveur MCP</span><span lang="en">MCP server</span></span><span class="tag" data-tag="IA générative"><span lang="fr">LLM local</span><span lang="en">Local LLM</span></span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></span>
           </span>
         </a>
       </li>
@@ -106,35 +163,47 @@
         <a class="card-link" href="projets/migration-spotfire-qlik.html">
           <span class="card-img"><img src="assets/img/migration-spotfire-qlik.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Migration Spotfire vers Qlik Sense</span>
-            <span class="card-q">Que peut-on automatiser dans une migration BI, et comment le prouver ?</span>
-            <span class="card-a">611 valeurs sur 611 conformes après contrôle SQL et correction.</span>
+            <span class="card-title"><span lang="fr">Migration Spotfire vers Qlik Sense</span><span lang="en">Spotfire to Qlik Sense migration</span></span>
+            <span class="card-q"><span lang="fr">Que peut-on automatiser dans une migration BI, et comment le prouver ?</span><span lang="en">What can be automated in a BI migration, and how do you prove it?</span></span>
+            <span class="card-a"><span lang="fr">611 valeurs sur 611 conformes après contrôle SQL et correction.</span><span lang="en">611 values out of 611 compliant after SQL checking and correction.</span></span>
             <span class="card-tags"><span class="tag" data-tag="Spotfire">Spotfire</span><span class="tag" data-tag="Qlik">Qlik Sense Cloud</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="Spotfire">IronPython</span><span class="tag" data-tag="SQL">SQL</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Site en ligne</span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Site en ligne</span><span lang="en">Live site</span></span>
           </span>
         </a>
       </li>
-      <li class="card" data-tags="Airflow|Qlik|API|PostgreSQL|CI/CD">
+      <li class="card" data-tags="Python|Cloud|SQL">
+        <a class="card-link" href="projets/enterprise-bi-discovery.html">
+          <span class="card-img"><img src="assets/img/enterprise-bi-discovery.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">Enterprise BI Discovery &amp; Migration Assessment</span>
+            <span class="card-q"><span lang="fr">Que contient vraiment un patrimoine décisionnel, et qu'est-ce qui casse si on le migre ?</span><span lang="en">What does a BI estate really contain, and what breaks if you migrate it?</span></span>
+            <span class="card-a"><span lang="fr">Un audit automatisé : inventaire des métadonnées, dépendances, analyse d'impact et historique des traitements, avant toute migration.</span><span lang="en">An automated audit: metadata inventory, dependencies, impact analysis and job history, before any migration.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="Cloud">BigQuery</span><span class="tag" data-tag="SQL">SQL</span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Airflow|Qlik|API|SQL|CI/CD">
         <a class="card-link" href="projets/qlik-airflow.html">
           <span class="card-img"><img src="assets/img/qlik-airflow.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Qlik Cloud orchestré par Airflow</span>
-            <span class="card-q">Comment refuser de publier un chiffre faux quand tous les rechargements sont verts ?</span>
-            <span class="card-a">Une porte qualité avant la couche finale : un lot livré deux fois est bloqué.</span>
-            <span class="card-tags"><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="Qlik">Qlik Cloud</span><span class="tag" data-tag="API">API REST</span><span class="tag" data-tag="PostgreSQL">PostgreSQL</span><span class="tag" data-tag="CI/CD">GitHub Actions</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Site en ligne</span>
+            <span class="card-title"><span lang="fr">Qlik Cloud orchestré par Airflow</span><span lang="en">Qlik Cloud orchestrated by Airflow</span></span>
+            <span class="card-q"><span lang="fr">Comment refuser de publier un chiffre faux quand tous les rechargements sont verts ?</span><span lang="en">How do you refuse to publish a wrong figure when every reload is green?</span></span>
+            <span class="card-a"><span lang="fr">Une porte qualité avant la couche finale : un lot livré deux fois est bloqué.</span><span lang="en">A quality gate before the final layer: a batch delivered twice is blocked.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="Qlik">Qlik Cloud</span><span class="tag" data-tag="API">API REST</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="CI/CD">GitHub Actions</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Site en ligne</span><span lang="en">Live site</span></span>
           </span>
         </a>
       </li>
-      <li class="card" data-tags="SQL|Airflow|PostgreSQL|Python">
+      <li class="card" data-tags="SQL|Airflow|Python">
         <a class="card-link" href="projets/duckdb-quality-gate.html">
           <span class="card-img"><img src="assets/img/duckdb-quality-gate.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
             <span class="card-title">DuckDB Quality Gate</span>
-            <span class="card-q">Peut-on bloquer des KPI financiers faux sans ralentir la chaîne ?</span>
-            <span class="card-a">Quatre contrôles SQL pour 2,8 secondes de plus sur 9,6 millions de lignes.</span>
-            <span class="card-tags"><span class="tag" data-tag="SQL">DuckDB</span><span class="tag" data-tag="SQL">SQL</span><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="PostgreSQL">PostgreSQL</span><span class="tag" data-tag="Python">Python</span></span>
-            <span class="live live-code">Code source</span>
+            <span class="card-q"><span lang="fr">Peut-on bloquer des KPI financiers faux sans ralentir la chaîne ?</span><span lang="en">Can you block wrong financial KPIs without slowing the pipeline down?</span></span>
+            <span class="card-a"><span lang="fr">Quatre contrôles SQL pour 2,8 secondes de plus sur 9,6 millions de lignes.</span><span lang="en">Four SQL checks for 2.8 extra seconds on 9.6 million rows.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="SQL">DuckDB</span><span class="tag" data-tag="SQL">SQL</span><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="Python">Python</span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
           </span>
         </a>
       </li>
@@ -142,35 +211,47 @@
         <a class="card-link" href="projets/mistral-conversion.html">
           <span class="card-img"><img src="assets/img/mistral-conversion.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Conversion d'expressions vérifiée</span>
-            <span class="card-q">Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ?</span>
-            <span class="card-a">1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.</span>
-            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="IA générative">API Mistral</span><span class="tag" data-tag="Qlik">Qlik Sense Cloud</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Site en ligne</span>
+            <span class="card-title"><span lang="fr">Conversion d'expressions vérifiée</span><span lang="en">Verified expression conversion</span></span>
+            <span class="card-q"><span lang="fr">Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ?</span><span lang="en">Can a language model rewrite Spotfire expressions for Qlik Sense?</span></span>
+            <span class="card-a"><span lang="fr">1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.</span><span lang="en">1 out of 5 on the first try, 5 out of 5 when Qlik Sense sends back its error.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="IA générative"><span lang="fr">API Mistral</span><span lang="en">Mistral API</span></span><span class="tag" data-tag="Qlik">Qlik Sense Cloud</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Site en ligne</span><span lang="en">Live site</span></span>
           </span>
         </a>
       </li>
-      <li class="card" data-tags="Python|SQL|PostgreSQL|Airflow|Docker|Power BI">
+      <li class="card" data-tags="Python|SQL|Airflow|Docker|Power BI">
         <a class="card-link" href="projets/lab-sales-analysis.html">
           <span class="card-img"><img src="assets/img/lab-sales-analysis.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Ventes d'un réseau multi-pays</span>
-            <span class="card-q">Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ?</span>
-            <span class="card-a">Deux portes qualité entre les couches : rien d'incomplet n'arrive dans Power BI.</span>
-            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="SQL">SQL</span><span class="tag" data-tag="PostgreSQL">PostgreSQL</span><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="Docker">Docker</span><span class="tag" data-tag="Power BI">Power BI</span></span>
-            <span class="live live-code">Code source</span>
+            <span class="card-title"><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></span>
+            <span class="card-q"><span lang="fr">Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ?</span><span lang="en">Is the revenue checked every morning complete and free of duplicates?</span></span>
+            <span class="card-a"><span lang="fr">Deux portes qualité entre les couches : rien d'incomplet n'arrive dans Power BI.</span><span lang="en">Two quality gates between layers: nothing incomplete reaches Power BI.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="SQL">SQL</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="Docker">Docker</span><span class="tag" data-tag="Power BI">Power BI</span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
           </span>
         </a>
       </li>
-      <li class="card" data-tags="Python|PostgreSQL|Cloud">
+      <li class="card" data-tags="Power BI|Python">
+        <a class="card-link" href="projets/observatoire-population-mondiale.html">
+          <span class="card-img"><img src="assets/img/observatoire-population-mondiale.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title"><span lang="fr">Observatoire de la population mondiale</span><span lang="en">World population observatory</span></span>
+            <span class="card-q"><span lang="fr">Combien sommes-nous, à quel rythme la population augmente-t-elle, et où ?</span><span lang="en">How many of us are there, how fast is the population growing, and where?</span></span>
+            <span class="card-a"><span lang="fr">Un rapport Power BI publié, construit de A à Z à partir d'un CSV brut de la Banque mondiale.</span><span lang="en">A published Power BI report, built end to end from a raw World Bank CSV.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Power BI">Power BI</span><span class="tag" data-tag="Power BI">DAX</span><span class="tag" data-tag="Power BI">Power Query</span><span class="tag" data-tag="Power BI">Deneb</span><span class="tag" data-tag="Python">Python</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Python|SQL|Cloud">
         <a class="card-link" href="projets/rag-entreprise.html">
           <span class="card-img"><img src="assets/img/rag-enterprise.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Assistant documentaire gouverné</span>
-            <span class="card-q">Comment un assistant documentaire respecte-t-il les droits de chacun ?</span>
-            <span class="card-a">Même question, réponse différente et sourcée selon le pays, le rôle et l'habilitation.</span>
-            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="PostgreSQL">PostgreSQL</span><span class="tag" data-tag="PostgreSQL">pgvector</span><span class="tag" data-tag="Cloud">Google Cloud Run</span><span class="tag" data-tag="Cloud">Cloudflare R2</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Démo en ligne</span>
+            <span class="card-title"><span lang="fr">Assistant documentaire gouverné</span><span lang="en">Governed document assistant</span></span>
+            <span class="card-q"><span lang="fr">Comment un assistant documentaire respecte-t-il les droits de chacun ?</span><span lang="en">How does a document assistant respect each person's access rights?</span></span>
+            <span class="card-a"><span lang="fr">Même question, réponse différente et sourcée selon le pays, le rôle et l'habilitation.</span><span lang="en">Same question, a different sourced answer depending on country, role and clearance.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="SQL">pgvector</span><span class="tag" data-tag="Cloud">Google Cloud Run</span><span class="tag" data-tag="Cloud">Cloudflare R2</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></span>
           </span>
         </a>
       </li>
@@ -178,24 +259,117 @@
         <a class="card-link" href="projets/brief-bi-telegram.html">
           <span class="card-img"><img src="assets/img/hermes-brief-bi.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">Brief BI dans Telegram</span>
-            <span class="card-q">Un assistant peut-il préparer un brief chiffré sans inventer la cause d'un écart ?</span>
-            <span class="card-a">Il localise la baisse de marge et nomme les données qui manquent pour l'expliquer.</span>
+            <span class="card-title"><span lang="fr">Brief BI dans Telegram</span><span lang="en">BI brief in Telegram</span></span>
+            <span class="card-q"><span lang="fr">Un assistant peut-il préparer un brief chiffré sans inventer la cause d'un écart ?</span><span lang="en">Can an assistant prepare a figures-based brief without making up the cause of a gap?</span></span>
+            <span class="card-a"><span lang="fr">Il localise la baisse de marge et nomme les données qui manquent pour l'expliquer.</span><span lang="en">It pinpoints the margin drop and names the data missing to explain it.</span></span>
             <span class="card-tags"><span class="tag" data-tag="IA générative">Hermes Agent</span><span class="tag" data-tag="API">Telegram</span><span class="tag" data-tag="Cloud">Ubuntu</span><span class="tag" data-tag="Cloud">systemd</span></span>
-            <span class="live"><span class="dot" aria-hidden="true"></span>Démo en ligne</span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Cloud|Looker|SQL|Python">
+        <a class="card-link" href="projets/veloriax-habitat.html">
+          <span class="card-img"><img src="assets/img/veloriax-habitat.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">Veloriax Habitat Lab</span>
+            <span class="card-q"><span lang="fr">Peut-on présenter ce chiffre d'affaires au comité, et s'y fier ?</span><span lang="en">Can we show this revenue figure to the board, and trust it?</span></span>
+            <span class="card-a"><span lang="fr">129,93 M€ de chiffre d'affaires 2026, chargé dans BigQuery, contrôlé 13 fois sur 13 et restitué dans Looker Studio.</span><span lang="en">€129.93M of 2026 revenue, loaded into BigQuery, passing 13 checks out of 13 and shown in Looker Studio.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Cloud">BigQuery</span><span class="tag" data-tag="Looker">Looker</span><span class="tag" data-tag="SQL">SQL</span><span class="tag" data-tag="Python">Python</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Site en ligne</span><span lang="en">Live site</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Qlik|Python|Web|SQL">
+        <a class="card-link" href="projets/qlik-reload-monitor.html">
+          <span class="card-img"><img src="assets/img/qlik-reload-monitor.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">Qlik Reload Monitor</span>
+            <span class="card-q"><span lang="fr">Que se passe-t-il vraiment pendant un rechargement Qlik ?</span><span lang="en">What really happens during a Qlik reload?</span></span>
+            <span class="card-a"><span lang="fr">Une vue en direct des rechargements Qlik Sense et QlikView, en lecture seule : section, table, lignes, QVD, alertes.</span><span lang="en">A live, read-only view of Qlik Sense and QlikView reloads: section, table, rows, QVDs, alerts.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Qlik">Qlik Sense</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="Python">FastAPI</span><span class="tag" data-tag="Web">React</span><span class="tag" data-tag="SQL">SQLite</span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Airflow|Docker|SQL|Web|CI/CD">
+        <a class="card-link" href="projets/pipeline-lens.html">
+          <span class="card-img"><img src="assets/img/pipeline-lens.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">Pipeline Lens</span>
+            <span class="card-q"><span lang="fr">Comment rendre un pipeline Airflow lisible pour quelqu'un qui n'est pas développeur ?</span><span lang="en">How can an Airflow pipeline be made readable for someone who is not a developer?</span></span>
+            <span class="card-a"><span lang="fr">Une interface de suivi métier au-dessus d'Airflow 3 : étapes, statuts, durées, volumes et rejeu contrôlé.</span><span lang="en">A business monitoring interface on top of Airflow 3: steps, statuses, durations, volumes and controlled replay.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Airflow">Apache Airflow</span><span class="tag" data-tag="Docker">Docker</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="Web">React</span><span class="tag" data-tag="CI/CD">GitHub Actions</span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Qlik|Python|IA générative">
+        <a class="card-link" href="projets/bi-agent-investigator.html">
+          <span class="card-img"><img src="assets/img/bi-agent-investigator.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">BI Agent Investigator</span>
+            <span class="card-q"><span lang="fr">Un agent peut-il enquêter sur le chiffre d'affaires et la marge en justifiant chaque constat ?</span><span lang="en">Can an agent investigate revenue and margin while justifying every finding?</span></span>
+            <span class="card-a"><span lang="fr">Étape 1 livrée : données d'exercice, anomalies volontaires, règles métier et corrigé, avant de brancher Qlik et l'agent.</span><span lang="en">Step 1 delivered: exercise data, deliberate anomalies, business rules and answer key, before plugging in Qlik and the agent.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Qlik">Qlik Sense</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="IA générative"><span lang="fr">Serveur MCP</span><span lang="en">MCP server</span></span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="IA générative|API|Python|SQL|Docker">
+        <a class="card-link" href="projets/agent-six.html">
+          <span class="card-img"><img src="assets/img/agent-six.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title"><span lang="fr">Agent Six, plateforme multi-agents gouvernée</span><span lang="en">Agent Six, a governed multi-agent platform</span></span>
+            <span class="card-q"><span lang="fr">Comment faire collaborer six agents spécialisés, avec des responsabilités claires et une validation humaine ?</span><span lang="en">How can six specialised agents work together, with clear responsibilities and human validation?</span></span>
+            <span class="card-a"><span lang="fr">Six agents Hermes en ligne sur Buzz, une messagerie privée alternative à Slack, avec identités, tests et Kanban.</span><span lang="en">Six Hermes agents online on Buzz, a private Slack alternative, with identities, tests and a Kanban board.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="IA générative">Hermes Agent</span><span class="tag" data-tag="API">Buzz</span><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="SQL">PostgreSQL</span><span class="tag" data-tag="Docker">Docker</span></span>
+            <span class="live live-code"><span lang="fr">Dépôt privé</span><span lang="en">Private repository</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="IA générative|Docker|Cloud|API">
+        <a class="card-link" href="projets/hermes-squad-operations.html">
+          <span class="card-img"><img src="assets/img/hermes-squad-operations.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">Hermes Squad Operations</span>
+            <span class="card-q"><span lang="fr">Comment faire tourner six agents IA sur un serveur dédié sans perdre le contrôle des coûts ni des secrets ?</span><span lang="en">How do you run six AI agents on a dedicated server without losing control of costs or secrets?</span></span>
+            <span class="card-a"><span lang="fr">Un socle de référence : six rôles répartis dans deux conteneurs, avec sécurité, coûts et reprise documentés.</span><span lang="en">A reference foundation: six roles split across two containers, with security, costs and recovery documented.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="IA générative">Hermes Agent</span><span class="tag" data-tag="Docker">Docker</span><span class="tag" data-tag="Cloud">Ubuntu</span><span class="tag" data-tag="API">Telegram</span></span>
+            <span class="live live-code"><span lang="fr">Code source</span><span lang="en">Source code</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Python|Web|Docker|Cloud">
+        <a class="card-link" href="projets/arrivee.html">
+          <span class="card-img"><img src="assets/img/arrivee.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">ARRIVÉE</span>
+            <span class="card-q"><span lang="fr">Peut-on garantir à un voyageur son heure d'arrivée, et pas seulement son heure de départ ?</span><span lang="en">Can a traveller be guaranteed their arrival time, not just their departure time?</span></span>
+            <span class="card-a"><span lang="fr">Une plateforme ferroviaire : carte 3D des gares SNCF en temps réel, cockpit métier, simulateur voyageur et agent conversationnel.</span><span lang="en">A rail platform: real-time 3D map of SNCF stations, operations cockpit, traveller simulator and conversational agent.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Python">Python</span><span class="tag" data-tag="Python">FastAPI</span><span class="tag" data-tag="Web">React</span><span class="tag" data-tag="Docker">Docker</span><span class="tag" data-tag="Cloud">Kubernetes</span></span>
+            <span class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="card" data-tags="Web|IA générative">
+        <a class="card-link" href="projets/immo-agentic-ai.html">
+          <span class="card-img"><img src="assets/img/immo-agentic-ai.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+          <span class="card-body">
+            <span class="card-title">Immo Agentic AI</span>
+            <span class="card-q"><span lang="fr">Comment repérer les biens immobiliers rentables sans confondre une donnée inconnue avec un zéro ?</span><span lang="en">How can profitable properties be spotted without mistaking unknown data for a zero?</span></span>
+            <span class="card-a"><span lang="fr">Un agent immobilier gouverné : outils déterministes, taxonomie stricte, recherche et filtres, en prototype local.</span><span lang="en">A governed real estate agent: deterministic tools, strict taxonomy, search and filters, as a local prototype.</span></span>
+            <span class="card-tags"><span class="tag" data-tag="Web">Node.js</span><span class="tag" data-tag="IA générative"><span lang="fr">IA générative</span><span lang="en">Generative AI</span></span></span>
+            <span class="live live-code"><span lang="fr">Dépôt privé</span><span lang="en">Private repository</span></span>
           </span>
         </a>
       </li>
     </ul>
 
-    <h3 class="sub-title">Autres dépôts</h3>
+    <h3 class="sub-title"><span lang="fr">Autres dépôts</span><span lang="en">Other repositories</span></h3>
     <ul class="others" role="list">
-      <li><a href="https://github.com/cnanaj-wq/qlik-reload-monitor" rel="noopener"><span class="o-title">Qlik Reload Monitor <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text">Suivi en temps réel des rechargements Qlik Sense et QlikView, en lecture seule : étapes, QVD, alertes.</span><span class="o-tags">Python, FastAPI, React</span></a></li>
-      <li><a href="https://cnanaj-wq.github.io/data-notes/" rel="noopener"><span class="o-title">Journal data <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text">Une note technique publiée chaque soir par GitHub Actions, après validation de l'auteur.</span><span class="o-tags">GitHub Actions, Python</span></a></li>
-      <li><a href="https://github.com/cnanaj-wq/pipeline-lens-lab" rel="noopener"><span class="o-title">Pipeline Lens <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text">Lab Airflow 3 local avec une interface de suivi lisible, des alertes et une supervision Grafana.</span><span class="o-tags">Airflow, Docker, TypeScript</span></a></li>
-      <li><a href="https://github.com/cnanaj-wq/Veloriax-habitat-lab" rel="noopener"><span class="o-title">Veloriax Habitat <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text">Socle de données immobilier et assurance : 2,2 millions de lignes synthétiques, 25 tables.</span><span class="o-tags">Python, BigQuery</span></a></li>
-      <li><a href="https://github.com/cnanaj-wq/bi-migration-framework" rel="noopener"><span class="o-title">BI Migration Framework <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text">Pilotage d'un projet de migration BI par le code : backlog YAML, tableau Kanban, indicateurs.</span><span class="o-tags">GitHub Actions, YAML</span></a></li>
-      <li><a href="https://cnanaj-wq.github.io/mon-premier-ci-cd/" rel="noopener"><span class="o-title">Mon premier CI/CD <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text">Tester un changement puis publier un site automatiquement : le parcours complet, expliqué.</span><span class="o-tags">Python, GitHub Actions</span></a></li>
+      <li><a href="https://cnanaj-wq.github.io/data-notes/" rel="noopener"><span class="o-title"><span lang="fr">Journal data</span><span lang="en">Data notes</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text"><span lang="fr">Une note technique publiée chaque soir par GitHub Actions, après validation de l'auteur.</span><span lang="en">A technical note published every evening by GitHub Actions, after the author's approval.</span></span><span class="o-tags">GitHub Actions, Python</span></a></li>
+      <li><a href="https://github.com/cnanaj-wq/bi-migration-framework" rel="noopener"><span class="o-title">BI Migration Framework <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text"><span lang="fr">Pilotage d'un projet de migration BI par le code : backlog YAML, tableau Kanban, indicateurs.</span><span lang="en">Running a BI migration project as code: YAML backlog, Kanban board, indicators.</span></span><span class="o-tags">GitHub Actions, YAML</span></a></li>
+      <li><a href="https://cnanaj-wq.github.io/mon-premier-ci-cd/" rel="noopener"><span class="o-title"><span lang="fr">Mon premier CI/CD</span><span lang="en">My first CI/CD</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></span><span class="o-text"><span lang="fr">Tester un changement puis publier un site automatiquement : le parcours complet, expliqué.</span><span lang="en">Test a change, then publish a site automatically: the full journey, explained.</span></span><span class="o-tags">Python, GitHub Actions</span></a></li>
     </ul>
   </div>
 </section>
@@ -204,38 +378,38 @@
   <div class="wrap">
     <div class="block-head">
       <h2 id="mvp-title">MVP</h2>
-      <p>Des produits nés de problèmes concrets de contrôle de gestion, de conformité et de pilotage. Chaque idée est qualifiée avant d'être construite&nbsp;; une seule passe en construction à la fois.</p>
+      <p><span lang="fr">Des produits nés de problèmes concrets de contrôle de gestion, de conformité et de pilotage. Chaque idée est qualifiée avant d'être construite&nbsp;; une seule passe en construction à la fois.</span><span lang="en">Products born from concrete problems in management control, compliance and steering. Each idea is qualified before it is built; only one is built at a time.</span></p>
     </div>
     <article class="feature">
       <a class="feature-img" href="projets/finance-check.html" tabindex="-1" aria-hidden="true"><img src="assets/img/finance-check.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
       <div class="feature-body">
-        <p class="live"><span class="dot" aria-hidden="true"></span>Démo en ligne</p>
+        <p class="live"><span class="dot" aria-hidden="true"></span><span lang="fr">Démo en ligne</span><span lang="en">Live demo</span></p>
         <h3>Finance Check</h3>
-        <p class="card-q">Le reporting des établissements est-il complet et juste avant d'aller en direction ?</p>
-        <p>21 contrôles en quelques secondes, dans le navigateur, sans rien envoyer. Pour les contrôleurs de gestion multi-sites et les directions financières.</p>
+        <p class="card-q"><span lang="fr">Le reporting des établissements est-il complet et juste avant d'aller en direction ?</span><span lang="en">Is the entities' reporting complete and correct before it goes to management?</span></p>
+        <p><span lang="fr">21 contrôles en quelques secondes, dans le navigateur, sans rien envoyer. Pour les contrôleurs de gestion multi-sites et les directions financières.</span><span lang="en">21 checks in a few seconds, in the browser, without sending anything. For multi-site financial controllers and finance departments.</span></p>
         <div class="actions">
-          <a class="btn btn-ink" href="https://catalogue.cedricnana.fr/finance-check/" rel="noopener">Essayer la démo en ligne <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
-          <a class="btn btn-ghost" href="projets/finance-check.html">Lire la fiche</a>
+          <a class="btn btn-ink" href="https://catalogue.cedricnana.fr/finance-check/" rel="noopener"><span lang="fr">Essayer la démo en ligne</span><span lang="en">Try the live demo</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+          <a class="btn btn-ghost" href="projets/finance-check.html"><span lang="fr">Lire la fiche</span><span lang="en">Read the case study</span></a>
         </div>
       </div>
     </article>
-    <h3 class="sub-title">Dans la file</h3>
+    <h3 class="sub-title">Backlog</h3>
     <div class="table-wrap">
       <table class="mvp-table">
-        <caption class="sr-only">Idées de MVP qualifiées, avec leur statut</caption>
-        <thead><tr><th scope="col">Problème à résoudre</th><th scope="col">Pour qui</th><th scope="col">Piste</th><th scope="col">Statut</th></tr></thead>
+        <caption class="sr-only"><span lang="fr">Backlog des idées de MVP qualifiées, avec leur statut</span><span lang="en">Backlog of qualified MVP ideas, with their status</span></caption>
+        <thead><tr><th scope="col"><span lang="fr">Problème à résoudre</span><span lang="en">Problem to solve</span></th><th scope="col"><span lang="fr">Pour qui</span><span lang="en">For whom</span></th><th scope="col"><span lang="fr">Piste</span><span lang="en">Approach</span></th><th scope="col"><span lang="fr">Statut</span><span lang="en">Status</span></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span class="sector">Finance</span>Suivre les rejets de facturation électronique entre l'ERP et la plateforme</th><td>RAF, responsable facturation</td><td>Une file d'exceptions en lecture seule : statut, cause, responsable et preuve.</td><td><span class="status status-instruire">À l'étude</span></td></tr>
-          <tr><th scope="row"><span class="sector">Finance</span>Isoler les factures en retard réellement bloquées par un litige</th><td>Credit manager, RAF</td><td>Rapprocher balance âgée, litiges et avoirs avant toute relance.</td><td><span class="status status-instruire">À l'étude</span></td></tr>
-          <tr><th scope="row"><span class="sector">Immobilier</span>Contrôler le loyer de référence avant de signer un bail</th><td>Responsable gestion locative</td><td>Précontrôle d'un lot de baux : arrêté daté, catégorie, plafond, exceptions en revue humaine.</td><td><span class="status status-instruire">À l'étude</span></td></tr>
-          <tr><th scope="row"><span class="sector">Assurance</span>Vérifier l'exhaustivité des réclamations remontées par les délégataires</th><td>Responsable réclamations, conformité</td><td>Distinguer un zéro confirmé, une absence de remise et un désaccord.</td><td><span class="status status-instruire">À l'étude</span></td></tr>
-          <tr><th scope="row"><span class="sector">Assurance</span>Justifier les écarts de commissions de courtage</th><td>Responsable financier du courtier</td><td>Réutiliser le moteur de rapprochement de Finance Check.</td><td><span class="status status-reserve">En réserve</span></td></tr>
-          <tr><th scope="row"><span class="sector">Banque</span>Prouver la complétude et la datation des dossiers LCB-FT</th><td>Conformité, contrôle permanent</td><td>Contrôler métadonnées et dates des pièces, sans notation du client.</td><td><span class="status status-reserve">En réserve</span></td></tr>
-          <tr><th scope="row"><span class="sector">Banque</span>Contrôler les totaux d'un export avant la collecte OFR</th><td>Responsable reporting réglementaire</td><td>Vérifier schéma, totaux et versions sans rapatrier de données transactionnelles.</td><td><span class="status status-reserve">En réserve</span></td></tr>
-          <tr><th scope="row"><span class="sector">Banque, assurance</span>Expliquer les rejets de validation du registre DORA</th><td>Responsable risques TIC</td><td>Prévalider les références entre tables et expliquer chaque rejet.</td><td><span class="status status-reserve">En réserve</span></td></tr>
-          <tr><th scope="row"><span class="sector">PMO</span>Rapprocher les preuves de décision des projets d'un portefeuille</th><td>Directeur de projet, PMO</td><td>Relier décision, lot, version, contrôle et preuve.</td><td><span class="status status-reserve">En réserve</span></td></tr>
-          <tr><th scope="row"><span class="sector">Finance, achats</span>Qualifier les exceptions de la chaîne commande, livraison, facture</th><td>Responsable achats, comptabilité</td><td>Caractériser une exception à la fois, paiement hors périmètre.</td><td><span class="status status-reserve">En réserve</span></td></tr>
-          <tr><th scope="row"><span class="sector">Conformité</span>Assembler les preuves d'un contrôle sur pièces</th><td>DPO, contrôle interne</td><td>Index des justificatifs et liste des pièces manquantes.</td><td><span class="status status-reserve">En réserve</span></td></tr>
+          <tr><th scope="row"><span class="sector">Finance</span><span lang="fr">Suivre les rejets de facturation électronique entre l'ERP et la plateforme</span><span lang="en">Track e-invoicing rejections between the ERP and the platform</span></th><td><span lang="fr">RAF, responsable facturation</span><span lang="en">CFO, billing manager</span></td><td><span lang="fr">Une file d'exceptions en lecture seule : statut, cause, responsable et preuve.</span><span lang="en">A read-only exception queue: status, cause, owner and evidence.</span></td><td><span class="status status-instruire"><span lang="fr">À l'étude</span><span lang="en">Under study</span></span></td></tr>
+          <tr><th scope="row"><span class="sector">Finance</span><span lang="fr">Isoler les factures en retard réellement bloquées par un litige</span><span lang="en">Isolate overdue invoices actually blocked by a dispute</span></th><td><span lang="fr">Credit manager, RAF</span><span lang="en">Credit manager, CFO</span></td><td><span lang="fr">Rapprocher balance âgée, litiges et avoirs avant toute relance.</span><span lang="en">Reconcile the aged balance, disputes and credit notes before any reminder.</span></td><td><span class="status status-instruire"><span lang="fr">À l'étude</span><span lang="en">Under study</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Immobilier</span><span lang="en">Real estate</span></span><span lang="fr">Contrôler le loyer de référence avant de signer un bail</span><span lang="en">Check the reference rent before signing a lease</span></th><td><span lang="fr">Responsable gestion locative</span><span lang="en">Property management lead</span></td><td><span lang="fr">Précontrôle d'un lot de baux : arrêté daté, catégorie, plafond, exceptions en revue humaine.</span><span lang="en">Pre-check a batch of leases: dated decree, category, cap, exceptions under human review.</span></td><td><span class="status status-instruire"><span lang="fr">À l'étude</span><span lang="en">Under study</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Assurance</span><span lang="en">Insurance</span></span><span lang="fr">Vérifier l'exhaustivité des réclamations remontées par les délégataires</span><span lang="en">Verify that complaints reported by delegated partners are complete</span></th><td><span lang="fr">Responsable réclamations, conformité</span><span lang="en">Complaints manager, compliance</span></td><td><span lang="fr">Distinguer un zéro confirmé, une absence de remise et un désaccord.</span><span lang="en">Tell apart a confirmed zero, a missing submission and a disagreement.</span></td><td><span class="status status-instruire"><span lang="fr">À l'étude</span><span lang="en">Under study</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Assurance</span><span lang="en">Insurance</span></span><span lang="fr">Justifier les écarts de commissions de courtage</span><span lang="en">Justify brokerage commission gaps</span></th><td><span lang="fr">Responsable financier du courtier</span><span lang="en">Broker's finance manager</span></td><td><span lang="fr">Réutiliser le moteur de rapprochement de Finance Check.</span><span lang="en">Reuse the Finance Check reconciliation engine.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Banque</span><span lang="en">Banking</span></span><span lang="fr">Prouver la complétude et la datation des dossiers LCB-FT</span><span lang="en">Prove the completeness and dating of AML/CFT files</span></th><td><span lang="fr">Conformité, contrôle permanent</span><span lang="en">Compliance, ongoing control</span></td><td><span lang="fr">Contrôler métadonnées et dates des pièces, sans notation du client.</span><span lang="en">Check document metadata and dates, without scoring the customer.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Banque</span><span lang="en">Banking</span></span><span lang="fr">Contrôler les totaux d'un export avant la collecte OFR</span><span lang="en">Check the totals of an export before the OFR collection</span></th><td><span lang="fr">Responsable reporting réglementaire</span><span lang="en">Regulatory reporting manager</span></td><td><span lang="fr">Vérifier schéma, totaux et versions sans rapatrier de données transactionnelles.</span><span lang="en">Verify schema, totals and versions without bringing back transactional data.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Banque, assurance</span><span lang="en">Banking, insurance</span></span><span lang="fr">Expliquer les rejets de validation du registre DORA</span><span lang="en">Explain validation rejections of the DORA register</span></th><td><span lang="fr">Responsable risques TIC</span><span lang="en">ICT risk manager</span></td><td><span lang="fr">Prévalider les références entre tables et expliquer chaque rejet.</span><span lang="en">Pre-validate cross-table references and explain each rejection.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
+          <tr><th scope="row"><span class="sector">PMO</span><span lang="fr">Rapprocher les preuves de décision des projets d'un portefeuille</span><span lang="en">Reconcile the decision evidence of a portfolio's projects</span></th><td><span lang="fr">Directeur de projet, PMO</span><span lang="en">Project director, PMO</span></td><td><span lang="fr">Relier décision, lot, version, contrôle et preuve.</span><span lang="en">Link decision, work package, version, check and evidence.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Finance, achats</span><span lang="en">Finance, purchasing</span></span><span lang="fr">Qualifier les exceptions de la chaîne commande, livraison, facture</span><span lang="en">Qualify exceptions in the order, delivery, invoice chain</span></th><td><span lang="fr">Responsable achats, comptabilité</span><span lang="en">Purchasing lead, accounting</span></td><td><span lang="fr">Caractériser une exception à la fois, paiement hors périmètre.</span><span lang="en">Characterise one exception at a time; payment is out of scope.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
+          <tr><th scope="row"><span class="sector"><span lang="fr">Conformité</span><span lang="en">Compliance</span></span><span lang="fr">Assembler les preuves d'un contrôle sur pièces</span><span lang="en">Assemble the evidence for a document-based audit</span></th><td><span lang="fr">DPO, contrôle interne</span><span lang="en">DPO, internal control</span></td><td><span lang="fr">Index des justificatifs et liste des pièces manquantes.</span><span lang="en">Index of supporting documents and list of missing ones.</span></td><td><span class="status status-reserve"><span lang="fr">En réserve</span><span lang="en">On hold</span></span></td></tr>
         </tbody>
       </table>
     </div>
@@ -245,30 +419,30 @@
 <section class="block" id="competences" aria-labelledby="comp-title">
   <div class="wrap comp-grid">
     <div>
-      <h2 id="comp-title">Compétences</h2>
-      <p class="muted">Chaque compétence renvoie aux projets qui la montrent.</p>
+      <h2 id="comp-title"><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
+      <p class="muted"><span lang="fr">Chaque compétence renvoie aux projets qui la montrent.</span><span lang="en">Each skill links to the projects that show it.</span></p>
       <dl class="skills">
-        <div class="skill"><dt>Qlik Sense et QlikView</dt><dd><span class="skill-d">Modélisation, scripting, performance, administration et MCO</span><span class="skill-p"><a href="projets/veloriax-assurance.html">Veloriax Assurance Labs</a><a href="projets/migration-spotfire-qlik.html">Migration Spotfire vers Qlik Sense</a><a href="projets/qlik-airflow.html">Qlik Cloud orchestré par Airflow</a><a href="projets/pilotage-fidelisation.html">Pilotage de la fidélisation</a></span></dd></div>
-        <div class="skill"><dt>Power BI</dt><dd><span class="skill-d">Modèle en étoile, rapports en lecture seule</span><span class="skill-p"><a href="projets/pilotage-fidelisation.html">Pilotage de la fidélisation</a><a href="projets/lab-sales-analysis.html">Ventes d'un réseau multi-pays</a></span></dd></div>
-        <div class="skill"><dt>Migration BI</dt><dd><span class="skill-d">QlikView, SAS et Spotfire vers Qlik Sense, non-régression</span><span class="skill-p"><a href="projets/migration-spotfire-qlik.html">Migration Spotfire vers Qlik Sense</a><a href="projets/mistral-conversion.html">Conversion d'expressions vérifiée</a></span></dd></div>
-        <div class="skill"><dt>Qualité des données</dt><dd><span class="skill-d">Portes qualité, contrôles bloquants, preuve à la ligne</span><span class="skill-p"><a href="projets/finance-check.html">Finance Check</a><a href="projets/duckdb-quality-gate.html">DuckDB Quality Gate</a><a href="projets/qlik-airflow.html">Qlik Cloud orchestré par Airflow</a><a href="projets/lab-sales-analysis.html">Ventes d'un réseau multi-pays</a></span></dd></div>
-        <div class="skill"><dt>Data engineering</dt><dd><span class="skill-d">Airflow, DuckDB, PostgreSQL, Docker, architecture médaillon</span><span class="skill-p"><a href="projets/qlik-airflow.html">Qlik Cloud orchestré par Airflow</a><a href="projets/duckdb-quality-gate.html">DuckDB Quality Gate</a><a href="projets/lab-sales-analysis.html">Ventes d'un réseau multi-pays</a></span></dd></div>
-        <div class="skill"><dt>SQL</dt><dd><span class="skill-d">SQL Server, PostgreSQL, Oracle, DuckDB</span><span class="skill-p"><a href="projets/migration-spotfire-qlik.html">Migration Spotfire vers Qlik Sense</a><a href="projets/duckdb-quality-gate.html">DuckDB Quality Gate</a><a href="projets/lab-sales-analysis.html">Ventes d'un réseau multi-pays</a></span></dd></div>
-        <div class="skill"><dt>Python et modèles</dt><dd><span class="skill-d">Scoring, prévision, simulation</span><span class="skill-p"><a href="projets/pilotage-fidelisation.html">Pilotage de la fidélisation</a><a href="projets/veloriax-assurance.html">Veloriax Assurance Labs</a></span></dd></div>
-        <div class="skill"><dt>IA appliquée à la BI</dt><dd><span class="skill-d">Assistants tracés, RAG gouverné, vérification des réponses</span><span class="skill-p"><a href="projets/veloriax-assurance.html">Veloriax Assurance Labs</a><a href="projets/mistral-conversion.html">Conversion d'expressions vérifiée</a><a href="projets/rag-entreprise.html">Assistant documentaire gouverné</a><a href="projets/brief-bi-telegram.html">Brief BI dans Telegram</a></span></dd></div>
+        <div class="skill"><dt><span lang="fr">Qlik Sense et QlikView</span><span lang="en">Qlik Sense and QlikView</span></dt><dd><span class="skill-d"><span lang="fr">Modélisation, scripting, performance, administration et MCO</span><span lang="en">Modelling, scripting, performance, administration and run support</span></span><span class="skill-p"><a href="projets/veloriax-assurance.html"><span lang="fr">Veloriax Assurance Labs</span><span lang="en">Veloriax Insurance Labs</span></a><a href="projets/migration-spotfire-qlik.html"><span lang="fr">Migration Spotfire vers Qlik Sense</span><span lang="en">Spotfire to Qlik Sense migration</span></a><a href="projets/qlik-airflow.html"><span lang="fr">Qlik Cloud orchestré par Airflow</span><span lang="en">Qlik Cloud orchestrated by Airflow</span></a><a href="projets/qlik-reload-monitor.html">Qlik Reload Monitor</a><a href="projets/pilotage-fidelisation.html"><span lang="fr">Pilotage de la fidélisation</span><span lang="en">Customer retention steering</span></a></span></dd></div>
+        <div class="skill"><dt>Power BI</dt><dd><span class="skill-d"><span lang="fr">Power Query, DAX, Deneb, modèle en étoile, publication</span><span lang="en">Power Query, DAX, Deneb, star schema, publishing</span></span><span class="skill-p"><a href="projets/observatoire-population-mondiale.html"><span lang="fr">Observatoire de la population mondiale</span><span lang="en">World population observatory</span></a><a href="projets/pilotage-fidelisation.html"><span lang="fr">Pilotage de la fidélisation</span><span lang="en">Customer retention steering</span></a><a href="projets/lab-sales-analysis.html"><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></a></span></dd></div>
+        <div class="skill"><dt><span lang="fr">Migration BI</span><span lang="en">BI migration</span></dt><dd><span class="skill-d"><span lang="fr">QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression</span><span lang="en">QlikView, SAS and Spotfire to Qlik Sense, BI estate audit, non-regression</span></span><span class="skill-p"><a href="projets/enterprise-bi-discovery.html">Enterprise BI Discovery &amp; Migration Assessment</a><a href="projets/migration-spotfire-qlik.html"><span lang="fr">Migration Spotfire vers Qlik Sense</span><span lang="en">Spotfire to Qlik Sense migration</span></a><a href="projets/mistral-conversion.html"><span lang="fr">Conversion d'expressions vérifiée</span><span lang="en">Verified expression conversion</span></a></span></dd></div>
+        <div class="skill"><dt><span lang="fr">Qualité des données</span><span lang="en">Data quality</span></dt><dd><span class="skill-d"><span lang="fr">Portes qualité, contrôles bloquants, preuve à la ligne</span><span lang="en">Quality gates, blocking checks, row-level evidence</span></span><span class="skill-p"><a href="projets/finance-check.html">Finance Check</a><a href="projets/duckdb-quality-gate.html">DuckDB Quality Gate</a><a href="projets/qlik-airflow.html"><span lang="fr">Qlik Cloud orchestré par Airflow</span><span lang="en">Qlik Cloud orchestrated by Airflow</span></a><a href="projets/lab-sales-analysis.html"><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></a><a href="projets/veloriax-habitat.html">Veloriax Habitat Lab</a></span></dd></div>
+        <div class="skill"><dt>Data engineering</dt><dd><span class="skill-d"><span lang="fr">Airflow, DuckDB, PostgreSQL, Docker, architecture médaillon</span><span lang="en">Airflow, DuckDB, PostgreSQL, Docker, medallion architecture</span></span><span class="skill-p"><a href="projets/qlik-airflow.html"><span lang="fr">Qlik Cloud orchestré par Airflow</span><span lang="en">Qlik Cloud orchestrated by Airflow</span></a><a href="projets/duckdb-quality-gate.html">DuckDB Quality Gate</a><a href="projets/lab-sales-analysis.html"><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></a><a href="projets/pipeline-lens.html">Pipeline Lens</a><a href="projets/veloriax-habitat.html">Veloriax Habitat Lab</a></span></dd></div>
+        <div class="skill"><dt>SQL</dt><dd><span class="skill-d">SQL Server, PostgreSQL, Oracle, DuckDB</span><span class="skill-p"><a href="projets/migration-spotfire-qlik.html"><span lang="fr">Migration Spotfire vers Qlik Sense</span><span lang="en">Spotfire to Qlik Sense migration</span></a><a href="projets/duckdb-quality-gate.html">DuckDB Quality Gate</a><a href="projets/lab-sales-analysis.html"><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></a></span></dd></div>
+        <div class="skill"><dt><span lang="fr">Python et modèles</span><span lang="en">Python and models</span></dt><dd><span class="skill-d"><span lang="fr">Scoring, prévision, simulation</span><span lang="en">Scoring, forecasting, simulation</span></span><span class="skill-p"><a href="projets/pilotage-fidelisation.html"><span lang="fr">Pilotage de la fidélisation</span><span lang="en">Customer retention steering</span></a><a href="projets/veloriax-assurance.html"><span lang="fr">Veloriax Assurance Labs</span><span lang="en">Veloriax Insurance Labs</span></a></span></dd></div>
+        <div class="skill"><dt><span lang="fr">IA appliquée à la BI</span><span lang="en">AI applied to BI</span></dt><dd><span class="skill-d"><span lang="fr">Assistants tracés, RAG gouverné, vérification des réponses</span><span lang="en">Traced assistants, governed RAG, answer verification</span></span><span class="skill-p"><a href="projets/veloriax-assurance.html"><span lang="fr">Veloriax Assurance Labs</span><span lang="en">Veloriax Insurance Labs</span></a><a href="projets/mistral-conversion.html"><span lang="fr">Conversion d'expressions vérifiée</span><span lang="en">Verified expression conversion</span></a><a href="projets/rag-entreprise.html"><span lang="fr">Assistant documentaire gouverné</span><span lang="en">Governed document assistant</span></a><a href="projets/brief-bi-telegram.html"><span lang="fr">Brief BI dans Telegram</span><span lang="en">BI brief in Telegram</span></a><a href="projets/agent-six.html"><span lang="fr">Agent Six, plateforme multi-agents gouvernée</span><span lang="en">Agent Six, a governed multi-agent platform</span></a><a href="projets/hermes-squad-operations.html">Hermes Squad Operations</a><a href="projets/bi-agent-investigator.html">BI Agent Investigator</a><a href="projets/immo-agentic-ai.html">Immo Agentic AI</a></span></dd></div>
       </dl>
     </div>
     <div>
-      <h2>Parcours</h2>
-      <p class="muted">Missions récentes en freelance. Le détail est dans le CV.</p>
+      <h2 id="parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></h2>
+      <p class="muted"><span lang="fr">Missions récentes en freelance. Le détail est dans le CV.</span><span lang="en">Recent freelance assignments. Details are in the CV.</span></p>
       <ol class="timeline">
-        <li><span class="t-when">Depuis 2023</span><span class="t-role">Lead BI, référent plateforme Qlik Sense et MCO</span><span class="t-org">Galian-SMABTP, Paris</span><span class="t-text">Deux migrations Qlik Sense, reportings SQL Server vers PostgreSQL, décommissionnement SAS, supervision des rechargements.</span></li>
-        <li><span class="t-when">2023</span><span class="t-role">Développeur BI Qlik Sense</span><span class="t-org">Mercuria, Genève</span><span class="t-text">Réconciliation de deux portefeuilles de trading et tableaux de bord de suivi.</span></li>
-        <li><span class="t-when">2022 – 2023</span><span class="t-role">Expert BI Qlik Sense et MCO</span><span class="t-org">BNP Paribas Cardif, Nanterre</span><span class="t-text">Applications de 535 millions de lignes optimisées, migration de plateforme, MCO.</span></li>
-        <li><span class="t-when">2021 – 2022</span><span class="t-role">Référent technique BI Qlik Sense</span><span class="t-org">Airbus, Toulouse</span><span class="t-text">Reporting des programmes A320 à A380, agilité SAFe.</span></li>
-        <li><span class="t-when">2021</span><span class="t-role">Référent technique BI Qlik Sense</span><span class="t-org">RATP Dev, Paris</span><span class="t-text">Applications siège et ventes, ingestion depuis Amazon S3 et Snowflake.</span></li>
+        <li><span class="t-when"><span lang="fr">Depuis 2023</span><span lang="en">Since 2023</span></span><span class="t-role"><span lang="fr">Lead BI, référent plateforme Qlik Sense et MCO</span><span lang="en">BI lead, Qlik Sense platform owner and run support</span></span><span class="t-org">Galian-SMABTP, Paris</span><span class="t-text"><span lang="fr">Deux migrations Qlik Sense, reportings SQL Server vers PostgreSQL, décommissionnement SAS, supervision des rechargements.</span><span lang="en">Two Qlik Sense migrations, SQL Server to PostgreSQL reporting, SAS decommissioning, reload monitoring.</span></span></li>
+        <li><span class="t-when">2023</span><span class="t-role"><span lang="fr">Développeur BI Qlik Sense</span><span lang="en">Qlik Sense BI developer</span></span><span class="t-org"><span lang="fr">Mercuria, Genève</span><span lang="en">Mercuria, Geneva</span></span><span class="t-text"><span lang="fr">Réconciliation de deux portefeuilles de trading et tableaux de bord de suivi.</span><span lang="en">Reconciliation of two trading portfolios and monitoring dashboards.</span></span></li>
+        <li><span class="t-when">2022 – 2023</span><span class="t-role"><span lang="fr">Expert BI Qlik Sense et MCO</span><span lang="en">Qlik Sense BI expert and run support</span></span><span class="t-org">BNP Paribas Cardif, Nanterre</span><span class="t-text"><span lang="fr">Applications de 535 millions de lignes optimisées, migration de plateforme, MCO.</span><span lang="en">535-million-row applications optimised, platform migration, run support.</span></span></li>
+        <li><span class="t-when">2021 – 2022</span><span class="t-role"><span lang="fr">Référent technique BI Qlik Sense</span><span lang="en">Qlik Sense BI technical lead</span></span><span class="t-org">Airbus, Toulouse</span><span class="t-text"><span lang="fr">Reporting des programmes A320 à A380, agilité SAFe.</span><span lang="en">Reporting for the A320 to A380 programmes, SAFe agile.</span></span></li>
+        <li><span class="t-when">2021</span><span class="t-role"><span lang="fr">Référent technique BI Qlik Sense</span><span lang="en">Qlik Sense BI technical lead</span></span><span class="t-org">RATP Dev, Paris</span><span class="t-text"><span lang="fr">Applications siège et ventes, ingestion depuis Amazon S3 et Snowflake.</span><span lang="en">Head office and sales applications, ingestion from Amazon S3 and Snowflake.</span></span></li>
       </ol>
-      <a class="btn btn-ghost" href="assets/CV_Cedric_NANA.pdf" download><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Télécharger le CV complet</a>
+      <a class="btn btn-ghost" href="assets/CV_Cedric_NANA.pdf" download><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span lang="fr">Télécharger le CV complet</span><span lang="en">Download the full CV (in French)</span></a>
     </div>
   </div>
 </section>
@@ -276,16 +450,16 @@
 <footer class="foot" id="contact">
   <div class="wrap foot-in">
     <div>
-      <h2>Parlons de votre prochain projet data.</h2>
-      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+      <h2><span lang="fr">Parlons de votre prochain projet data.</span><span lang="en">Let's talk about your next data project.</span></h2>
+      <p><span lang="fr">Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</span><span lang="en">BI migration, Qlik Sense platform, reliable published figures: I am available as a freelancer, hybrid or remote from the Paris region.</span></p>
     </div>
     <ul class="contact-list">
       <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
       <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
-      <li><a href="assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+      <li><a href="assets/CV_Cedric_NANA.pdf" download><span lang="fr">Télécharger le CV (PDF)</span><span lang="en">Download the CV (PDF, in French)</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
     </ul>
   </div>
-  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+  <div class="wrap foot-note"><p><span lang="fr">Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience : la langue et le thème choisis restent dans votre navigateur.</span><span lang="en">The demos use fictitious or public data. No cookies, no analytics: the language and theme you choose stay in your browser.</span></p></div>
 </footer>
 </body>
 </html>

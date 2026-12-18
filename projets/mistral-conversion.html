@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
 <title>Conversion d'expressions vérifiée · Cédric NANA</title>
 <meta name="description" content="Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ? 1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.">
 <link rel="canonical" href="https://cnanaj-wq.github.io/projets/mistral-conversion.html">
@@ -13,21 +14,28 @@
 <meta property="og:url" content="https://cnanaj-wq.github.io/projets/mistral-conversion.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/js/prefs.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
 <script src="../assets/vendor/motion.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+<body data-title-fr="Conversion d'expressions vérifiée · Cédric NANA" data-title-en="Verified expression conversion · Cédric NANA">
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="../index.html">Cédric NANA</a>
-    <nav aria-label="Sections">
-      <a href="../index.html#projets">Projets</a>
+    <a class="brand" href="../index.html" aria-label="Cédric NANA, accueil" data-i18n-attr="aria-label" data-fr="Cédric NANA, accueil" data-en="Cédric NANA, home"><span lang="fr">Du besoin métier au produit Data</span><span lang="en">From business need to data product</span></a>
+    <nav aria-label="Sections" data-i18n-attr="aria-label" data-fr="Sections" data-en="Sections">
+      <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
       <a href="../index.html#mvp">MVP</a>
-      <a href="../index.html#competences">Compétences</a>
+      <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></a>
       <a href="../index.html#contact">Contact</a>
-      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)" data-i18n-attr="aria-label" data-fr="Télécharger le CV (PDF)" data-en="Download the CV (PDF, in French)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Mode sombre" data-i18n-attr="aria-label" data-fr="Mode sombre" data-en="Dark mode"><svg class="i-moon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z"/></svg><svg class="i-sun" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
+      <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label" data-fr="Langue" data-en="Language">
+        <button type="button" data-set-lang="fr" aria-pressed="true" aria-label="Français" data-i18n-attr="aria-label" data-fr="Français" data-en="French">FR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Anglais" data-i18n-attr="aria-label" data-fr="Anglais" data-en="English">EN</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -35,36 +43,36 @@
 
 <article class="detail">
   <div class="wrap detail-head">
-    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a>
-    <h1>Conversion d'expressions vérifiée</h1>
-    <p class="d-q">Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ?</p>
-    <p class="d-a">1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.</p>
-    <p class="d-tags"><span class="tag">Python</span><span class="tag">API Mistral</span><span class="tag">Qlik Sense Cloud</span></p>
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <h1><span lang="fr">Conversion d'expressions vérifiée</span><span lang="en">Verified expression conversion</span></h1>
+    <p class="d-q"><span lang="fr">Un modèle de langage peut-il réécrire des expressions Spotfire pour Qlik Sense ?</span><span lang="en">Can a language model rewrite Spotfire expressions for Qlik Sense?</span></p>
+    <p class="d-a"><span lang="fr">1 sur 5 au premier essai, 5 sur 5 quand Qlik Sense lui renvoie son erreur.</span><span lang="en">1 out of 5 on the first try, 5 out of 5 when Qlik Sense sends back its error.</span></p>
+    <p class="d-tags"><span class="tag">Python</span><span class="tag"><span lang="fr">API Mistral</span><span lang="en">Mistral API</span></span><span class="tag">Qlik Sense Cloud</span></p>
     <div class="actions">
-        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/mistral-ai/" rel="noopener">Voir le site du projet <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
-        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/mistral-ai" rel="noopener">Voir le code sur GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/mistral-ai/" rel="noopener"><span lang="fr">Voir le site du projet</span><span lang="en">See the project site</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/mistral-ai" rel="noopener"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
     </div>
   </div>
   <div class="wrap">
     <dl class="figures">
-      <div><dt>expressions de difficulté croissante</dt><dd>5</dd></div>
-      <div><dt>lignes de données</dt><dd>10 352</dd></div>
-      <div><dt>conversions conformes sur 5</dt><dd>1 → 5</dd></div>
-      <div><dt>demandes au total</dt><dd>11</dd></div>
+      <div><dt><span lang="fr">expressions de difficulté croissante</span><span lang="en">expressions of increasing difficulty</span></dt><dd>5</dd></div>
+      <div><dt><span lang="fr">lignes de données</span><span lang="en">rows of data</span></dt><dd><span lang="fr">10 352</span><span lang="en">10,352</span></dd></div>
+      <div><dt><span lang="fr">conversions conformes sur 5</span><span lang="en">compliant conversions out of 5</span></dt><dd>1 → 5</dd></div>
+      <div><dt><span lang="fr">demandes au total</span><span lang="en">requests in total</span></dt><dd>11</dd></div>
     </dl>
     <figure class="shot">
-      <img src="../assets/img/mistral-conversion.jpg" alt="Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict." width="1280" height="800" decoding="async">
-      <figcaption>Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict.</figcaption>
+      <img src="../assets/img/mistral-conversion.jpg" alt="Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict." data-i18n-attr="alt" data-fr="Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict." data-en="The project site: each conversion, its execution in Qlik Sense and its verdict." width="1280" height="800" decoding="async">
+      <figcaption><span lang="fr">Le site du projet : chaque conversion, son exécution dans Qlik Sense et son verdict.</span><span lang="en">The project site: each conversion, its execution in Qlik Sense and its verdict.</span></figcaption>
     </figure>
     <div class="prose">
-      <section><h2>Contexte</h2><p>Migrer un tableau de bord de Spotfire vers Qlik Sense oblige à réécrire chaque expression : les deux outils ne filtrent pas les données de la même façon. La question : un modèle de langage peut-il faire cette réécriture, et peut-on le vérifier sans le croire sur parole ?</p></section>
-      <section><h2>Données</h2><p>Les données fictives d'Orvane Distribution, reprises du projet de migration : 3 tables, 10 352 lignes, 5 expressions.</p></section>
-      <section><h2>Démarche</h2><ol class="steps"><li>Un script recalcule chaque valeur attendue depuis les données, sans Qlik ni Mistral.</li><li>Mistral reçoit l'expression Spotfire et le modèle Qlik, avec les champs renommés.</li><li>Chaque réponse est exécutée dans Qlik Sense Cloud et comparée à la valeur attendue.</li><li>Si elle n'est pas conforme, Mistral reçoit sa réponse et le retour de Qlik, sans la valeur attendue.</li><li>Après deux corrections sans succès, l'expert BI réécrit l'expression à la main.</li></ol></section>
-      <section><h2>Résultats</h2><ul class="results"><li>Premier essai : 1 expression conforme sur 5. Les quatre échecs ont la même cause, une règle de syntaxe des analyses d'ensembles.</li><li>Avec le retour de Qlik Sense : 5 sur 5, en 11 demandes au total.</li><li>Mistral n'a pas trouvé la règle : il l'a contournée en listant les valeurs une à une.</li></ul></section>
-      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>Une conversion peut ressembler à du Qlik correct, se lire très bien et ne rien calculer. C'est la boucle convertir, exécuter, corriger qui fait passer de 1 à 5 sur 5, pas la conversion seule. Cinq expressions ne suffisent pas pour conclure sur un tableau de bord entier.</p></section>
+      <section><h2><span lang="fr">Contexte</span><span lang="en">Context</span></h2><p><span lang="fr">Migrer un tableau de bord de Spotfire vers Qlik Sense oblige à réécrire chaque expression : les deux outils ne filtrent pas les données de la même façon. La question : un modèle de langage peut-il faire cette réécriture, et peut-on le vérifier sans le croire sur parole ?</span><span lang="en">Migrating a dashboard from Spotfire to Qlik Sense means rewriting every expression: the two tools don't filter data the same way. The question: can a language model do this rewriting, and can we check it without taking its word for it?</span></p></section>
+      <section><h2><span lang="fr">Données</span><span lang="en">Data</span></h2><p><span lang="fr">Les données fictives d'Orvane Distribution, reprises du projet de migration : 3 tables, 10 352 lignes, 5 expressions.</span><span lang="en">Orvane Distribution's fictitious data, reused from the migration project: 3 tables, 10,352 rows, 5 expressions.</span></p></section>
+      <section><h2><span lang="fr">Démarche</span><span lang="en">Approach</span></h2><ol class="steps"><li><span lang="fr">Un script recalcule chaque valeur attendue depuis les données, sans Qlik ni Mistral.</span><span lang="en">A script recomputes each expected value from the data, without Qlik or Mistral.</span></li><li><span lang="fr">Mistral reçoit l'expression Spotfire et le modèle Qlik, avec les champs renommés.</span><span lang="en">Mistral receives the Spotfire expression and the Qlik model, with renamed fields.</span></li><li><span lang="fr">Chaque réponse est exécutée dans Qlik Sense Cloud et comparée à la valeur attendue.</span><span lang="en">Each answer is run in Qlik Sense Cloud and compared with the expected value.</span></li><li><span lang="fr">Si elle n'est pas conforme, Mistral reçoit sa réponse et le retour de Qlik, sans la valeur attendue.</span><span lang="en">If it doesn't match, Mistral receives its answer and Qlik's feedback, without the expected value.</span></li><li><span lang="fr">Après deux corrections sans succès, l'expert BI réécrit l'expression à la main.</span><span lang="en">After two unsuccessful corrections, the BI expert rewrites the expression by hand.</span></li></ol></section>
+      <section><h2><span lang="fr">Résultats</span><span lang="en">Results</span></h2><ul class="results"><li><span lang="fr">Premier essai : 1 expression conforme sur 5. Les quatre échecs ont la même cause, une règle de syntaxe des analyses d'ensembles.</span><span lang="en">First try: 1 expression out of 5 compliant. The four failures share one cause, a set analysis syntax rule.</span></li><li><span lang="fr">Avec le retour de Qlik Sense : 5 sur 5, en 11 demandes au total.</span><span lang="en">With Qlik Sense feedback: 5 out of 5, in 11 requests in total.</span></li><li><span lang="fr">Mistral n'a pas trouvé la règle : il l'a contournée en listant les valeurs une à une.</span><span lang="en">Mistral did not find the rule: it worked around it by listing values one by one.</span></li></ul></section>
+      <section class="takeaway"><h2><span lang="fr">Ce que j'en retiens</span><span lang="en">What I take away</span></h2><p><span lang="fr">Une conversion peut ressembler à du Qlik correct, se lire très bien et ne rien calculer. C'est la boucle convertir, exécuter, corriger qui fait passer de 1 à 5 sur 5, pas la conversion seule. Cinq expressions ne suffisent pas pour conclure sur un tableau de bord entier.</span><span lang="en">A conversion can look like correct Qlik, read very well and compute nothing. It's the convert, run, correct loop that takes you from 1 to 5 out of 5, not the conversion alone. Five expressions are not enough to conclude on a whole dashboard.</span></p></section>
     </div>
-    <nav class="next" aria-label="Projet suivant">
-      <a href="lab-sales-analysis.html"><span class="muted">Projet suivant</span><span class="next-title">Ventes d'un réseau multi-pays</span></a>
+    <nav class="next" aria-label="Projet suivant" data-i18n-attr="aria-label" data-fr="Projet suivant" data-en="Next project">
+      <a href="lab-sales-analysis.html"><span class="muted"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></span><span class="next-title"><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></span></a>
     </nav>
   </div>
 </article>
@@ -72,16 +80,16 @@
 <footer class="foot" id="contact">
   <div class="wrap foot-in">
     <div>
-      <h2>Parlons de votre prochain projet data.</h2>
-      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+      <h2><span lang="fr">Parlons de votre prochain projet data.</span><span lang="en">Let's talk about your next data project.</span></h2>
+      <p><span lang="fr">Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</span><span lang="en">BI migration, Qlik Sense platform, reliable published figures: I am available as a freelancer, hybrid or remote from the Paris region.</span></p>
     </div>
     <ul class="contact-list">
       <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
       <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
-      <li><a href="../assets/CV_Cedric_NANA.pdf" download>Télécharger le CV (PDF) <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download><span lang="fr">Télécharger le CV (PDF)</span><span lang="en">Download the CV (PDF, in French)</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
     </ul>
   </div>
-  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+  <div class="wrap foot-note"><p><span lang="fr">Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience : la langue et le thème choisis restent dans votre navigateur.</span><span lang="en">The demos use fictitious or public data. No cookies, no analytics: the language and theme you choose stay in your browser.</span></p></div>
 </footer>
 </body>
 </html>

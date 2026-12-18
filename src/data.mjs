@@ -3,13 +3,13 @@
 
 export const site = {
   nom: 'Cédric NANA',
-  role: 'Expert Qlik Sense et lead BI & Data',
+  role: 'Consultant senior BI & Data, expert Qlik Sense',
   url: 'https://cnanaj-wq.github.io/',
   cv: 'assets/CV_Cedric_NANA.pdf',
   linkedin: 'https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/',
   github: 'https://github.com/cnanaj-wq',
   description:
-    "Portfolio de Cédric NANA, expert Qlik Sense et lead BI & Data : projets BI, data engineering et qualité des données, avec démos en ligne.",
+    "Portfolio de Cédric NANA, consultant senior BI & Data et expert Qlik Sense : du besoin métier au produit Data, projets BI, data engineering, qualité des données et IA appliquée, avec démos en ligne.",
 };
 
 const gh = (r) => `https://github.com/cnanaj-wq/${r}`;
@@ -124,6 +124,42 @@ export const projets = [
     ],
     retiens:
       "Automatiser une migration ne suffit pas : il faut aussi vérifier ce qu'elle produit. Sans le contrôle SQL, l'erreur de conversion sur neuf indicateurs serait passée inaperçue.",
+  },
+  {
+    slug: 'enterprise-bi-discovery',
+    titre: 'Enterprise BI Discovery & Migration Assessment',
+    question: 'Que contient vraiment un patrimoine décisionnel, et qu\'est-ce qui casse si on le migre ?',
+    reponse: 'Un audit automatisé : inventaire des métadonnées, dépendances, analyse d\'impact et historique des traitements, avant toute migration.',
+    tags: ['Python', 'BigQuery', 'SQL'],
+    code: gh('enterprise-bi-discovery'),
+    image: 'enterprise-bi-discovery.jpg',
+    legende: 'L\'architecture : collecte, modèle commun de métadonnées, lineage et suivi des traitements, puis restitution.',
+    chiffres: [
+      ['329', 'objets inventoriés'],
+      ['23', 'flux SQL résolus, 0 erreur d\'analyse'],
+      ['582', 'traitements collectés sur 90 jours'],
+      ['6,2 s', 'pour collecter l\'historique des traitements'],
+    ],
+    contexte:
+      "Avant une migration, une modernisation ou une reprise en MCO, on passe des semaines à inventorier à la main ce qui existe : tables, vues, dépendances, traitements. Le projet part des métadonnées et de l'historique technique déjà disponibles pour réduire ce temps, identifier les dépendances, préparer les analyses d'impact et cibler les ateliers métier.",
+    donnees:
+      "Deux projets BigQuery de laboratoire : 3 datasets, 28 tables, 8 vues, 290 colonnes, et 90 jours d'historique des traitements. La collecte se limite au périmètre autorisé pour le compte utilisé, avec le moindre privilège et sans clé déposée dans le dépôt.",
+    demarche: [
+      'Inventorier : un collecteur BigQuery alimente un modèle commun de métadonnées, prévu pour accueillir d\'autres sources.',
+      'Relier : l\'analyse SQL des vues reconstruit les flux et les dépendances entre objets.',
+      'Mesurer l\'impact : un tableau de bord local reconstruit, pour un objet choisi, ses dépendances amont et aval, directes et indirectes.',
+      'Observer l\'activité : durées, échecs et volumes de chaque traitement sur 90 jours.',
+      'Restituer et tracer : rapport HTML autonome, exports SVG et PNG, chaque exécution chronométrée et archivée.',
+    ],
+    resultats: [
+      '329 objets inventoriés et 326 relations structurelles sur deux projets.',
+      '23 flux SQL résolus, aucune erreur d\'analyse ; une référence système historique identifiée et classée à part.',
+      '582 traitements collectés sur 90 jours, durée connue pour chacun, 3 échecs observés.',
+      'Résultats propres au laboratoire, au périmètre et aux autorisations utilisés : ce n\'est pas une mesure de production.',
+      'À venir : connecteurs Looker, SAS Viya, Qlik Cloud et Power BI, score de complexité et préparation des lots de migration, portes qualité de non-régression.',
+    ],
+    retiens:
+      "Il ne s'agit pas de recréer le catalogue de l'entreprise : je réutilise les outils de gouvernance déjà présents et je complète seulement ce qui manque à la migration, après validation du client. Et un objet absent du graphe n'est pas pour autant inutilisé : le rapport le présente à part plutôt que de conclure trop vite.",
   },
   {
     slug: 'qlik-airflow',
@@ -268,6 +304,43 @@ export const projets = [
       "Réessayer ne corrige pas un écart de données : les portes qualité n'ont aucun nouvel essai automatique. Et un rapport doit dire jusqu'à quelle date ses chiffres sont complets.",
   },
   {
+    slug: 'observatoire-population-mondiale',
+    titre: 'Observatoire de la population mondiale',
+    question: 'Combien sommes-nous, à quel rythme la population augmente-t-elle, et où ?',
+    reponse: 'Un rapport Power BI publié, construit de A à Z à partir d\'un CSV brut de la Banque mondiale.',
+    tags: ['Power BI', 'DAX', 'Power Query', 'Deneb', 'Python'],
+    demo: pages('observatoire-population-mondiale'),
+    code: gh('observatoire-population-mondiale'),
+    image: 'observatoire-population-mondiale.jpg',
+    legende: 'Le rapport publié sur le service Power BI : six KPI, carte du monde, courbe 1960-2021 et top 10.',
+    chiffres: [
+      ['217', 'pays suivis de 1960 à 2021'],
+      ['65', 'mesures DAX'],
+      ['3', 'visuels Deneb (Vega)'],
+      ['7,84 Md', 'habitants en 2021, 2,58 fois plus qu\'en 1960'],
+    ],
+    contexte:
+      "Construire une application Power BI de A à Z, chaque étape réalisée à la main dans Power BI Desktop : import, préparation, modèle, mesures, visuels, publication. Une seule page doit répondre en un coup d'œil à trois questions, combien, à quel rythme et où, et tout se recalcule quand on choisit une année.",
+    donnees:
+      "Données publiques de la Banque mondiale, indicateur SP.POP.TOTL : 266 zones (217 pays et 49 agrégats) sur 62 années, de 1960 à 2021. Le fichier a une colonne par année et arrive en encodage Windows 1252.",
+    demarche: [
+      'Préparer en Power Query (langage M) : encodage corrigé en UTF-8, 62 colonnes d\'années dépivotées en 16 387 lignes, aucune année écrite à la main.',
+      'Modéliser en étoile : Dim_Zone (217 pays, 49 agrégats), Dim_Année générée de l\'année min à l\'année max, table de mesures.',
+      'Mesurer : 65 mesures DAX pour les six KPI, leurs comparaisons fléchées, leurs couleurs et les titres dynamiques.',
+      'Visualiser : carte du monde, frise des années et courbe mondiale en Deneb (Vega) ; rapport au format PBIP, page générée par script Python.',
+      'Vérifier puis publier : la vue de requête DAX a prouvé que 2021 était bien dans les données avant de changer de visuel ; publication sur le service Power BI.',
+    ],
+    resultats: [
+      'La population mondiale a été multipliée par 2,58 entre 1960 (3,03 Md) et 2021 (7,84 Md).',
+      'La croissance a culminé à 2,13 % en 1971 ; elle n\'est plus que de 0,94 % en 2021.',
+      'Le plus fort gain en un an date de 1990 (+90,1 M) ; en 2021, +72,7 M restent considérables.',
+      '14 pays dépassent 100 M d\'habitants en 2021, contre 4 en 1960.',
+      'Un site GitHub Pages rejoue le rapport avec les mêmes chiffres, générés depuis le modèle, sans licence Power BI.',
+    ],
+    retiens:
+      "Un fichier qui ne donne qu'un chiffre par pays et par année peut répondre à trois questions, à condition que chaque indicateur porte une comparaison qui lui donne du sens. Et quand un visuel n'affiche pas une valeur, je vérifie d'abord la donnée avec une requête DAX avant de conclure. Limite assumée : le rapport publié est un instantané, l'actualisation planifiée demandera une source en ligne.",
+  },
+  {
     slug: 'rag-entreprise',
     titre: 'Assistant documentaire gouverné',
     question: 'Comment un assistant documentaire respecte-t-il les droits de chacun ?',
@@ -338,13 +411,283 @@ export const projets = [
     retiens:
       "Imposer de séparer les faits des hypothèses change la qualité d'un brief. Cinq essais sur deux jeux fictifs ne valent pas une validation générale, et l'installation n'est pas prête pour la production : je l'écris dans le projet.",
   },
+  {
+    slug: 'veloriax-habitat',
+    titre: 'Veloriax Habitat Lab',
+    question: 'Peut-on présenter ce chiffre d\'affaires au comité, et s\'y fier ?',
+    reponse: '129,93 M€ de chiffre d\'affaires 2026, chargé dans BigQuery, contrôlé 13 fois sur 13 et restitué dans Looker Studio.',
+    tags: ['BigQuery', 'Looker', 'SQL', 'Python'],
+    demo: pages('Veloriax-habitat-lab'),
+    demoLabel: 'Voir le site du projet',
+    code: gh('Veloriax-habitat-lab'),
+    image: 'veloriax-habitat.jpg',
+    legende: 'Le parcours du lab : 25 tables chargées dans BigQuery, 9 vues de calcul, 13 contrôles, puis le rapport Looker Studio.',
+    chiffres: [
+      ['2 219 346', 'lignes synthétiques'],
+      ['25', 'tables chargées dans BigQuery'],
+      ['13 / 13', 'contrôles conformes'],
+      ['129,93 M€', 'chiffre d\'affaires 2026 (-0,03 %)'],
+    ],
+    contexte:
+      "Veloriax Habitat est une société fictive qui vend, loue et assure des logements. Chaque mois, le comité de direction pose trois questions : combien avons-nous facturé, est-ce mieux que l'an dernier, et peut-on présenter ce chiffre ?",
+    donnees:
+      "Données entièrement synthétiques, de janvier 2023 à décembre 2026 : ventes, baux, quittancement, encaissements, occupation, contrats d'assurance, primes et sinistres. Deux générateurs Python déterministes et un manifeste d'empreintes.",
+    demarche: [
+      'Modéliser : 25 tables reliées pour la vente, la location et l\'assurance, avec un dictionnaire et des règles de jointure.',
+      'Charger : les 25 tables dans BigQuery telles quelles ; rien n\'est corrigé en silence.',
+      'Calculer : 9 vues de reporting, dont le chiffre d\'affaires (loyers quittancés + primes acquises) et la date du dernier chargement.',
+      'Contrôler : 13 totaux recalculés et comparés à une référence Python indépendante ; un seul écart et le chiffre n\'est pas publié.',
+      'Restituer : un rapport Looker Studio relié à BigQuery, avec une pastille rouge si le dernier chargement a plus de 24 heures, et sa version web.',
+    ],
+    resultats: [
+      'Chiffre d\'affaires 2026 : 129,93 M€, stable par rapport à 2025 (-0,03 %), à 97,2 % issu de la location.',
+      'Ventes nettes 2026 : 4,83 Md€ (+0,48 %) ; 13 836 réservations et 1 290 annulations.',
+      'Taux d\'occupation 87,0 %, 98,5 % des loyers encaissés ; ratio sinistres / primes de 13,8 %.',
+      'Réconciliation 2023-2026 : 514 361 781,35 € dans BigQuery comme dans la référence, écart 0,00 €. Les ratios ne représentent aucun marché réel.',
+    ],
+    retiens:
+      "Un chiffre ne vaut que s'il se recalcule. La définition du chiffre d'affaires reste une hypothèse de lab à faire valider par le métier ; ce qui protège le comité, ce sont les contrôles et la date de chargement affichée.",
+  },
+  {
+    slug: 'qlik-reload-monitor',
+    titre: 'Qlik Reload Monitor',
+    question: 'Que se passe-t-il vraiment pendant un rechargement Qlik ?',
+    reponse: 'Une vue en direct des rechargements Qlik Sense et QlikView, en lecture seule : section, table, lignes, QVD, alertes.',
+    tags: ['Qlik Sense', 'Python', 'FastAPI', 'React', 'SQLite'],
+    code: gh('qlik-reload-monitor'),
+    image: 'qlik-reload-monitor.jpg',
+    legende: 'L\'architecture : un modèle d\'événement commun à Qlik Sense et QlikView, une API en lecture seule, une vue en direct.',
+    chiffres: [
+      ['2', 'plateformes : Qlik Sense et QlikView'],
+      ['3', 'scénarios de démo : réussi, lent, en erreur'],
+      ['0', 'action sur Qlik : lecture seule'],
+      ['1', 'modèle d\'événement commun'],
+    ],
+    contexte:
+      "Un rechargement Qlik peut réussir, ralentir, échouer en partie ou produire des QVD inattendus sans que l'exploitation en ait une vue consolidée. Les questions reviennent : quelle section tourne, quelle table, combien de lignes, quel QVD est écrit et quand il est stable.",
+    donnees:
+      "Journaux de rechargement et métadonnées des dossiers QVD (taille, date), lus sans jamais être modifiés. La démo rejoue trois scénarios simulés.",
+    demarche: [
+      'Normaliser : Qlik Sense et QlikView convertis en un seul modèle d\'événement.',
+      'Conserver : SQLite, numéros de séquence, dédoublonnage, état reconstruit après redémarrage.',
+      'Surveiller les QVD : croissance sur disque, état « en écriture » puis « stable ».',
+      'Diffuser : API FastAPI en lecture seule, flux SSE avec reprise après coupure, interface React.',
+      'Alerter : mail sur rechargement en échec, dédoublonné, avec un mode test sans envoi.',
+    ],
+    resultats: [
+      'Vue LIVE RELOAD, historique dépliable et détail par occurrence.',
+      'Avertissements et erreurs suivis étape par étape.',
+      'Prototype : les adaptateurs de vrais journaux Qlik sont la prochaine étape, et c\'est écrit dans le dépôt.',
+    ],
+    retiens:
+      "Pour l'exploitation, la confiance vient d'abord de la lecture seule : l'outil ne lance, n'arrête et ne supprime rien. Un seul modèle d'événement évite d'écrire deux interfaces.",
+  },
+  {
+    slug: 'pipeline-lens',
+    titre: 'Pipeline Lens',
+    question: 'Comment rendre un pipeline Airflow lisible pour quelqu\'un qui n\'est pas développeur ?',
+    reponse: 'Une interface de suivi métier au-dessus d\'Airflow 3 : étapes, statuts, durées, volumes et rejeu contrôlé.',
+    tags: ['Apache Airflow', 'Docker', 'PostgreSQL', 'React', 'GitHub Actions'],
+    code: gh('pipeline-lens-lab'),
+    image: 'pipeline-lens.jpg',
+    legende: 'Le lab en local : Pipeline Lens lit l\'API d\'Airflow par un proxy, la supervision technique reste à part.',
+    chiffres: [
+      ['5', 'services locaux : Lens, Airflow, Grafana, Prometheus, Mailpit'],
+      ['3.4', 'version d\'Apache Airflow'],
+      ['1', 'seule écriture autorisée : le rejeu contrôlé'],
+      ['100 %', 'données synthétiques'],
+    ],
+    contexte:
+      "L'interface d'Airflow sert aux développeurs. Un responsable de données veut savoir en un coup d'œil si l'extraction, la transformation et le chargement ont tourné, combien de lignes sont passées et quoi relancer.",
+    donnees:
+      "Données 100 % synthétiques. Les volumes viennent de chaque tâche, qui publie son nombre de lignes ; sans publication, Lens affiche « non mesuré ».",
+    demarche: [
+      'Orchestrer : Apache Airflow 3.4 et PostgreSQL dans Docker, ports ouverts sur 127.0.0.1 seulement.',
+      'Lire : un proxy local obtient un jeton auprès de l\'API Airflow ; le navigateur ne voit ni mot de passe ni jeton.',
+      'Protéger : toute écriture refusée, sauf le rejeu contrôlé, entouré de garde-fous.',
+      'Superviser : Prometheus et Grafana pour la santé technique, Mailpit pour tester les alertes d\'échec.',
+      'Contrôler : vérification automatique des DAG par GitHub Actions ; installation reproductible par script.',
+    ],
+    resultats: [
+      'Vue métier extraction → transformation → chargement, avec statuts, durées, volumes et historique.',
+      'Aucun chiffre inventé : une tâche qui ne publie pas son volume est marquée « non mesuré ».',
+      'Le code d\'Airflow n\'est pas modifié : Lens ne dépend que de son API.',
+    ],
+    retiens:
+      "Une vue de suivi utile dit aussi ce qu'elle ne sait pas. Le « non mesuré » est plus honnête qu'un zéro.",
+  },
+  {
+    slug: 'bi-agent-investigator',
+    titre: 'BI Agent Investigator',
+    question: 'Un agent peut-il enquêter sur le chiffre d\'affaires et la marge en justifiant chaque constat ?',
+    reponse: 'Étape 1 livrée : données d\'exercice, anomalies volontaires, règles métier et corrigé, avant de brancher Qlik et l\'agent.',
+    tags: ['Qlik Sense', 'Python', 'Serveur MCP'],
+    code: gh('bi-agent-investigator'),
+    image: 'bi-agent-investigator.jpg',
+    legende: 'La cible : Qlik calcule, l\'agent choisit les investigations, l\'humain décide.',
+    chiffres: [
+      ['15 000', 'lignes de ventes de référence'],
+      ['7', 'fichiers CSV d\'exercice'],
+      ['371', 'retours'],
+      ['3 ans', 'de données, d\'octobre 2023 à septembre 2026'],
+    ],
+    contexte:
+      "Un responsable commercial demande d'analyser le chiffre d'affaires et la marge des 12 derniers mois, de repérer les anomalies, de décomposer les écarts et de justifier chaque constat. Dans la cible, Qlik calcule, un LLM choisit les investigations, des outils MCP en lecture seule exécutent, et l'humain décide.",
+    donnees:
+      "Données fictives générées par un script Python sans dépendance, à graine fixe : 7 500 commandes, 500 clients, 40 produits, 8 commerciaux, 6 villes, 3 canaux, 288 objectifs mensuels, avec les empreintes SHA-256 des fichiers.",
+    demarche: [
+      'Générer : un jeu reproductible à l\'identique, avec des anomalies qualité volontaires.',
+      'Séparer : données d\'exercice, variante sans coûts, et corrigé réservé à l\'évaluateur.',
+      'Documenter : KPI, dictionnaire et protocole avant toute modélisation.',
+      'Prévoir la suite : modèle Qlik, outil MCP en lecture seule, boucle bornée, validation humaine, comparaison sur 5 + 5 exécutions.',
+    ],
+    resultats: [
+      'Étape 1 livrée : générateur, CSV, scénarios qualité, contrôles et documentation.',
+      'Pas encore réalisé, et écrit comme tel : chargement Qlik, outils MCP, orchestration, comparaison des modèles.',
+      'Limite assumée : un dossier nommé « privé » n\'est pas un contrôle d\'accès ; l\'accès de l\'agent devra être limité techniquement.',
+    ],
+    retiens:
+      "Avant d'évaluer un agent, il faut un terrain où la bonne réponse est connue. J'ai commencé par le corrigé, pas par le modèle.",
+  },
+  {
+    slug: 'agent-six',
+    titre: 'Agent Six, plateforme multi-agents gouvernée',
+    question: 'Comment faire collaborer six agents spécialisés, avec des responsabilités claires et une validation humaine ?',
+    reponse: 'Six agents Hermes en ligne sur Buzz, une messagerie privée alternative à Slack, avec identités, tests et Kanban.',
+    tags: ['Hermes Agent', 'Buzz', 'Python', 'PostgreSQL', 'Docker'],
+    image: 'agent-six.jpg',
+    legende: 'L\'organisation : six agents spécialisés dans un espace commun, un humain qui arbitre et valide.',
+    chiffres: [
+      ['6', 'agents joignables individuellement'],
+      ['18 s', 'pour provisionner cinq profils'],
+      ['2 / 2', 'tests des gateways réussis'],
+      ['0', 'secret détecté par le scan Gitleaks'],
+    ],
+    contexte:
+      "Les assistants IA individuels ne suffisent pas à structurer un processus d'entreprise qui mobilise plusieurs interlocuteurs et plusieurs niveaux de validation. Agent Six organise des agents spécialisés dans un espace de travail commun, avec un humain qui arbitre, autorise et valide.",
+    donnees:
+      "Pas de données métier à ce stade : identités des agents, configuration du relais, backlog YAML et catalogue de Data Products avec ses contrôles de gouvernance.",
+    demarche: [
+      'Héberger : relais Buzz privé sur un serveur dédié, avec DNS, TLS, PostgreSQL et Redis.',
+      'Identifier : une identité par agent, six profils publiés, inscription au canal général.',
+      'Fiabiliser : correctif de présence déployé sur les deux gateways, six agents vus en ligne.',
+      'Tester : tests Pytest des gateways, rapport JUnit, scan Gitleaks.',
+      'Piloter : GitHub Project privé, 20 champs, six statuts Kanban.',
+    ],
+    resultats: [
+      'Six conversations individuelles recettées, six agents en ligne.',
+      'Provisioning automatisé de cinq profils en 18 secondes.',
+      'Incident d\'authentification résolu ; les reconnexions après 300 s d\'inactivité restent à l\'étude, et c\'est affiché.',
+      'Prochaines étapes : délégation entre agents, validation humaine, premier workflow DataOps, indicateurs AgentOps et FinOps.',
+    ],
+    retiens:
+      "L'enjeu n'est pas d'avoir six agents, mais de savoir qui fait quoi, qui valide et ce que ça coûte. J'ai commencé par l'identité, la présence et les tests, avant toute autonomie. Le dépôt est privé.",
+  },
+  {
+    slug: 'hermes-squad-operations',
+    titre: 'Hermes Squad Operations',
+    question: 'Comment faire tourner six agents IA sur un serveur dédié sans perdre le contrôle des coûts ni des secrets ?',
+    reponse: 'Un socle de référence : six rôles répartis dans deux conteneurs, avec sécurité, coûts et reprise documentés.',
+    tags: ['Hermes Agent', 'Docker', 'Ubuntu', 'Telegram'],
+    code: gh('hermes-squad-operations'),
+    image: 'hermes-squad-operations.jpg',
+    legende: 'Les six rôles : trois profils dans le conteneur coordination, trois dans le conteneur opérations.',
+    chiffres: [
+      ['6', 'agents, un rôle chacun'],
+      ['2', 'conteneurs : coordination et opérations'],
+      ['0', 'secret ou donnée métier dans Git'],
+      ['1', 'version épinglée de Hermes'],
+    ],
+    contexte:
+      "Un agent IA utile en entreprise doit avoir un rôle précis, un périmètre et un coût mesurable. Le projet pose le socle d'une équipe de six agents sur un serveur dédié avant de leur confier des missions.",
+    donnees:
+      "Pas de données métier : le dépôt contient la configuration Docker Compose, les instructions des six rôles, l'architecture de sécurité et les contrats de mission.",
+    demarche: [
+      'Répartir : orchestrateur, réception et documents dans le conteneur coordination ; contrôle, exécution et reporting dans le conteneur opérations.',
+      'Épingler : image Hermes en version fixe, profils conservés après redémarrage.',
+      'Sécuriser : aucun secret dans Git, sauvegardes chiffrées hors serveur prévues pour les mémoires et les sessions.',
+      'Mesurer : un document dédié aux coûts et aux bénéfices, et un contrat de mission par rôle.',
+    ],
+    resultats: [
+      'Hermes installé : deux conteneurs, trois profils par conteneur, instructions vérifiées.',
+      'Modèles attribués aux six profils ; en attente, aucun appel n\'est lancé.',
+      'Reste à faire, et affiché comme tel : gateways, Telegram, tableau de bord, protection de branche et test de restauration.',
+    ],
+    retiens:
+      "Un profil d'agent n'est pas une barrière de sécurité, et Docker ne réduit pas la consommation de tokens : je l'écris noir sur blanc plutôt que de le laisser supposer. Le socle passe avant les missions.",
+  },
+  {
+    slug: 'arrivee',
+    titre: 'ARRIVÉE',
+    question: 'Peut-on garantir à un voyageur son heure d\'arrivée, et pas seulement son heure de départ ?',
+    reponse: 'Une plateforme ferroviaire : carte 3D des gares SNCF en temps réel, cockpit métier, simulateur voyageur et agent conversationnel.',
+    tags: ['Python', 'FastAPI', 'React', 'Docker', 'Kubernetes'],
+    demo: 'https://arrivee-flame.vercel.app',
+    image: 'arrivee.jpg',
+    legende: 'Le scénario « Incident en direct » : un TGV Paris → Lyon, son heure d\'arrivée estimée et la certitude d\'y arriver.',
+    chiffres: [
+      ['55', 'tests API réussis'],
+      ['22', 'tests d\'interface réussis'],
+      ['33', 'tests de bout en bout, sur 4 profils d\'appareil'],
+      ['5', 'sources de données ouvertes, sans clé'],
+    ],
+    contexte:
+      "Un voyageur se soucie moins de l'heure de départ que de l'heure à laquelle il arrivera. ARRIVÉE réunit un simulateur voyageur, un cockpit pour l'exploitant, une vue du réseau sensible, un module Aiguillage, une Vision 2060 et un agent conversationnel.",
+    donnees:
+      "Données ouvertes : horaires temps réel SNCF (SIRI Lite, via transport.data.gouv.fr, lus au plus une fois par minute), référentiel des gares, OpenStreetMap, relief Mapzen, plans et photos aériennes de l'IGN.",
+    demarche: [
+      'Construire l\'API : FastAPI pour les données, les itinéraires, l\'Aiguillage et l\'agent en flux continu.',
+      'Construire l\'interface : application web installable en React 19, carte 3D gare par gare avec trains animés sur les vraies voies.',
+      'Garder le contrôle : sans clé d\'API, l\'agent répond avec ses règles locales et aucune donnée ne sort.',
+      'Industrialiser : Docker Compose, manifestes Kubernetes pour la recette et la production, politique de sécurité limitée aux sources déclarées.',
+      'Tester : tests et lint de l\'API, tests d\'interface, tests de bout en bout sur la pile Docker.',
+    ],
+    resultats: [
+      'Démo en ligne : interface et API servies depuis la même origine.',
+      'Vue « En direct » : une colonne par gare, hauteur = départs dans l\'heure, couleur = ponctualité.',
+      '« Remonter le temps » : photos aériennes de 1950 à 2005 et cartes anciennes en fondu.',
+      '55 tests API, 22 tests d\'interface et 33 tests de bout en bout réussis au 4 novembre 2026.',
+    ],
+    retiens:
+      "Les données ouvertes suffisent à construire une expérience riche, à condition d'en respecter les règles : une lecture par minute, des licences citées. Le dépôt reste privé ; la démo est publique.",
+  },
+  {
+    slug: 'immo-agentic-ai',
+    titre: 'Immo Agentic AI',
+    question: 'Comment repérer les biens immobiliers rentables sans confondre une donnée inconnue avec un zéro ?',
+    reponse: 'Un agent immobilier gouverné : outils déterministes, taxonomie stricte, recherche et filtres, en prototype local.',
+    tags: ['Node.js', 'IA générative'],
+    image: 'immo-agentic-ai.jpg',
+    legende: 'L\'architecture retenue : un agent central, des compétences métier, des outils déterministes et des évaluations.',
+    chiffres: [
+      ['17', 'phases validées sur la feuille de route'],
+      ['28 / 28', 'suites de tests réussies'],
+      ['17', 'filtres de recherche'],
+      ['31 ms', 'pour servir le contexte à 1 000 biens (p95)'],
+    ],
+    contexte:
+      "Un investisseur compare des annonces immobilières : rendement, cash-flow, occupation, statut meublé. L'architecture retenue : un agent central, des compétences métier, des outils déterministes, une mémoire, une présentation et des évaluations ; les sous-agents restent optionnels.",
+    donnees:
+      "Jeu de développement synthétique et 100 % déterministe : 500 biens par défaut (1 000 testés), 15 villes françaises, 4 visuels par bien. Une part porte volontairement des valeurs inconnues.",
+    demarche: [
+      'Fixer les règles : inconnu ≠ 0 ≠ faux, rendement annoncé ≠ rendement calculé, jamais de substitution.',
+      'Construire l\'API : recherche par référence exacte, 17 filtres, 12 tris déterministes, pagination côté serveur.',
+      'Construire l\'écran Opportunités : application web installable, filtres en tiroir, états distincts (aucun résultat, erreur, hors ligne, données périmées).',
+      'Tester : 28 suites, dont 30 contrôles sur le jeu synthétique, et un enregistrement de référence qui ne doit jamais bouger.',
+    ],
+    resultats: [
+      'Écran Opportunités utilisable de bout en bout sur le prototype local.',
+      'Contexte servi en 13 ms à 500 biens et 31 ms à 1 000 biens (p95).',
+      'Enregistrement de référence intact : rendement annoncé 7,9 %, recalculé 8,476 %, jamais substitué.',
+      'Limites : prototype local, collecte d\'une source externe bloquée, recette visuelle encore manuelle. Le dépôt est privé.',
+    ],
+    retiens:
+      "Dans l'immobilier comme en finance, une valeur manquante affichée comme un zéro fausse tout le classement. J'ai inscrit ces règles dans les tests avant d'écrire l'interface.",
+  },
 ];
 
 export const autres = [
-  { titre: 'Qlik Reload Monitor', texte: 'Suivi en temps réel des rechargements Qlik Sense et QlikView, en lecture seule : étapes, QVD, alertes.', tags: 'Python, FastAPI, React', url: gh('qlik-reload-monitor') },
   { titre: 'Journal data', texte: 'Une note technique publiée chaque soir par GitHub Actions, après validation de l\'auteur.', tags: 'GitHub Actions, Python', url: pages('data-notes') },
-  { titre: 'Pipeline Lens', texte: 'Lab Airflow 3 local avec une interface de suivi lisible, des alertes et une supervision Grafana.', tags: 'Airflow, Docker, TypeScript', url: gh('pipeline-lens-lab') },
-  { titre: 'Veloriax Habitat', texte: 'Socle de données immobilier et assurance : 2,2 millions de lignes synthétiques, 25 tables.', tags: 'Python, BigQuery', url: gh('Veloriax-habitat-lab') },
   { titre: 'BI Migration Framework', texte: 'Pilotage d\'un projet de migration BI par le code : backlog YAML, tableau Kanban, indicateurs.', tags: 'GitHub Actions, YAML', url: gh('bi-migration-framework') },
   { titre: 'Mon premier CI/CD', texte: 'Tester un changement puis publier un site automatiquement : le parcours complet, expliqué.', tags: 'Python, GitHub Actions', url: pages('mon-premier-ci-cd') },
 ];
@@ -401,14 +744,14 @@ export const mvps = [
 ];
 
 export const competences = [
-  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'pilotage-fidelisation']],
-  ['Power BI', 'Modèle en étoile, rapports en lecture seule', ['pilotage-fidelisation', 'lab-sales-analysis']],
-  ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, non-régression', ['migration-spotfire-qlik', 'mistral-conversion']],
-  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis']],
-  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, Docker, architecture médaillon', ['qlik-airflow', 'duckdb-quality-gate', 'lab-sales-analysis']],
+  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
+  ['Power BI', 'Power Query, DAX, Deneb, modèle en étoile, publication', ['observatoire-population-mondiale', 'pilotage-fidelisation', 'lab-sales-analysis']],
+  ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion']],
+  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat']],
+  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, Docker, architecture médaillon', ['qlik-airflow', 'duckdb-quality-gate', 'lab-sales-analysis', 'pipeline-lens', 'veloriax-habitat']],
   ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis']],
   ['Python et modèles', 'Scoring, prévision, simulation', ['pilotage-fidelisation', 'veloriax-assurance']],
-  ['IA appliquée à la BI', 'Assistants tracés, RAG gouverné, vérification des réponses', ['veloriax-assurance', 'mistral-conversion', 'rag-entreprise', 'brief-bi-telegram']],
+  ['IA appliquée à la BI', 'Assistants tracés, RAG gouverné, vérification des réponses', ['veloriax-assurance', 'mistral-conversion', 'rag-entreprise', 'brief-bi-telegram', 'agent-six', 'hermes-squad-operations', 'bi-agent-investigator', 'immo-agentic-ai']],
 ];
 
 export const parcours = [
@@ -422,14 +765,14 @@ export const parcours = [
 // Familles utilisées par le filtre (une technologie → une famille).
 export const familles = {
   'Qlik Sense': 'Qlik', 'Qlik Sense Cloud': 'Qlik', 'Qlik Cloud': 'Qlik',
-  'Power BI': 'Power BI',
-  Python: 'Python', 'scikit-learn': 'Python',
-  SQL: 'SQL', DuckDB: 'SQL',
-  PostgreSQL: 'PostgreSQL', pgvector: 'PostgreSQL',
+  'Power BI': 'Power BI', DAX: 'Power BI', 'Power Query': 'Power BI', Deneb: 'Power BI',
+  Python: 'Python', 'scikit-learn': 'Python', FastAPI: 'Python',
+  SQL: 'SQL', DuckDB: 'SQL', SQLite: 'SQL', PostgreSQL: 'SQL', pgvector: 'SQL',
   'Apache Airflow': 'Airflow',
   'Serveur MCP': 'IA générative', 'LLM local': 'IA générative', 'API Mistral': 'IA générative', 'Hermes Agent': 'IA générative',
-  'Google Cloud Run': 'Cloud', 'Cloudflare R2': 'Cloud', Ubuntu: 'Cloud',
+  'Google Cloud Run': 'Cloud', 'Cloudflare R2': 'Cloud', Ubuntu: 'Cloud', BigQuery: 'Cloud', Kubernetes: 'Cloud',
   Docker: 'Docker', 'GitHub Actions': 'CI/CD',
   Dataiku: 'Dataiku', Spotfire: 'Spotfire', IronPython: 'Spotfire',
-  'API REST': 'API', Telegram: 'API', systemd: 'Cloud',
+  'API REST': 'API', Telegram: 'API', Buzz: 'API', systemd: 'Cloud',
+  React: 'Web', 'Node.js': 'Web', Looker: 'Looker',
 };

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Observatoire de la population mondiale · Cédric NANA</title>
+<meta name="description" content="Combien sommes-nous, à quel rythme la population augmente-t-elle, et où ? Un rapport Power BI publié, construit de A à Z à partir d'un CSV brut de la Banque mondiale.">
+<link rel="canonical" href="https://cnanaj-wq.github.io/projets/observatoire-population-mondiale.html">
+<meta property="og:title" content="Observatoire de la population mondiale · Cédric NANA">
+<meta property="og:description" content="Combien sommes-nous, à quel rythme la population augmente-t-elle, et où ? Un rapport Power BI publié, construit de A à Z à partir d'un CSV brut de la Banque mondiale.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnanaj-wq.github.io/projets/observatoire-population-mondiale.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/js/prefs.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body data-title-fr="Observatoire de la population mondiale · Cédric NANA" data-title-en="World population observatory · Cédric NANA">
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html" aria-label="Cédric NANA, accueil" data-i18n-attr="aria-label" data-fr="Cédric NANA, accueil" data-en="Cédric NANA, home"><span lang="fr">Du besoin métier au produit Data</span><span lang="en">From business need to data product</span></a>
+    <nav aria-label="Sections" data-i18n-attr="aria-label" data-fr="Sections" data-en="Sections">
+      <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="../index.html#mvp">MVP</a>
+      <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-small" href="../assets/CV_Cedric_NANA.pdf" download aria-label="Télécharger le CV (PDF)" data-i18n-attr="aria-label" data-fr="Télécharger le CV (PDF)" data-en="Download the CV (PDF, in French)"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Mode sombre" data-i18n-attr="aria-label" data-fr="Mode sombre" data-en="Dark mode"><svg class="i-moon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z"/></svg><svg class="i-sun" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
+      <div class="lang-switch" role="group" aria-label="Langue" data-i18n-attr="aria-label" data-fr="Langue" data-en="Language">
+        <button type="button" data-set-lang="fr" aria-pressed="true" aria-label="Français" data-i18n-attr="aria-label" data-fr="Français" data-en="French">FR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Anglais" data-i18n-attr="aria-label" data-fr="Anglais" data-en="English">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<article class="detail">
+  <div class="wrap detail-head">
+    <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <h1><span lang="fr">Observatoire de la population mondiale</span><span lang="en">World population observatory</span></h1>
+    <p class="d-q"><span lang="fr">Combien sommes-nous, à quel rythme la population augmente-t-elle, et où ?</span><span lang="en">How many of us are there, how fast is the population growing, and where?</span></p>
+    <p class="d-a"><span lang="fr">Un rapport Power BI publié, construit de A à Z à partir d'un CSV brut de la Banque mondiale.</span><span lang="en">A published Power BI report, built end to end from a raw World Bank CSV.</span></p>
+    <p class="d-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Deneb</span><span class="tag">Python</span></p>
+    <div class="actions">
+        <a class="btn btn-ink" href="https://cnanaj-wq.github.io/observatoire-population-mondiale/" rel="noopener"><span lang="fr">Essayer la démo en ligne</span><span lang="en">Try the live demo</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/observatoire-population-mondiale" rel="noopener"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="figures">
+      <div><dt><span lang="fr">pays suivis de 1960 à 2021</span><span lang="en">countries tracked from 1960 to 2021</span></dt><dd>217</dd></div>
+      <div><dt><span lang="fr">mesures DAX</span><span lang="en">DAX measures</span></dt><dd>65</dd></div>
+      <div><dt><span lang="fr">visuels Deneb (Vega)</span><span lang="en">Deneb (Vega) visuals</span></dt><dd>3</dd></div>
+      <div><dt><span lang="fr">habitants en 2021, 2,58 fois plus qu'en 1960</span><span lang="en">people in 2021, 2.58 times more than in 1960</span></dt><dd><span lang="fr">7,84 Md</span><span lang="en">7.84 bn</span></dd></div>
+    </dl>
+    <figure class="shot">
+      <img src="../assets/img/observatoire-population-mondiale.jpg" alt="Le rapport publié sur le service Power BI : six KPI, carte du monde, courbe 1960-2021 et top 10." data-i18n-attr="alt" data-fr="Le rapport publié sur le service Power BI : six KPI, carte du monde, courbe 1960-2021 et top 10." data-en="The report published on the Power BI service: six KPIs, world map, 1960-2021 curve and top 10." width="1280" height="800" decoding="async">
+      <figcaption><span lang="fr">Le rapport publié sur le service Power BI : six KPI, carte du monde, courbe 1960-2021 et top 10.</span><span lang="en">The report published on the Power BI service: six KPIs, world map, 1960-2021 curve and top 10.</span></figcaption>
+    </figure>
+    <div class="prose">
+      <section><h2><span lang="fr">Contexte</span><span lang="en">Context</span></h2><p><span lang="fr">Construire une application Power BI de A à Z, chaque étape réalisée à la main dans Power BI Desktop : import, préparation, modèle, mesures, visuels, publication. Une seule page doit répondre en un coup d'œil à trois questions, combien, à quel rythme et où, et tout se recalcule quand on choisit une année.</span><span lang="en">Build a Power BI application end to end, every step done by hand in Power BI Desktop: import, preparation, model, measures, visuals, publishing. A single page must answer three questions at a glance, how many, how fast and where, and everything recalculates when a year is chosen.</span></p></section>
+      <section><h2><span lang="fr">Données</span><span lang="en">Data</span></h2><p><span lang="fr">Données publiques de la Banque mondiale, indicateur SP.POP.TOTL : 266 zones (217 pays et 49 agrégats) sur 62 années, de 1960 à 2021. Le fichier a une colonne par année et arrive en encodage Windows 1252.</span><span lang="en">Public World Bank data, indicator SP.POP.TOTL: 266 areas (217 countries and 49 aggregates) over 62 years, from 1960 to 2021. The file has one column per year and comes in Windows 1252 encoding.</span></p></section>
+      <section><h2><span lang="fr">Démarche</span><span lang="en">Approach</span></h2><ol class="steps"><li><span lang="fr">Préparer en Power Query (langage M) : encodage corrigé en UTF-8, 62 colonnes d'années dépivotées en 16 387 lignes, aucune année écrite à la main.</span><span lang="en">Prepare in Power Query (M language): encoding fixed to UTF-8, 62 year columns unpivoted into 16,387 rows, no year typed by hand.</span></li><li><span lang="fr">Modéliser en étoile : Dim_Zone (217 pays, 49 agrégats), Dim_Année générée de l'année min à l'année max, table de mesures.</span><span lang="en">Model as a star schema: Dim_Zone (217 countries, 49 aggregates), Dim_Year generated from the min to the max year, a measures table.</span></li><li><span lang="fr">Mesurer : 65 mesures DAX pour les six KPI, leurs comparaisons fléchées, leurs couleurs et les titres dynamiques.</span><span lang="en">Measure: 65 DAX measures for the six KPIs, their arrow comparisons, their colours and dynamic titles.</span></li><li><span lang="fr">Visualiser : carte du monde, frise des années et courbe mondiale en Deneb (Vega) ; rapport au format PBIP, page générée par script Python.</span><span lang="en">Visualise: world map, year timeline and world curve in Deneb (Vega); report in PBIP format, page built by a Python script.</span></li><li><span lang="fr">Vérifier puis publier : la vue de requête DAX a prouvé que 2021 était bien dans les données avant de changer de visuel ; publication sur le service Power BI.</span><span lang="en">Check, then publish: a DAX query view proved 2021 was in the data before changing the visual; published on the Power BI service.</span></li></ol></section>
+      <section><h2><span lang="fr">Résultats</span><span lang="en">Results</span></h2><ul class="results"><li><span lang="fr">La population mondiale a été multipliée par 2,58 entre 1960 (3,03 Md) et 2021 (7,84 Md).</span><span lang="en">World population grew 2.58-fold between 1960 (3.03 bn) and 2021 (7.84 bn).</span></li><li><span lang="fr">La croissance a culminé à 2,13 % en 1971 ; elle n'est plus que de 0,94 % en 2021.</span><span lang="en">Growth peaked at 2.13% in 1971; it is down to 0.94% in 2021.</span></li><li><span lang="fr">Le plus fort gain en un an date de 1990 (+90,1 M) ; en 2021, +72,7 M restent considérables.</span><span lang="en">The largest one-year gain was in 1990 (+90.1 M); in 2021, +72.7 M is still considerable.</span></li><li><span lang="fr">14 pays dépassent 100 M d'habitants en 2021, contre 4 en 1960.</span><span lang="en">14 countries exceed 100 M people in 2021, against 4 in 1960.</span></li><li><span lang="fr">Un site GitHub Pages rejoue le rapport avec les mêmes chiffres, générés depuis le modèle, sans licence Power BI.</span><span lang="en">A GitHub Pages site replays the report with the same figures, generated from the model, with no Power BI licence.</span></li></ul></section>
+      <section class="takeaway"><h2><span lang="fr">Ce que j'en retiens</span><span lang="en">What I take away</span></h2><p><span lang="fr">Un fichier qui ne donne qu'un chiffre par pays et par année peut répondre à trois questions, à condition que chaque indicateur porte une comparaison qui lui donne du sens. Et quand un visuel n'affiche pas une valeur, je vérifie d'abord la donnée avec une requête DAX avant de conclure. Limite assumée : le rapport publié est un instantané, l'actualisation planifiée demandera une source en ligne.</span><span lang="en">A file that gives a single number per country and per year can answer three questions, as long as each indicator carries a comparison that gives it meaning. And when a visual does not show a value, I check the data with a DAX query before drawing conclusions. Accepted limit: the published report is a snapshot; scheduled refresh will need an online source.</span></p></section>
+    </div>
+    <nav class="next" aria-label="Projet suivant" data-i18n-attr="aria-label" data-fr="Projet suivant" data-en="Next project">
+      <a href="rag-entreprise.html"><span class="muted"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></span><span class="next-title"><span lang="fr">Assistant documentaire gouverné</span><span lang="en">Governed document assistant</span></span></a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap foot-in">
+    <div>
+      <h2><span lang="fr">Parlons de votre prochain projet data.</span><span lang="en">Let's talk about your next data project.</span></h2>
+      <p><span lang="fr">Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</span><span lang="en">BI migration, Qlik Sense platform, reliable published figures: I am available as a freelancer, hybrid or remote from the Paris region.</span></p>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/" rel="noopener">LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="https://github.com/cnanaj-wq" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a></li>
+      <li><a href="../assets/CV_Cedric_NANA.pdf" download><span lang="fr">Télécharger le CV (PDF)</span><span lang="en">Download the CV (PDF, in French)</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-note"><p><span lang="fr">Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience : la langue et le thème choisis restent dans votre navigateur.</span><span lang="en">The demos use fictitious or public data. No cookies, no analytics: the language and theme you choose stay in your browser.</span></p></div>
+</footer>
+</body>
+</html>

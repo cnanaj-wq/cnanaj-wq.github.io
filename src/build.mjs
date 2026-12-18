@@ -1,86 +1,40 @@
-// Génère index.html et projets/*.html à partir de src/data.mjs.
+// Génère index.html et projets/*.html, en français et en anglais dans la même page.
 // Usage : node src/build.mjs   (Node 18+, aucune dépendance)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, projets, autres, mvpPhare, mvps, competences, parcours, familles } from './data.mjs';
+import { siteEn, tagsEn, projetsEn, autresEn, mvpsEn, competencesEn, parcoursEn } from './data.en.mjs';
+import { esc, L, LH, A } from './i18n.mjs';
+import { sceneHtml } from './scene.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const all = [...projets, mvpPhare];
 const bySlug = Object.fromEntries(all.map((p) => [p.slug, p]));
+const en = (p) => projetsEn[p.slug] || {};
 const fam = (t) => familles[t] || t;
 const famsOf = (p) => [...new Set(p.tags.map(fam))];
 const order = Object.values(familles);
 const techs = [...new Set(projets.flatMap(famsOf))].sort((a, b) => projets.filter((p) => famsOf(p).includes(b)).length - projets.filter((p) => famsOf(p).includes(a)).length || order.indexOf(a) - order.indexOf(b));
-
-/* ---------- Scène isométrique (SVG calculé ici, animé par assets/js/site.js) ---------- */
-const S = 26, OX = 200, OY = 120;
-const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-const iso = (x, y, z) => {
-  const p = [OX + (x - y) * S * 0.866, OY + (x + y) * S * 0.5 - z * S];
-  bb.x0 = Math.min(bb.x0, p[0]); bb.x1 = Math.max(bb.x1, p[0]); bb.y0 = Math.min(bb.y0, p[1]); bb.y1 = Math.max(bb.y1, p[1]);
-  return p;
-};
-function label([x, y], text, cls = '', id = '') {
-  const w = text.length * 6.6 + 18;
-  bb.x0 = Math.min(bb.x0, x - w / 2); bb.x1 = Math.max(bb.x1, x + w / 2); bb.y0 = Math.min(bb.y0, y - 12);
-  return `<g class="lbl ${cls}"${id ? ` id="${id}"` : ''}><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="11"/><text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle">${esc(text)}</text></g>`;
-}
-const pt = (p) => p.map((v) => v.toFixed(1)).join(',');
-function box(x, y, z, w, d, h, cls, extra = '') {
-  const A = iso(x, y, z + h), B = iso(x + w, y, z + h), C = iso(x + w, y + d, z + h), D = iso(x, y + d, z + h);
-  const C0 = iso(x + w, y + d, z), D0 = iso(x, y + d, z), B0 = iso(x + w, y, z);
-  return `<g class="${cls}"${extra}>` +
-    `<polygon class="f-l" points="${pt(D)} ${pt(C)} ${pt(C0)} ${pt(D0)}"/>` +
-    `<polygon class="f-r" points="${pt(C)} ${pt(B)} ${pt(B0)} ${pt(C0)}"/>` +
-    `<polygon class="f-t" points="${pt(A)} ${pt(B)} ${pt(C)} ${pt(D)}"/></g>`;
-}
-function scene() {
-  const parts = [];
-  parts.push(box(0, 0, -0.5, 13, 4.4, 0.5, 'iso-slab'));
-  // Fichiers sources : trois feuilles empilées
-  for (let i = 0; i < 3; i++) parts.push(box(0.6, 1.0, 0.25 * i, 2.2, 2.4, 0.14, 'iso-sheet'));
-  // Porte qualité
-  parts.push(box(5.6, 0.5, 0, 0.5, 0.5, 3.0, 'iso-gate'));
-  parts.push(box(5.6, 3.4, 0, 0.5, 0.5, 3.0, 'iso-gate'));
-  parts.push(box(5.6, 0.5, 3.0, 0.5, 3.4, 0.45, 'iso-lintel', ' id="lintel"'));
-  // Tableau de bord : barres
-  const bars = [1.4, 2.2, 1.8, 2.9];
-  bars.forEach((h, i) => parts.push(box(9.2 + (i % 2) * 1.5, 0.9 + Math.floor(i / 2) * 1.5, 0, 1.0, 1.0, h, 'iso-bar', ` data-h="${h}"`)));
-  // Paquets : départ x=3.1, arrivée x=8.8, porte à x=5.0 (avant le pilier)
-  const start = iso(3.1, 1.75, 0), gate = iso(4.8, 1.75, 0), end = iso(8.0, 1.75, 0), out = iso(4.8, 5.4, -0.5);
-  const d = (a) => `${(a[0] - start[0]).toFixed(1)},${(a[1] - start[1]).toFixed(1)}`;
-  // Sans JavaScript ou en mouvement réduit : le lot rouge est déjà mis de côté.
-  const pk = (cls, id) => box(3.1, 1.75, 0, 0.9, 0.9, 0.9, `iso-packet ${cls}`, ` id="${id}"${cls === 'ko' ? ` transform="translate(${d(out)})"` : ''}`);
-  parts.splice(4, 0, pk('ok', 'pk1'), pk('ok', 'pk2'), pk('ko', 'pk3'));
-  parts.push(label(iso(1.7, 2.2, 1.6), 'Fichiers reçus'));
-  parts.push(label(iso(5.85, 2.2, 4.4), 'Contrôle', 'lbl-gate'));
-  parts.push(label(iso(10.6, 1.4, 3.8), 'Tableau de bord'));
-  parts.push(label(iso(4.8, 6.2, 1.2), 'Lot en double, arrêté', 'lbl-ko', 'ko-tag'));
-  const vb = [bb.x0 - 12, bb.y0 - 12, bb.x1 - bb.x0 + 24, bb.y1 - bb.y0 + 24].map((v) => v.toFixed(0)).join(' ');
-  return { svg: parts.join(''), vb, gate: d(gate), end: d(end), out: d(out) };
-}
-const sc = scene();
-const sceneHtml = `
-<figure class="stage is-ko" data-gate="${sc.gate}" data-end="${sc.end}" data-out="${sc.out}">
-  <svg viewBox="${sc.vb}" role="img" aria-labelledby="scene-desc" focusable="false">${sc.svg}</svg>
-  <figcaption id="scene-desc" class="sr-only">Illustration : des lots de données passent un contrôle avant d'alimenter un tableau de bord ; un lot en double est arrêté et mis de côté.</figcaption>
-</figure>`;
+const T = (t) => L(t, tagsEn[t]);
 
 /* ---------- Gabarit commun ---------- */
 const icon = {
   dl: '<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>',
   ext: '<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg>',
   back: '<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>',
+  moon: '<svg class="i-moon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z"/></svg>',
+  sun: '<svg class="i-sun" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg>',
 };
-function page({ title, desc, base, body, canonical }) {
+
+function page({ title, titleEn, desc, base, body, canonical, scene = false }) {
   return `<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
@@ -90,21 +44,28 @@ function page({ title, desc, base, body, canonical }) {
 <meta property="og:url" content="${canonical}">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="${base}assets/js/prefs.js"></script>
 <link rel="stylesheet" href="${base}assets/css/site.css">
 <script src="${base}assets/vendor/motion.js" defer></script>
-<script src="${base}assets/js/site.js" defer></script>
+<script src="${base}assets/js/site.js" defer></script>${scene ? `\n<script src="${base}assets/js/scene.js" defer></script>` : ''}
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+<body data-title-fr="${esc(title)}" data-title-en="${esc(titleEn)}">
+<a class="skip" href="#contenu">${L('Aller au contenu', 'Skip to content')}</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="${base}index.html">${esc(site.nom)}</a>
-    <nav aria-label="Sections">
-      <a href="${base}index.html#projets">Projets</a>
+    <a class="brand" href="${base}index.html" ${A('aria-label', `${site.nom}, accueil`, `${site.nom}, home`)}>${L('Du besoin métier au produit Data', 'From business need to data product')}</a>
+    <nav ${A('aria-label', 'Sections', 'Sections')}>
+      <a href="${base}index.html#projets">${L('Projets', 'Projects')}</a>
       <a href="${base}index.html#mvp">MVP</a>
-      <a href="${base}index.html#competences">Compétences</a>
+      <a href="${base}index.html#competences">${L('Compétences', 'Skills')}</a>
+      <a href="${base}index.html#parcours">${L('Parcours', 'Experience')}</a>
       <a href="${base}index.html#contact">Contact</a>
-      <a class="btn btn-small" href="${base}${site.cv}" download aria-label="Télécharger le CV (PDF)">${icon.dl}<span>CV</span></a>
+      <a class="btn btn-small" href="${base}${site.cv}" download ${A('aria-label', 'Télécharger le CV (PDF)', 'Download the CV (PDF, in French)')}>${icon.dl}<span>CV</span></a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" ${A('aria-label', 'Mode sombre', 'Dark mode')}>${icon.moon}${icon.sun}</button>
+      <div class="lang-switch" role="group" ${A('aria-label', 'Langue', 'Language')}>
+        <button type="button" data-set-lang="fr" aria-pressed="true" ${A('aria-label', 'Français', 'French')}>FR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" ${A('aria-label', 'Anglais', 'English')}>EN</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -114,16 +75,22 @@ ${body}
 <footer class="foot" id="contact">
   <div class="wrap foot-in">
     <div>
-      <h2>Parlons de votre prochain projet data.</h2>
-      <p>Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.</p>
+      <h2>${L('Parlons de votre prochain projet data.', "Let's talk about your next data project.")}</h2>
+      <p>${L(
+    "Migration BI, plateforme Qlik Sense, fiabilité des chiffres publiés : je suis disponible en freelance, en hybride ou à distance depuis l'Île-de-France.",
+    'BI migration, Qlik Sense platform, reliable published figures: I am available as a freelancer, hybrid or remote from the Paris region.',
+  )}</p>
     </div>
     <ul class="contact-list">
       <li><a href="${site.linkedin}" rel="noopener">LinkedIn ${icon.ext}</a></li>
       <li><a href="${site.github}" rel="noopener">GitHub ${icon.ext}</a></li>
-      <li><a href="${base}${site.cv}" download>Télécharger le CV (PDF) ${icon.dl}</a></li>
+      <li><a href="${base}${site.cv}" download>${L('Télécharger le CV (PDF)', 'Download the CV (PDF, in French)')} ${icon.dl}</a></li>
     </ul>
   </div>
-  <div class="wrap foot-note"><p>Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience.</p></div>
+  <div class="wrap foot-note"><p>${L(
+    "Les démonstrations utilisent des données fictives ou publiques. Aucun cookie, aucune mesure d'audience : la langue et le thème choisis restent dans votre navigateur.",
+    'The demos use fictitious or public data. No cookies, no analytics: the language and theme you choose stay in your browser.',
+  )}</p></div>
 </footer>
 </body>
 </html>
@@ -131,56 +98,80 @@ ${body}
 }
 
 /* ---------- Accueil ---------- */
-const cardHtml = (p, base = '') => `
+const cardHtml = (p) => {
+  const e = en(p);
+  return `
       <li class="card" data-tags="${esc(famsOf(p).join('|'))}">
-        <a class="card-link" href="${base}projets/${p.slug}.html">
-          <span class="card-img"><img src="${base}assets/img/${p.image}" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
+        <a class="card-link" href="projets/${p.slug}.html">
+          <span class="card-img"><img src="assets/img/${p.image}" alt="" width="640" height="400" loading="lazy" decoding="async"></span>
           <span class="card-body">
-            <span class="card-title">${esc(p.titre)}</span>
-            <span class="card-q">${esc(p.question)}</span>
-            <span class="card-a">${esc(p.reponse)}</span>
-            <span class="card-tags">${p.tags.map((t) => `<span class="tag" data-tag="${esc(fam(t))}">${esc(t)}</span>`).join('')}</span>
-            ${p.demo ? `<span class="live"><span class="dot" aria-hidden="true"></span>${p.demoLabel ? 'Site en ligne' : 'Démo en ligne'}</span>` : '<span class="live live-code">Code source</span>'}
+            <span class="card-title">${L(p.titre, e.titre)}</span>
+            <span class="card-q">${L(p.question, e.question)}</span>
+            <span class="card-a">${L(p.reponse, e.reponse)}</span>
+            <span class="card-tags">${p.tags.map((t) => `<span class="tag" data-tag="${esc(fam(t))}">${T(t)}</span>`).join('')}</span>
+            ${p.demo ? `<span class="live"><span class="dot" aria-hidden="true"></span>${p.demoLabel ? L('Site en ligne', 'Live site') : L('Démo en ligne', 'Live demo')}</span>` : p.code ? `<span class="live live-code">${L('Code source', 'Source code')}</span>` : `<span class="live live-code">${L('Dépôt privé', 'Private repository')}</span>`}
           </span>
         </a>
       </li>`;
+};
 
-const statut = { instruire: 'À l\'étude', reserve: 'En réserve' };
+const statut = { instruire: ['À l\'étude', 'Under study'], reserve: ['En réserve', 'On hold'] };
+const eF = en(mvpPhare);
 const home = `
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="hero-title">${esc(site.nom)}</h1>
-      <p class="hero-role">${esc(site.role)}, 18&nbsp;ans d'expérience.</p>
-      <p class="hero-lead">Je construis des tableaux de bord et les chaînes de données qui les alimentent. Mon fil rouge&nbsp;: vérifier un chiffre avant qu'il arrive en comité de direction.</p>
+      <p class="hero-role">${L('Consultant senior BI & Data | Expert Qlik Sense', 'Senior BI & Data consultant | Qlik Sense expert')}</p>
+      <p class="hero-areas">Analytics Engineering · Data Engineering · Agentic AI</p>
+    </div>
+    <div class="hero-side">
+      <p class="hero-lead">${L(
+    "Je transforme des problématiques métier en produits Data, de l'expression du besoin à la mise en production.",
+    'I turn business problems into data products, from requirements to production.',
+  )}</p>
+      <p class="hero-text">${LH(
+    "Fort de 18&nbsp;ans d'expérience dans le décisionnel, dont plus de 10&nbsp;ans sur QlikView et Qlik&nbsp;Sense, je conçois des applications analytiques, développe des pipelines de données et automatise les processus de contrôle. J'ai une forte appétence pour l'IA générative et l'IA agentique, et l'envie d'explorer leurs applications dans les environnements Data.",
+    'With 18&nbsp;years of experience in business intelligence, including 10+&nbsp;years on QlikView and Qlik&nbsp;Sense, I design analytics applications, build data pipelines and automate control processes. I have a strong interest in generative and agentic AI, and a drive to explore how they apply to data environments.',
+  )}</p>
+      <p class="hero-text">${L(
+    "Mon fil rouge : fiabiliser la donnée avant qu'elle ne serve à prendre une décision, qu'elle soit exploitée par un humain ou par une IA.",
+    'My common thread: making data reliable before it is used to make a decision, whether by a person or by an AI.',
+  )}</p>
       <div class="actions">
-        <a class="btn btn-ink" href="#projets">Voir les projets</a>
-        <a class="btn btn-ghost" href="${site.cv}" download>${icon.dl}Télécharger le CV</a>
+        <a class="btn btn-ink" href="#projets">${L('Découvrir mes projets', 'Explore my projects')}</a>
+        <a class="btn btn-ghost" href="${site.cv}" download>${icon.dl}${L('Télécharger mon CV', 'Download my CV')}</a>
       </div>
     </div>
-    ${sceneHtml}
   </div>
+  <div class="wrap">${sceneHtml()}</div>
 </section>
 
 <section class="block" id="projets" aria-labelledby="projets-title">
   <div class="wrap">
-    <div class="block-head">
-      <h2 id="projets-title">Projets</h2>
-      <p>Neuf projets sur données fictives ou publiques. Chacun part d'une question métier, montre la démarche et donne des résultats mesurés.</p>
+    <div class="block-head block-head-big">
+      <h2 id="projets-title"><span class="big-n">${projets.length}</span> ${L('projets', 'projects')}</h2>
+      <p>${L(
+    "Sur données fictives ou publiques. Chacun part d'une question métier, montre la démarche et donne des résultats mesurés.",
+    'On fictitious or public data. Each one starts from a business question, shows the approach and gives measured results.',
+  )}</p>
     </div>
     <div class="filter" role="group" aria-labelledby="filter-label">
-      <p id="filter-label" class="filter-label">Filtrer par technologie, comme une sélection Qlik&nbsp;: les projets associés restent en blanc, les autres passent en gris.</p>
+      <p id="filter-label" class="filter-label">${LH(
+    'Filtrer par technologie, comme une sélection Qlik&nbsp;: les projets associés restent en blanc, les autres passent en gris.',
+    'Filter by technology, like a Qlik selection: associated projects stay white, the others turn grey.',
+  )}</p>
       <div class="chips">
-        ${techs.map((t) => `<button type="button" class="chip" aria-pressed="false" data-tech="${esc(t)}">${esc(t)}</button>`).join('\n        ')}
+        ${techs.map((t) => { const n = projets.filter((p) => famsOf(p).includes(t)).length; return `<button type="button" class="chip" aria-pressed="false" data-tech="${esc(t)}"><span class="chip-name">${T(t)}</span><span class="chip-n" ${A('aria-label', `, ${n} projets`, `, ${n} projects`)}>${n}</span></button>`; }).join('\n        ')}
       </div>
-      <p class="filter-status" aria-live="polite"><span id="filter-count">${projets.length} projets</span> <button type="button" class="clear" hidden>Effacer la sélection</button></p>
+      <p class="filter-status" aria-live="polite"><span id="filter-count" data-total="${projets.length}">${L(`${projets.length} projets`, `${projets.length} projects`)}</span> <button type="button" class="clear" hidden>${L('Effacer la sélection', 'Clear selection')}</button></p>
     </div>
-    <ul class="cards" role="list">${projets.map((p) => cardHtml(p)).join('')}
+    <ul class="cards" role="list">${projets.map(cardHtml).join('')}
     </ul>
 
-    <h3 class="sub-title">Autres dépôts</h3>
+    <h3 class="sub-title">${L('Autres dépôts', 'Other repositories')}</h3>
     <ul class="others" role="list">
-      ${autres.map((o) => `<li><a href="${o.url}" rel="noopener"><span class="o-title">${esc(o.titre)} ${icon.ext}</span><span class="o-text">${esc(o.texte)}</span><span class="o-tags">${esc(o.tags)}</span></a></li>`).join('\n      ')}
+      ${autres.map((o, i) => `<li><a href="${o.url}" rel="noopener"><span class="o-title">${L(o.titre, autresEn[i].titre)} ${icon.ext}</span><span class="o-text">${L(o.texte, autresEn[i].texte)}</span><span class="o-tags">${esc(o.tags)}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
 </section>
@@ -189,28 +180,31 @@ const home = `
   <div class="wrap">
     <div class="block-head">
       <h2 id="mvp-title">MVP</h2>
-      <p>Des produits nés de problèmes concrets de contrôle de gestion, de conformité et de pilotage. Chaque idée est qualifiée avant d'être construite&nbsp;; une seule passe en construction à la fois.</p>
+      <p>${LH(
+    "Des produits nés de problèmes concrets de contrôle de gestion, de conformité et de pilotage. Chaque idée est qualifiée avant d'être construite&nbsp;; une seule passe en construction à la fois.",
+    'Products born from concrete problems in management control, compliance and steering. Each idea is qualified before it is built; only one is built at a time.',
+  )}</p>
     </div>
     <article class="feature">
       <a class="feature-img" href="projets/${mvpPhare.slug}.html" tabindex="-1" aria-hidden="true"><img src="assets/img/${mvpPhare.image}" alt="" width="640" height="400" loading="lazy" decoding="async"></a>
       <div class="feature-body">
-        <p class="live"><span class="dot" aria-hidden="true"></span>Démo en ligne</p>
+        <p class="live"><span class="dot" aria-hidden="true"></span>${L('Démo en ligne', 'Live demo')}</p>
         <h3>${esc(mvpPhare.titre)}</h3>
-        <p class="card-q">${esc(mvpPhare.question)}</p>
-        <p>${esc(mvpPhare.reponse)} Pour les contrôleurs de gestion multi-sites et les directions financières.</p>
+        <p class="card-q">${L(mvpPhare.question, eF.question)}</p>
+        <p>${L(`${mvpPhare.reponse} Pour les contrôleurs de gestion multi-sites et les directions financières.`, `${eF.reponse} For multi-site financial controllers and finance departments.`)}</p>
         <div class="actions">
-          <a class="btn btn-ink" href="${mvpPhare.demo}" rel="noopener">Essayer la démo en ligne ${icon.ext}</a>
-          <a class="btn btn-ghost" href="projets/${mvpPhare.slug}.html">Lire la fiche</a>
+          <a class="btn btn-ink" href="${mvpPhare.demo}" rel="noopener">${L('Essayer la démo en ligne', 'Try the live demo')} ${icon.ext}</a>
+          <a class="btn btn-ghost" href="projets/${mvpPhare.slug}.html">${L('Lire la fiche', 'Read the case study')}</a>
         </div>
       </div>
     </article>
-    <h3 class="sub-title">Dans la file</h3>
+    <h3 class="sub-title">Backlog</h3>
     <div class="table-wrap">
       <table class="mvp-table">
-        <caption class="sr-only">Idées de MVP qualifiées, avec leur statut</caption>
-        <thead><tr><th scope="col">Problème à résoudre</th><th scope="col">Pour qui</th><th scope="col">Piste</th><th scope="col">Statut</th></tr></thead>
+        <caption class="sr-only">${L('Backlog des idées de MVP qualifiées, avec leur statut', 'Backlog of qualified MVP ideas, with their status')}</caption>
+        <thead><tr><th scope="col">${L('Problème à résoudre', 'Problem to solve')}</th><th scope="col">${L('Pour qui', 'For whom')}</th><th scope="col">${L('Piste', 'Approach')}</th><th scope="col">${L('Statut', 'Status')}</th></tr></thead>
         <tbody>
-          ${mvps.map((m) => `<tr><th scope="row"><span class="sector">${esc(m.secteur)}</span>${esc(m.probleme)}</th><td>${esc(m.pour)}</td><td>${esc(m.idee)}</td><td><span class="status status-${m.statut}">${statut[m.statut]}</span></td></tr>`).join('\n          ')}
+          ${mvps.map((m, i) => { const e = mvpsEn[i]; return `<tr><th scope="row"><span class="sector">${L(m.secteur, e[0])}</span>${L(m.probleme, e[1])}</th><td>${L(m.pour, e[2])}</td><td>${L(m.idee, e[3])}</td><td><span class="status status-${m.statut}">${L(...statut[m.statut])}</span></td></tr>`; }).join('\n          ')}
         </tbody>
       </table>
     </div>
@@ -220,70 +214,81 @@ const home = `
 <section class="block" id="competences" aria-labelledby="comp-title">
   <div class="wrap comp-grid">
     <div>
-      <h2 id="comp-title">Compétences</h2>
-      <p class="muted">Chaque compétence renvoie aux projets qui la montrent.</p>
+      <h2 id="comp-title">${L('Compétences', 'Skills')}</h2>
+      <p class="muted">${L('Chaque compétence renvoie aux projets qui la montrent.', 'Each skill links to the projects that show it.')}</p>
       <dl class="skills">
-        ${competences.map(([k, d, ps]) => `<div class="skill"><dt>${esc(k)}</dt><dd><span class="skill-d">${esc(d)}</span><span class="skill-p">${ps.map((s) => `<a href="projets/${s}.html">${esc(bySlug[s].titre)}</a>`).join('')}</span></dd></div>`).join('\n        ')}
+        ${competences.map(([k, d, ps], i) => `<div class="skill"><dt>${L(k, competencesEn[i][0])}</dt><dd><span class="skill-d">${L(d, competencesEn[i][1])}</span><span class="skill-p">${ps.map((s) => `<a href="projets/${s}.html">${L(bySlug[s].titre, en(bySlug[s]).titre)}</a>`).join('')}</span></dd></div>`).join('\n        ')}
       </dl>
     </div>
     <div>
-      <h2>Parcours</h2>
-      <p class="muted">Missions récentes en freelance. Le détail est dans le CV.</p>
+      <h2 id="parcours">${L('Parcours', 'Experience')}</h2>
+      <p class="muted">${L('Missions récentes en freelance. Le détail est dans le CV.', 'Recent freelance assignments. Details are in the CV.')}</p>
       <ol class="timeline">
-        ${parcours.map(([q, r, o, t]) => `<li><span class="t-when">${esc(q)}</span><span class="t-role">${esc(r)}</span><span class="t-org">${esc(o)}</span><span class="t-text">${esc(t)}</span></li>`).join('\n        ')}
+        ${parcours.map(([q, r, o, t], i) => { const e = parcoursEn[i]; return `<li><span class="t-when">${L(q, e[0])}</span><span class="t-role">${L(r, e[1])}</span><span class="t-org">${L(o, e[2])}</span><span class="t-text">${L(t, e[3])}</span></li>`; }).join('\n        ')}
       </ol>
-      <a class="btn btn-ghost" href="${site.cv}" download>${icon.dl}Télécharger le CV complet</a>
+      <a class="btn btn-ghost" href="${site.cv}" download>${icon.dl}${L('Télécharger le CV complet', 'Download the full CV (in French)')}</a>
     </div>
   </div>
 </section>`;
 
-writeFileSync(join(root, 'index.html'), page({ title: `${site.nom} · ${site.role}`, desc: site.description, base: '', body: home, canonical: site.url }));
+writeFileSync(join(root, 'index.html'), page({
+  title: `${site.nom} · ${site.role}`, titleEn: `${site.nom} · ${siteEn.role}`,
+  desc: site.description, base: '', body: home, canonical: site.url, scene: true,
+}));
 
 /* ---------- Pages projet ---------- */
 mkdirSync(join(root, 'projets'), { recursive: true });
 const ordered = [...projets, mvpPhare];
 ordered.forEach((p, i) => {
+  const e = en(p);
   const isMvp = p === mvpPhare;
   const next = isMvp ? projets[0] : ordered[i + 1];
   const buttons = [
-    p.demo && `<a class="btn btn-ink" href="${p.demo}" rel="noopener">${esc(p.demoLabel || 'Essayer la démo en ligne')} ${icon.ext}</a>`,
-    p.site && `<a class="btn btn-ghost" href="${p.site}" rel="noopener">Voir la présentation ${icon.ext}</a>`,
-    p.code && `<a class="btn btn-ghost" href="${p.code}" rel="noopener">Voir le code sur GitHub ${icon.ext}</a>`,
+    p.demo && `<a class="btn btn-ink" href="${p.demo}" rel="noopener">${p.demoLabel ? L(p.demoLabel, e.demoLabel) : L('Essayer la démo en ligne', 'Try the live demo')} ${icon.ext}</a>`,
+    p.site && `<a class="btn btn-ghost" href="${p.site}" rel="noopener">${L('Voir la présentation', 'See the presentation')} ${icon.ext}</a>`,
+    p.code && `<a class="btn btn-ghost" href="${p.code}" rel="noopener">${L('Voir le code sur GitHub', 'See the code on GitHub')} ${icon.ext}</a>`,
+    !p.code && !isMvp && `<span class="private-note">${L('Dépôt privé : code présenté sur demande', 'Private repository: code shown on request')}</span>`,
   ].filter(Boolean).join('\n        ');
+  const ech = e.chiffres || [];
   const body = `
 <article class="detail">
   <div class="wrap detail-head">
-    <a class="crumb" href="../index.html#${isMvp ? 'mvp' : 'projets'}">${icon.back}${isMvp ? 'MVP' : 'Projets'}</a>
-    <h1>${esc(p.titre)}</h1>
-    <p class="d-q">${esc(p.question)}</p>
-    <p class="d-a">${esc(p.reponse)}</p>
-    <p class="d-tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
+    <a class="crumb" href="../index.html#${isMvp ? 'mvp' : 'projets'}">${icon.back}${isMvp ? 'MVP' : L('Projets', 'Projects')}</a>
+    <h1>${L(p.titre, e.titre)}</h1>
+    <p class="d-q">${L(p.question, e.question)}</p>
+    <p class="d-a">${L(p.reponse, e.reponse)}</p>
+    <p class="d-tags">${p.tags.map((t) => `<span class="tag">${T(t)}</span>`).join('')}</p>
     <div class="actions">
         ${buttons}
     </div>
   </div>
   <div class="wrap">
     <dl class="figures">
-      ${p.chiffres.map(([v, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('\n      ')}
+      ${p.chiffres.map(([v, l], k) => `<div><dt>${L(l, ech[k]?.[1])}</dt><dd>${L(v, ech[k]?.[0])}</dd></div>`).join('\n      ')}
     </dl>
     <figure class="shot">
-      <img src="../assets/img/${p.image}" alt="${esc(p.legende)}" width="1280" height="800" decoding="async">
-      <figcaption>${esc(p.legende)}</figcaption>
+      <img src="../assets/img/${p.image}" ${A('alt', p.legende, e.legende)} width="1280" height="800" decoding="async">
+      <figcaption>${L(p.legende, e.legende)}</figcaption>
     </figure>
     <div class="prose">
-      <section><h2>Contexte</h2><p>${esc(p.contexte)}</p></section>
-      <section><h2>Données</h2><p>${esc(p.donnees)}</p></section>
-      <section><h2>Démarche</h2><ol class="steps">${p.demarche.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></section>
-      <section><h2>Résultats</h2><ul class="results">${p.resultats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
-      <section class="takeaway"><h2>Ce que j'en retiens</h2><p>${esc(p.retiens)}</p></section>
+      <section><h2>${L('Contexte', 'Context')}</h2><p>${L(p.contexte, e.contexte)}</p></section>
+      <section><h2>${L('Données', 'Data')}</h2><p>${L(p.donnees, e.donnees)}</p></section>
+      <section><h2>${L('Démarche', 'Approach')}</h2><ol class="steps">${p.demarche.map((s, k) => `<li>${L(s, e.demarche?.[k])}</li>`).join('')}</ol></section>
+      <section><h2>${L('Résultats', 'Results')}</h2><ul class="results">${p.resultats.map((s, k) => `<li>${L(s, e.resultats?.[k])}</li>`).join('')}</ul></section>
+      <section class="takeaway"><h2>${L('Ce que j\'en retiens', 'What I take away')}</h2><p>${L(p.retiens, e.retiens)}</p></section>
     </div>
-    <nav class="next" aria-label="Projet suivant">
-      <a href="${next.slug}.html"><span class="muted">Projet suivant</span><span class="next-title">${esc(next.titre)}</span></a>
+    <nav class="next" ${A('aria-label', 'Projet suivant', 'Next project')}>
+      <a href="${next.slug}.html"><span class="muted">${L('Projet suivant', 'Next project')}</span><span class="next-title">${L(next.titre, en(next).titre)}</span></a>
     </nav>
   </div>
 </article>`;
   writeFileSync(join(root, 'projets', `${p.slug}.html`), page({
-    title: `${p.titre} · ${site.nom}`, desc: `${p.question} ${p.reponse}`, base: '../', body, canonical: `${site.url}projets/${p.slug}.html`,
+    title: `${p.titre} · ${site.nom}`, titleEn: `${e.titre || p.titre} · ${site.nom}`,
+    desc: `${p.question} ${p.reponse}`, base: '../', body, canonical: `${site.url}projets/${p.slug}.html`,
   }));
 });
-console.log(`OK : index.html + ${ordered.length} pages projet, ${techs.length} technologies.`);
+
+// Contrôle : aucun texte anglais manquant pour les projets.
+const missing = ordered.filter((p) => !projetsEn[p.slug]).map((p) => p.slug);
+if (missing.length) { console.error('Traduction manquante :', missing.join(', ')); process.exit(1); }
+console.log(`OK : index.html + ${ordered.length} pages projet, ${techs.length} technologies, FR et EN.`);
