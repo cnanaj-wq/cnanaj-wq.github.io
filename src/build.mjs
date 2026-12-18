@@ -158,8 +158,8 @@ const home = `
     </div>
     <div class="filter" role="group" aria-labelledby="filter-label">
       <p id="filter-label" class="filter-label">${LH(
-    'Filtrer par technologie, comme une sélection Qlik&nbsp;: les projets associés restent en blanc, les autres passent en gris.',
-    'Filter by technology, like a Qlik selection: associated projects stay white, the others turn grey.',
+    'Filtrer par technologie, comme une sélection Qlik&nbsp;: les projets associés remontent en tête, en blanc&nbsp;; les autres passent après, en gris.',
+    'Filter by technology, like a Qlik selection: associated projects move to the top, in white; the others follow, in grey.',
   )}</p>
       <div class="chips">
         ${techs.map((t) => { const n = projets.filter((p) => famsOf(p).includes(t)).length; return `<button type="button" class="chip" aria-pressed="false" data-tech="${esc(t)}"><span class="chip-name">${T(t)}</span><span class="chip-n" ${A('aria-label', `, ${n} projets`, `, ${n} projects`)}>${n}</span></button>`; }).join('\n        ')}
