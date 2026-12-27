@@ -5,6 +5,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 ## [Non publié]
 
 ### Modifié
+- Filtre : tuiles FinOps et Observability, technologies complétées sur huit projets, projets les plus récents en tête.
 - Signature : « Expert Qlik » remplace « Expert Qlik Sense », pour couvrir Qlik Sense et QlikView.
 - Page entièrement blanche : fond, section MVP et pied de page.
 - Ouverture réécrite : « Du besoin métier au produit Data » dans l'en-tête, positionnement consultant senior BI & Data, lien Parcours.
@@ -19,7 +20,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Projet QlikView Assurance CI/CD : promotion de DEV à PROD par GitHub Actions, contrôles bloquants et tableau de bord d'observabilité.
 - Projet Enterprise BI Discovery & Migration Assessment : audit automatisé du patrimoine décisionnel avant migration.
 - Huit projets ajoutés : Veloriax Habitat Lab (BigQuery, Looker), Qlik Reload Monitor, Pipeline Lens, BI Agent Investigator, Agent Six, Hermes Squad Operations, ARRIVÉE et Immo Agentic AI ; les dépôts privés sont signalés comme tels.
-- Technologies présentées en tuiles de Scrabble (2 rangées de 7), avec le nombre de projets sur chaque tuile.
+- Technologies présentées en tuiles de Scrabble (2 rangées de 8), avec le nombre de projets sur chaque tuile.
 - Projet « Observatoire de la population mondiale » : rapport Power BI construit de A à Z (Power Query, DAX, Deneb).
 - Site entier en français et en anglais, bascule sans rechargement (FR / EN dans l'en-tête), choix mémorisé dans le navigateur.
 - Mode clair et mode sombre (bouton dans l'en-tête), qui suit par défaut le réglage du système.

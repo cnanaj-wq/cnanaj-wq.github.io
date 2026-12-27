@@ -275,10 +275,10 @@ html[data-theme="dark"] .bar3d { --c-top: #a9c6ee; --c-a: #7b9fd0; --c-b: #5a7db
 .filter { margin-bottom: var(--s6); }
 .filter-label { font-size: var(--t-s); color: var(--muted); margin-bottom: var(--s3); }
 .private-note { align-self: center; font-size: var(--t-s); color: var(--muted); }
-/* Technologies en tuiles de Scrabble : 2 rangées de 7, le chiffre = nombre de projets */
-.chips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+/* Technologies en tuiles de Scrabble : 2 rangées de 8, le chiffre = nombre de projets */
+.chips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
 .chip { --tile: #f3e2bf; --tile-edge: #c9a86a; --tile-ink: #3a2a12;
-  position: relative; min-height: 64px; padding: 12px 26px 14px 12px; text-align: left; cursor: pointer;
+  position: relative; min-height: 64px; padding: 12px 10px 14px 12px; text-align: left; cursor: pointer;
   font: 600 var(--t-m)/1.1 var(--f-head); color: var(--tile-ink);
   background: linear-gradient(160deg, #fbf0d6, var(--tile)); border: 1px solid #dcc391; border-radius: 9px;
   box-shadow: inset 0 -5px 0 var(--tile-edge), 0 4px 8px -5px rgba(58, 42, 18, .55);
@@ -290,7 +290,7 @@ html[data-theme="dark"] .bar3d { --c-top: #a9c6ee; --c-a: #7b9fd0; --c-b: #5a7db
 .chip[aria-pressed="true"] { --tile-edge: #0f6b34; background: var(--sel); border-color: var(--sel); color: #fff; }
 .chip.is-excluded { --tile-edge: #b9bec6; background: var(--excl-bg); border-color: var(--excl-bg); color: var(--excl-ink); box-shadow: inset 0 -5px 0 var(--tile-edge); }
 .filter-status:has(.clear[hidden]) { display: none; }
-@media (max-width: 980px) { .chips { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+@media (max-width: 1160px) { .chips { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .chip, .chip:hover { transition: none; transform: none; } }
 .filter-status { margin-top: var(--s3); font-size: var(--t-m); font-weight: 500; color: var(--ink); display: flex; gap: var(--s4); align-items: center; min-height: 2rem; }
 .clear { font: 500 var(--t-s) var(--f-body); background: none; border: 0; padding: var(--s1) 0; color: var(--ink); text-decoration: underline; cursor: pointer; }

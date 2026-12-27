@@ -64,7 +64,7 @@ My projects were published on about ten separate GitHub Pages sites with no home
 | Project pages (context, data, approach, results, takeaways) | 22 | [projets/](projets/) |
 | Other repositories listed | 3 | "Autres dépôts" section |
 | MVPs: Finance Check with a live demo, plus qualified ideas | 1 + 11 | "MVP" section, [Finance Check page](projets/finance-check.html) |
-| Technology families in the filter | 14 | [src/data.mjs](src/data.mjs) |
+| Technology families in the filter | 16 | [src/data.mjs](src/data.mjs) |
 | Resources loaded from another site | 0 | checked by [scripts/verifier.mjs](scripts/verifier.mjs) |
 
 <p align="center">

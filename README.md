@@ -62,7 +62,7 @@ Mes projets étaient publiés sur une dizaine de sites GitHub Pages séparés, s
 | Fiches projet (contexte, données, démarche, résultats, ce que j'en retiens) | 22 | [projets/](projets/) |
 | Autres dépôts présentés | 3 | section « Autres dépôts » |
 | MVP : Finance Check, en démo en ligne, et idées qualifiées | 1 + 11 | section « MVP », [fiche Finance Check](projets/finance-check.html) |
-| Familles de technologies dans le filtre | 14 | [src/data.mjs](src/data.mjs) |
+| Familles de technologies dans le filtre | 16 | [src/data.mjs](src/data.mjs) |
 | Ressources chargées depuis un autre site | 0 | vérifié par [scripts/verifier.mjs](scripts/verifier.mjs) |
 
 <p align="center">
