@@ -5,7 +5,7 @@
 <h1 align="center">Mes projets BI et data, au même endroit</h1>
 
 <p align="center">
-  Le portfolio de Cédric NANA, expert Qlik Sense et lead BI &amp; Data : 19 projets avec leur démo, 12 MVP et le CV, sur une seule page.
+  Le portfolio de Cédric NANA, expert Qlik Sense et lead BI &amp; Data : 20 projets avec leur démo, 12 MVP et le CV, sur une seule page.
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ cd cnanaj-wq.github.io
 python -m http.server 8000
 ```
 
-Ouvrir http://localhost:8000 : la page d'accueil s'affiche avec la scène animée, les 19 projets et le volet MVP.
+Ouvrir http://localhost:8000 : la page d'accueil s'affiche avec la scène animée, les 20 projets et le volet MVP.
 
 ## Choisis ta prochaine étape
 
@@ -59,10 +59,10 @@ Mes projets étaient publiés sur une dizaine de sites GitHub Pages séparés, s
 
 | Élément | Nombre | Où |
 |---|---|---|
-| Fiches projet (contexte, données, démarche, résultats, ce que j'en retiens) | 19 | [projets/](projets/) |
+| Fiches projet (contexte, données, démarche, résultats, ce que j'en retiens) | 20 | [projets/](projets/) |
 | Autres dépôts présentés | 3 | section « Autres dépôts » |
 | MVP : Finance Check, en démo en ligne, et idées qualifiées | 1 + 11 | section « MVP », [fiche Finance Check](projets/finance-check.html) |
-| Familles de technologies dans le filtre | 13 | [src/data.mjs](src/data.mjs) |
+| Familles de technologies dans le filtre | 14 | [src/data.mjs](src/data.mjs) |
 | Ressources chargées depuis un autre site | 0 | vérifié par [scripts/verifier.mjs](scripts/verifier.mjs) |
 
 <p align="center">
@@ -110,7 +110,7 @@ img/                     visuels de ce README
 
 ## Limites
 
-- Les captures des démos sont figées au 15/12/2026 ; elles ne suivent pas les évolutions des sites de chaque projet.
+- Les captures des démos sont figées au 15/12/2026 (27/12/2026 pour QlikView Assurance CI/CD) ; elles ne suivent pas les évolutions des sites de chaque projet.
 - Les chiffres des fiches viennent des README des projets : ils se vérifient dans chaque dépôt, pas dans celui-ci.
 - La rubrique « Ce que j'en retiens » est un point de vue personnel, pas une mesure.
 - La version anglaise est une traduction maison relue, pas une traduction professionnelle ; le CV reste en français.
@@ -118,7 +118,7 @@ img/                     visuels de ce README
 
 ## Nouveautés
 
-- **Non publié** : site en français et en anglais ; mode sombre ; scène 3D orientable avec arches Quality Gate et tableau de bord en direct ; nouvelle ouverture ; contrôle automatique du site.
+- **Non publié** : 20e projet, QlikView Assurance CI/CD ; site en français et en anglais ; mode sombre ; scène 3D orientable avec arches Quality Gate et tableau de bord en direct ; nouvelle ouverture ; contrôle automatique du site.
 - **2026-12-15 · v1.0.0** : première version, 9 projets, volet MVP, filtre par technologie, CV.
 
 Historique complet : [CHANGELOG.md](CHANGELOG.md).

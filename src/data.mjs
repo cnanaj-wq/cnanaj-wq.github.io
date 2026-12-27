@@ -162,6 +162,40 @@ export const projets = [
       "Il ne s'agit pas de recréer le catalogue de l'entreprise : je réutilise les outils de gouvernance déjà présents et je complète seulement ce qui manque à la migration, après validation du client. Et un objet absent du graphe n'est pas pour autant inutilisé : le rapport le présente à part plutôt que de conclure trop vite.",
   },
   {
+    slug: 'qlikview-ci-cd',
+    titre: 'QlikView Assurance CI/CD',
+    question: 'Comment livrer une application QlikView jusqu\'en production sans diffuser un montant de primes faux ?',
+    reponse: 'Un seul lancement parcourt DEV, UAT, PPROD et PROD ; le moindre écart arrête la livraison.',
+    tags: ['QlikView', 'GitHub Actions'],
+    image: 'qlikview-ci-cd.jpg',
+    legende: 'Le tableau de bord d\'observabilité, réalisé dans QlikView : versions en service, livraisons et incidents par environnement.',
+    chiffres: [
+      ['4', 'environnements parcourus en un lancement'],
+      ['6 min 11 s', 'pour une promotion complète de DEV à PROD'],
+      ['286 / 286', 'contrôles qualité exécutés et réussis'],
+      ['22 / 26', 'livraisons réussies, aucun échec en PROD'],
+    ],
+    contexte:
+      "Dans l'assurance, un doublon de contrat ou une prime rattachée à la mauvaise période fausse un tableau de bord sans faire planter le rechargement. Et quand un incident survient en production, il faut retrouver vite la version en cause et revenir à la dernière version validée.",
+    donnees:
+      "Des données synthétiques écrites dans les scripts QlikView (LOAD INLINE) : clients, contrats, sinistres, primes et historique, soit 72 lignes dans 5 fichiers QVD. Les quatre environnements sont des dossiers isolés sur un même poste Windows ; les rechargements QlikView sont réels.",
+    demarche: [
+      'Séparer l\'application de préparation des données et l\'application de restitution, avec des scripts versionnés dans Git.',
+      'Lancer la promotion depuis GitHub Actions : chaque environnement repart du même commit, avec des fichiers vérifiés par empreinte SHA-256.',
+      'Recharger les deux applications, puis contrôler les QVD, six règles de qualité et les montants de primes attendus.',
+      'Activer la version seulement si tout est conforme ; sinon la version précédente reste en service.',
+      'Suivre les livraisons, durées, contrôles, incidents et droits d\'accès dans un tableau de bord QlikView de cinq feuilles.',
+    ],
+    resultats: [
+      'Promotion complète du 27/12/2026 : les quatre environnements validés en 6 min 11 s.',
+      'Primes acquises conformes à la référence dans chaque environnement : 1 607,53 €.',
+      '4 échecs sur 26 livraisons, tous en DEV et tous suivis d\'une livraison réussie.',
+      'Limites : démonstrateur sur un seul poste, sans QlikView Server ni Publisher ; historique reconstitué depuis les dossiers livrés ; restauration automatique à éprouver davantage. Le dépôt est privé.',
+    ],
+    retiens:
+      "Un rechargement sans erreur ne prouve pas que le chiffre est juste. Même sur un outil ancien comme QlikView, on peut livrer comme un logiciel moderne : même version partout, contrôles bloquants et retour arrière prévu.",
+  },
+  {
     slug: 'qlik-airflow',
     titre: 'Qlik Cloud orchestré par Airflow',
     question: 'Comment refuser de publier un chiffre faux quand tous les rechargements sont verts ?',
@@ -744,10 +778,10 @@ export const mvps = [
 ];
 
 export const competences = [
-  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
+  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['qlikview-ci-cd', 'veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
   ['Power BI', 'Power Query, DAX, Deneb, modèle en étoile, publication', ['observatoire-population-mondiale', 'pilotage-fidelisation', 'lab-sales-analysis']],
   ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion']],
-  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat']],
+  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd']],
   ['Data engineering', 'Airflow, DuckDB, PostgreSQL, Docker, architecture médaillon', ['qlik-airflow', 'duckdb-quality-gate', 'lab-sales-analysis', 'pipeline-lens', 'veloriax-habitat']],
   ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis']],
   ['Python et modèles', 'Scoring, prévision, simulation', ['pilotage-fidelisation', 'veloriax-assurance']],
@@ -764,7 +798,7 @@ export const parcours = [
 
 // Familles utilisées par le filtre (une technologie → une famille).
 export const familles = {
-  'Qlik Sense': 'Qlik', 'Qlik Sense Cloud': 'Qlik', 'Qlik Cloud': 'Qlik',
+  QlikView: 'Qlik', 'Qlik Sense': 'Qlik','Qlik Sense Cloud': 'Qlik', 'Qlik Cloud': 'Qlik',
   'Power BI': 'Power BI', DAX: 'Power BI', 'Power Query': 'Power BI', Deneb: 'Power BI',
   Python: 'Python', 'scikit-learn': 'Python', FastAPI: 'Python',
   SQL: 'SQL', DuckDB: 'SQL', SQLite: 'SQL', PostgreSQL: 'SQL', pgvector: 'SQL',

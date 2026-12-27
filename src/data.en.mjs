@@ -12,6 +12,29 @@ export const tagsEn = {
 };
 
 export const projetsEn = {
+  'qlikview-ci-cd': {
+    titre: 'QlikView Insurance CI/CD',
+    question: 'How can a QlikView application reach production without publishing a wrong premium amount?',
+    reponse: 'A single launch goes through DEV, UAT, PPROD and PROD; any discrepancy stops the release.',
+    legende: 'The observability dashboard, built in QlikView: live versions, releases and incidents by environment.',
+    chiffres: [['4', 'environments covered in one launch'], ['6 min 11 s', 'for a full promotion from DEV to PROD'], ['286 / 286', 'quality checks run and passed'], ['22 / 26', 'successful releases, no failure in PROD']],
+    contexte: 'In insurance, a duplicate contract or a premium assigned to the wrong period distorts a dashboard without breaking the reload. And when an incident hits production, the faulty version must be found quickly and the last validated one restored.',
+    donnees: 'Synthetic data written in the QlikView scripts (LOAD INLINE): customers, contracts, claims, premiums and history, 72 rows in 5 QVD files. The four environments are isolated folders on a single Windows machine; the QlikView reloads are real.',
+    demarche: [
+      'Separate the data preparation application from the reporting application, with scripts versioned in Git.',
+      'Launch the promotion from GitHub Actions: each environment starts from the same commit, with files verified by SHA-256 hash.',
+      'Reload both applications, then check the QVDs, six quality rules and the expected premium amounts.',
+      'Activate the version only if everything matches; otherwise the previous version stays live.',
+      'Track releases, durations, checks, incidents and access rights in a five-sheet QlikView dashboard.',
+    ],
+    resultats: [
+      'Full promotion on 27 December 2026: all four environments validated in 6 min 11 s.',
+      'Earned premiums match the reference in every environment: €1,607.53.',
+      '4 failures out of 26 releases, all in DEV and all followed by a successful release.',
+      'Limits: demonstrator on a single machine, without QlikView Server or Publisher; history rebuilt from the release folders; automatic rollback needs further testing. The repository is private.',
+    ],
+    retiens: 'An error-free reload does not prove the figure is right. Even on an older tool such as QlikView, releases can work like modern software: the same version everywhere, blocking checks and a planned way back.',
+  },
   'pilotage-fidelisation': {
     titre: 'Customer retention steering',
     question: 'Which customers will cancel, and who should we call first?',
