@@ -5,7 +5,7 @@
 <h1 align="center">My BI and data projects, in one place</h1>
 
 <p align="center">
-  Portfolio of Cédric NANA, senior BI &amp; Data consultant and Qlik expert: 20 projects with their demos, 12 MVPs and the resume, on a single page.
+  Portfolio of Cédric NANA, senior BI &amp; Data consultant and Qlik expert: 22 projects with their demos, 12 MVPs and the resume, on a single page.
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ cd cnanaj-wq.github.io
 python -m http.server 8000
 ```
 
-Open http://localhost:8000: the home page shows the animated scene, the 20 projects and the MVP section.
+Open http://localhost:8000: the home page shows the animated scene, the 22 projects and the MVP section.
 
 ## Choose your next step
 
@@ -61,7 +61,7 @@ My projects were published on about ten separate GitHub Pages sites with no home
 
 | Item | Count | Where |
 |---|---|---|
-| Project pages (context, data, approach, results, takeaways) | 20 | [projets/](projets/) |
+| Project pages (context, data, approach, results, takeaways) | 22 | [projets/](projets/) |
 | Other repositories listed | 3 | "Autres dépôts" section |
 | MVPs: Finance Check with a live demo, plus qualified ideas | 1 + 11 | "MVP" section, [Finance Check page](projets/finance-check.html) |
 | Technology families in the filter | 14 | [src/data.mjs](src/data.mjs) |
@@ -112,7 +112,7 @@ img/                     images for this README
 
 ## Limitations
 
-- Demo screenshots are frozen as of 2026-12-15 (2026-12-27 for QlikView Insurance CI/CD); they do not follow later changes to each project's site.
+- Demo screenshots are frozen as of 2026-12-15 (more recent for the last three projects added); they do not follow later changes to each project's site.
 - Figures on the project pages come from each project's README: they are checked in each repository, not in this one.
 - The "Ce que j'en retiens" (takeaways) section is a personal view, not a measurement.
 - The English version is an in-house translation, reviewed but not professional; the CV stays in French.
@@ -120,7 +120,7 @@ img/                     images for this README
 
 ## What's new
 
-- **Unreleased**: 20th project, QlikView Insurance CI/CD; site in French and English; dark mode; rotatable 3D scene with Quality Gate arches and a live dashboard; new opening; automatic site check.
+- **Unreleased**: three more projects, QlikView Insurance CI/CD, Technology Spend Intelligence and Qlik Cloud FinOps & Observability; site in French and English; dark mode; rotatable 3D scene with Quality Gate arches and a live dashboard; new opening; automatic site check.
 - **2026-12-15 · v1.0.0**: first version, 9 projects, MVP section, technology filter, resume.
 
 Full history: [CHANGELOG.md](CHANGELOG.md) (French).

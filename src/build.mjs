@@ -237,6 +237,20 @@ writeFileSync(join(root, 'index.html'), page({
 }));
 
 /* ---------- Pages projet ---------- */
+// Chaîne d'étapes réussies (champ facultatif « chaine » d'un projet), toujours sur fond blanc.
+const chaineHtml = (c, e = c) => `
+    <figure class="flow">
+      <div class="flow-card">
+        <div class="flow-head">
+          <p class="flow-title">${L(c.titre, e.titre)}</p>
+          <p class="flow-total"><strong>${L(c.total, e.total)}</strong> ${L(c.totalLib, e.totalLib)}</p>
+        </div>
+        <ol class="flow-steps">
+          ${c.etapes.map(([n, t, s], k) => `<li style="--i:${k}"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only">${L('Réussie : ', 'Passed: ')}</span></span><span class="flow-name">${L(n, e.etapes[k][0])}</span><span class="flow-text">${L(t, e.etapes[k][1])}</span><span class="flow-time">${L(s, e.etapes[k][2])}</span></li>`).join('\n          ')}
+        </ol>
+      </div>
+      <figcaption>${L(c.legende, e.legende)}</figcaption>
+    </figure>`;
 mkdirSync(join(root, 'projets'), { recursive: true });
 const ordered = [...projets, mvpPhare];
 ordered.forEach((p, i) => {
@@ -269,7 +283,7 @@ ordered.forEach((p, i) => {
     <figure class="shot">
       <img src="../assets/img/${p.image}" ${A('alt', p.legende, e.legende)} width="1280" height="800" decoding="async">
       <figcaption>${L(p.legende, e.legende)}</figcaption>
-    </figure>
+    </figure>${p.chaine ? chaineHtml(p.chaine, e.chaine) : ''}
     <div class="prose">
       <section><h2>${L('Contexte', 'Context')}</h2><p>${L(p.contexte, e.contexte)}</p></section>
       <section><h2>${L('Données', 'Data')}</h2><p>${L(p.donnees, e.donnees)}</p></section>

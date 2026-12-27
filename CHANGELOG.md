@@ -13,7 +13,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - « Dans la file » devient « Backlog ».
 
 ### Ajouté
-- Projet QlikView Assurance CI/CD : promotion de DEV à PROD par GitHub Actions, contrôles bloquants et tableau de bord d'observabilité. Le site passe à 20 projets, dont 3 dans le filtre CI/CD.
+- Fiche QlikView Assurance CI/CD : schéma d'une promotion complète, étape par étape, avec les durées.
+- Projet Technology Spend Intelligence : pilotage des dépenses IT sur données fictives, avec sa démo en ligne. Le site passe à 22 projets.
+- Projet Qlik Cloud FinOps & Observability : cockpit multi-tenant sur données synthétiques, avec sa démo en ligne.
+- Projet QlikView Assurance CI/CD : promotion de DEV à PROD par GitHub Actions, contrôles bloquants et tableau de bord d'observabilité.
 - Projet Enterprise BI Discovery & Migration Assessment : audit automatisé du patrimoine décisionnel avant migration.
 - Huit projets ajoutés : Veloriax Habitat Lab (BigQuery, Looker), Qlik Reload Monitor, Pipeline Lens, BI Agent Investigator, Agent Six, Hermes Squad Operations, ARRIVÉE et Immo Agentic AI ; les dépôts privés sont signalés comme tels.
 - Technologies présentées en tuiles de Scrabble (2 rangées de 7), avec le nombre de projets sur chaque tuile.

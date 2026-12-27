@@ -109,6 +109,18 @@
     if (chips[0]) chips[0].focus();
   });
 
+  /* ---------- Chaîne d'étapes : elle se remplit une fois, à l'arrivée à l'écran ---------- */
+  var flow = document.querySelector('.flow');
+  if (flow && !calm && 'IntersectionObserver' in window) {
+    flow.classList.add('wait');
+    new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      flow.classList.add('play');
+      flow.classList.remove('wait');
+    }, { threshold: 0.3 }).observe(flow);
+  }
+
   applyLang(lang());
   applyFilter();
 })();

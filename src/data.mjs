@@ -162,6 +162,80 @@ export const projets = [
       "Il ne s'agit pas de recréer le catalogue de l'entreprise : je réutilise les outils de gouvernance déjà présents et je complète seulement ce qui manque à la migration, après validation du client. Et un objet absent du graphe n'est pas pour autant inutilisé : le rapport le présente à part plutôt que de conclure trop vite.",
   },
   {
+    slug: 'qlik-cloud-finops',
+    titre: 'Qlik Cloud FinOps & Observability',
+    question: 'Combien coûte vraiment une plateforme Qlik Cloud de groupe, et quels risques faut-il traiter d\'abord ?',
+    reponse: 'Un cockpit pour 16 tenants dans 12 pays : licences, capacité, rechargements, incidents et habilitations.',
+    tags: ['Qlik Cloud', 'Python', 'DuckDB', 'Docker', 'GitHub Actions'],
+    demo: 'https://finops.cedricnana.fr/',
+    site: 'https://catalogue.cedricnana.fr/qlik-cloud-finops-observability/',
+    image: 'qlik-cloud-finops.jpg',
+    legende: 'La feuille FinOps du cockpit, vue par la DSI Groupe : budgets, capacité et comptes à examiner.',
+    chiffres: [
+      ['16', 'tenants simulés, dans 12 pays'],
+      ['8', 'profils, chacun limité à son périmètre'],
+      ['54', 'indicateurs documentés'],
+      ['831', 'tests réussis, 94 % du code couvert'],
+    ],
+    contexte:
+      "Dans un groupe international, Qlik Cloud se répartit entre pays, filiales et tenants. Les outils de suivi natifs donnent la vue technique ; ils ne disent pas à la DSI combien coûte un tenant, quels droits dorment, quand la capacité sera atteinte ni quel incident bloque une direction métier.",
+    donnees:
+      "Une entreprise fictive, Veloriax Global Services : 16 tenants, 1 010 comptes et 15 317 rechargements générés. Toutes les données sont synthétiques ; aucun tenant Qlik Cloud réel n'est interrogé.",
+    demarche: [
+      'Générer un patrimoine Qlik Cloud réaliste : usages, contrats, budgets, engagements de service et incidents.',
+      'Construire la chaîne bronze, silver et gold avec Python, DuckDB et Parquet, avec 20 règles de qualité et une mise en quarantaine.',
+      'Calculer les indicateurs avec leur statut : une valeur non calculable est affichée comme telle, jamais remplacée par un zéro.',
+      'Filtrer chaque écran par un moteur d\'habilitation fermé par défaut, avec un journal d\'audit.',
+      'Restituer dans un cockpit Streamlit en français et en anglais, testé à chaque envoi sous Windows et Linux.',
+    ],
+    resultats: [
+      'Capacité : 91,6 % des 500 Go consommés, signalée comme à la limite.',
+      'Licences : 80 comptes à examiner sur 1 010, sans compter les comptes techniques.',
+      'Patrimoine : 8 applications rechargées mais jamais ouvertes, dont 3 protégées, et 12 fichiers QVD sans consommateur connu.',
+      'Rechargements : 95,8 % réussis sur 15 317.',
+      'Limites : aucune connexion à un Qlik Cloud réel, aucune économie en euros revendiquée, et le choix du profil dans la démo n\'est pas une authentification. Le dépôt est privé.',
+    ],
+    retiens:
+      "Une piste d'optimisation n'est pas une économie. Tant que la finance n'a pas validé la règle de coût, je montre des comptes, des applications et des volumes, pas des euros.",
+  },
+  {
+    slug: 'technology-spend-intelligence',
+    titre: 'Technology Spend Intelligence',
+    question: 'Combien coûtera vraiment ce projet IT, et le budget voté a-t-il été tenu ?',
+    reponse: 'Un seul outil relie budget, projets, licences, Cloud et agents IA, de la demande à la facture.',
+    tags: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'Docker'],
+    demo: 'https://tsi.cedricnana.fr/',
+    site: 'https://catalogue.cedricnana.fr/technology-spend-intelligence/',
+    image: 'technology-spend-intelligence.jpg',
+    legende: 'Le cockpit de la DSI dans la démo en ligne. Entreprise et chiffres fictifs.',
+    chiffres: [
+      ['10', 'profils métier à essayer, sans mot de passe'],
+      ['1,8 M€', 'de budget fictif suivi, sur 24 projets'],
+      ['11 / 11', 'anomalies d\'agents IA détectées en laboratoire'],
+      ['0', 'licence retirée sans décision humaine'],
+    ],
+    contexte:
+      "Au moment d'arbitrer un projet IT, le coût complet est éparpillé entre Excel, les outils de projet, les consoles Cloud, les contrats de licences et la comptabilité. Une fois le projet lancé, le budget voté est rarement comparé aux dépenses réelles. Les agents IA ajoutent un poste de coût et de risque de plus à surveiller.",
+    donnees:
+      "Une entreprise fictive : 1,8 million d'euros de budget, 24 projets et 23 applications. Les coûts AWS et Snowflake sont des exports simulés ; aucune source réelle n'est connectée.",
+    demarche: [
+      'Chiffrer la demande : réalisation, licences, Cloud, maintenance et provision pour risques, avec comparaison de scénarios.',
+      'Figer le budget approuvé, puis le comparer au réalisé et aux engagements.',
+      'Repérer les licences inutilisées et les renouvellements proches ; une personne valide ou écarte chaque piste.',
+      'Inscrire les agents IA dans un registre, suivre leur activité et faire qualifier chaque alerte par un analyste.',
+      'Limiter chaque profil à son périmètre, avec un contrôle fait par le serveur et isolé dans la base PostgreSQL.',
+    ],
+    resultats: [
+      'Exemple de référence : une demande chiffrée à 30 250 € pour un budget de 35 000 €, soit 4 750 € de marge.',
+      'Laboratoire sur les agents IA : 12 363 événements simulés, 11 anomalies sur 11 détectées, aucune fausse alerte.',
+      '145 tests du serveur, 27 tests de l\'interface et 11 parcours complets réussis le 17/12/2026.',
+      'Démo publique remise à zéro toutes les heures.',
+      'Limites : version candidate, aucune donnée réelle, connecteurs Cloud simulés, pas de test de charge ni d\'audit de sécurité externe. Le dépôt est privé.',
+    ],
+    retiens:
+      "Une économie potentielle, une économie validée et une économie réalisée sont trois choses différentes. Je ne compte la dernière qu'avec une pièce justificative.",
+  },
+  {
     slug: 'qlikview-ci-cd',
     titre: 'QlikView Assurance CI/CD',
     question: 'Comment livrer une application QlikView jusqu\'en production sans diffuser un montant de primes faux ?',
@@ -175,6 +249,20 @@ export const projets = [
       ['286 / 286', 'contrôles qualité exécutés et réussis'],
       ['22 / 26', 'livraisons réussies, aucun échec en PROD'],
     ],
+    chaine: {
+      titre: 'Une promotion complète, de DEV à PROD',
+      total: '6 min 11 s',
+      totalLib: 'au total',
+      legende: 'Exécution GitHub Actions n° 13 du 27/12/2026, lancée à la main puis enchaînée sans intervention. Le total comprend les attentes entre les étapes.',
+      etapes: [
+        ['Validation', 'Scripts et tests', '39 s'],
+        ['DEV', 'Développement', '1 min 19 s'],
+        ['UAT', 'Recette', '1 min 19 s'],
+        ['PPROD', 'Préproduction', '1 min 14 s'],
+        ['PROD', 'Production', '1 min 17 s'],
+        ['Bilan', 'Compte rendu', '8 s'],
+      ],
+    },
     contexte:
       "Dans l'assurance, un doublon de contrat ou une prime rattachée à la mauvaise période fausse un tableau de bord sans faire planter le rechargement. Et quand un incident survient en production, il faut retrouver vite la version en cause et revenir à la dernière version validée.",
     donnees:
@@ -778,7 +866,7 @@ export const mvps = [
 ];
 
 export const competences = [
-  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['qlikview-ci-cd', 'veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
+  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['qlik-cloud-finops', 'qlikview-ci-cd', 'veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
   ['Power BI', 'Power Query, DAX, Deneb, modèle en étoile, publication', ['observatoire-population-mondiale', 'pilotage-fidelisation', 'lab-sales-analysis']],
   ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion']],
   ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd']],
@@ -808,5 +896,5 @@ export const familles = {
   Docker: 'Docker', 'GitHub Actions': 'CI/CD',
   Dataiku: 'Dataiku', Spotfire: 'Spotfire', IronPython: 'Spotfire',
   'API REST': 'API', Telegram: 'API', Buzz: 'API', systemd: 'Cloud',
-  React: 'Web', 'Node.js': 'Web', Looker: 'Looker',
+  React: 'Web', 'Next.js': 'Web', 'Node.js': 'Web', Looker: 'Looker',
 };
