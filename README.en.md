@@ -5,7 +5,7 @@
 <h1 align="center">My BI and data projects, in one place</h1>
 
 <p align="center">
-  Portfolio of Cédric NANA, Qlik Sense expert and BI &amp; Data lead: 20 projects with their demos, 12 MVPs and the resume, on a single page.
+  Portfolio of Cédric NANA, senior BI &amp; Data consultant and Qlik expert: 20 projects with their demos, 12 MVPs and the resume, on a single page.
 </p>
 
 <p align="center">
@@ -131,4 +131,4 @@ Full history: [CHANGELOG.md](CHANGELOG.md) (French).
 
 ## Author
 
-**Cédric NANA** · Qlik Sense expert and BI &amp; Data lead, 18 years of experience · [LinkedIn](https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/) · [GitHub](https://github.com/cnanaj-wq)
+**Cédric NANA** · Senior BI &amp; Data consultant, Qlik expert, 18 years of experience · [LinkedIn](https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/) · [GitHub](https://github.com/cnanaj-wq)

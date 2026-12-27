@@ -122,7 +122,7 @@ const home = `
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="hero-title">${esc(site.nom)}</h1>
-      <p class="hero-role">${L('Consultant senior BI & Data | Expert Qlik Sense', 'Senior BI & Data consultant | Qlik Sense expert')}</p>
+      <p class="hero-role">${L('Consultant senior BI & Data | Expert Qlik', 'Senior BI & Data consultant | Qlik expert')}</p>
       <p class="hero-areas">Analytics Engineering · Data Engineering · Agentic AI</p>
     </div>
     <div class="hero-side">

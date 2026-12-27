@@ -3,13 +3,13 @@
 
 export const site = {
   nom: 'Cédric NANA',
-  role: 'Consultant senior BI & Data, expert Qlik Sense',
+  role: 'Consultant senior BI & Data, expert Qlik',
   url: 'https://cnanaj-wq.github.io/',
   cv: 'assets/CV_Cedric_NANA.pdf',
   linkedin: 'https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/',
   github: 'https://github.com/cnanaj-wq',
   description:
-    "Portfolio de Cédric NANA, consultant senior BI & Data et expert Qlik Sense : du besoin métier au produit Data, projets BI, data engineering, qualité des données et IA appliquée, avec démos en ligne.",
+    "Portfolio de Cédric NANA, consultant senior BI & Data et expert Qlik : du besoin métier au produit Data, projets BI, data engineering, qualité des données et IA appliquée, avec démos en ligne.",
 };
 
 const gh = (r) => `https://github.com/cnanaj-wq/${r}`;

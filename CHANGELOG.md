@@ -5,6 +5,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 ## [Non publié]
 
 ### Modifié
+- Signature : « Expert Qlik » remplace « Expert Qlik Sense », pour couvrir Qlik Sense et QlikView.
 - Page entièrement blanche : fond, section MVP et pied de page.
 - Ouverture réécrite : « Du besoin métier au produit Data » dans l'en-tête, positionnement consultant senior BI & Data, lien Parcours.
 - Scène d'ouverture remplacée par une chaîne de données en 3D orientable : sources (fichiers plats CSV, XLSX, XML, JSON ; API ; base ; CRM ; cloud), couches bronze, silver et gold, deux arches Quality Gate (QG 1, QG 2), gouvernance des données au-dessus.

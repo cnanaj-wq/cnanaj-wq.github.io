@@ -2,8 +2,8 @@
 // Any missing field falls back to French.
 
 export const siteEn = {
-  role: 'Senior BI & Data consultant, Qlik Sense expert',
-  description: 'Portfolio of Cédric NANA, Qlik Sense expert and BI & Data lead: BI, data engineering and data quality projects, with live demos.',
+  role: 'Senior BI & Data consultant, Qlik expert',
+  description: 'Portfolio of Cédric NANA, senior BI & Data consultant and Qlik expert: BI, data engineering and data quality projects, with live demos.',
 };
 
 export const tagsEn = {
