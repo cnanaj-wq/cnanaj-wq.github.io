@@ -5,7 +5,7 @@
 <h1 align="center">Mes projets BI et data, au même endroit</h1>
 
 <p align="center">
-  Le portfolio de Cédric NANA, consultant senior BI &amp; Data et expert Qlik : 22 projets avec leur démo, 12 MVP et le CV, sur une seule page.
+  Le portfolio de Cédric NANA, consultant senior BI &amp; Data et expert Qlik : 23 projets avec leur démo, 12 MVP et le CV, sur une seule page.
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ cd cnanaj-wq.github.io
 python -m http.server 8000
 ```
 
-Ouvrir http://localhost:8000 : la page d'accueil s'affiche avec la scène animée, les 22 projets et le volet MVP.
+Ouvrir http://localhost:8000 : la page d'accueil s'affiche avec la scène animée, les 23 projets et le volet MVP.
 
 ## Choisis ta prochaine étape
 
@@ -59,7 +59,7 @@ Mes projets étaient publiés sur une dizaine de sites GitHub Pages séparés, s
 
 | Élément | Nombre | Où |
 |---|---|---|
-| Fiches projet (contexte, données, démarche, résultats, ce que j'en retiens) | 22 | [projets/](projets/) |
+| Fiches projet (contexte, données, démarche, résultats, ce que j'en retiens) | 23 | [projets/](projets/) |
 | Autres dépôts présentés | 3 | section « Autres dépôts » |
 | MVP : Finance Check, en démo en ligne, et idées qualifiées | 1 + 11 | section « MVP », [fiche Finance Check](projets/finance-check.html) |
 | Familles de technologies dans le filtre | 16 | [src/data.mjs](src/data.mjs) |

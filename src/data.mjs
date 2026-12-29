@@ -17,6 +17,43 @@ const pages = (r, p = '') => `https://cnanaj-wq.github.io/${r}/${p}`;
 
 export const projets = [
   {
+    slug: 'bigquery-terraform',
+    titre: 'BigQuery FinOps avec Terraform',
+    question: 'Pourquoi une requête sur un seul mois lit-elle quatre ans de données, et comment empêcher que cela revienne ?',
+    reponse: 'Une table partitionnée et protégée par Terraform : 0,40 Mio lus pour un mois au lieu de 21,32, avec des montants identiques.',
+    tags: ['BigQuery', 'Terraform', 'FinOps', 'SQL', 'Python', 'GitHub Actions'],
+    code: gh('bigquery-terraform'),
+    demo: pages('bigquery-terraform'),
+    image: 'bigquery-terraform.jpg',
+    legende: 'La solution : partition mensuelle, vue matérialisée, et des règles Terraform testées à chaque push.',
+    chiffres: [
+      ['− 98 %', 'd\'octets lus pour un mois'],
+      ['3 360', 'octets lus pour l\'évolution depuis 2023, contre 19,23 Mio'],
+      ['864 000', 'lignes synthétiques, sur 48 mois'],
+      ['5', 'règles de structure testées sans accès Google Cloud'],
+    ],
+    contexte:
+      "Le quittancement regroupe les sommes demandées chaque mois aux locataires : loyer, charges et taxe. La table d'origine n'a pas de partition et toutes ses colonnes sont en texte : BigQuery lit les 48 mois, même quand la question porte sur un seul.",
+    donnees:
+      "Des données synthétiques : 6 000 lots sur 48 mois, soit 864 000 lignes. La table est volontairement petite.",
+    demarche: [
+      'Mesurer : relever les octets lus et facturés dans le journal des requêtes BigQuery, avant et après chaque changement.',
+      'Partitionner : découper la table par mois et refuser toute requête sans filtre sur le mois.',
+      'Précalculer : une vue matérialisée de 144 lignes, que BigQuery utilise sans modifier le SQL.',
+      'Protéger : décrire la structure dans Terraform et bloquer la suppression de la table.',
+      'Contrôler : 5 règles Terraform et 3 tests Python hors ligne, sans identifiant Google Cloud dans la CI.',
+    ],
+    resultats: [
+      'Montant d\'un mois : 0,40 Mio lus au lieu de 21,32.',
+      'Évolution depuis 2023 : 3 360 octets lus au lieu de 19,23 Mio, grâce à la vue matérialisée.',
+      'Même requête relancée : 0 octet facturé grâce au cache, contre 10 Mio au minimum sans cache.',
+      'Loyer, charges et taxe de septembre 2026 identiques avant et après.',
+      'Limites : une exécution par situation, aucune économie en euros revendiquée ; état Terraform partagé et déploiement depuis GitHub Actions restent à faire.',
+    ],
+    retiens:
+      "Optimiser une table ne suffit pas : la règle doit survivre à la prochaine modification. C'est le rôle des tests, qui échouent dès qu'on retire le filtre obligatoire ou la partition.",
+  },
+  {
     slug: 'qlik-cloud-finops',
     titre: 'Qlik Cloud FinOps & Observability',
     question: 'Combien coûte vraiment une plateforme Qlik Cloud de groupe, et quels risques faut-il traiter d\'abord ?',
@@ -431,8 +468,6 @@ export const projets = [
     question: 'Combien sommes-nous, à quel rythme la population augmente-t-elle, et où ?',
     reponse: 'Un rapport Power BI publié, construit de A à Z à partir d\'un CSV brut de la Banque mondiale.',
     tags: ['Power BI', 'DAX', 'Power Query', 'Deneb', 'Python'],
-    demo: pages('observatoire-population-mondiale'),
-    code: gh('observatoire-population-mondiale'),
     image: 'observatoire-population-mondiale.jpg',
     legende: 'Le rapport publié sur le service Power BI : six KPI, carte du monde, courbe 1960-2021 et top 10.',
     chiffres: [
@@ -457,7 +492,7 @@ export const projets = [
       'La croissance a culminé à 2,13 % en 1971 ; elle n\'est plus que de 0,94 % en 2021.',
       'Le plus fort gain en un an date de 1990 (+90,1 M) ; en 2021, +72,7 M restent considérables.',
       '14 pays dépassent 100 M d\'habitants en 2021, contre 4 en 1960.',
-      'Un site GitHub Pages rejoue le rapport avec les mêmes chiffres, générés depuis le modèle, sans licence Power BI.',
+      'Une version web, non publiée à ce jour, rejoue le rapport avec les mêmes chiffres, générés depuis le modèle, sans licence Power BI.',
     ],
     retiens:
       "Un fichier qui ne donne qu'un chiffre par pays et par année peut répondre à trois questions, à condition que chaque indicateur porte une comparaison qui lui donne du sens. Et quand un visuel n'affiche pas une valeur, je vérifie d'abord la donnée avec une requête DAX avant de conclure. Limite assumée : le rapport publié est un instantané, l'actualisation planifiée demandera une source en ligne.",
@@ -468,11 +503,11 @@ export const projets = [
     question: 'Comment un assistant documentaire respecte-t-il les droits de chacun ?',
     reponse: 'Même question, réponse différente et sourcée selon le pays, le rôle et l\'habilitation.',
     tags: ['Python', 'PostgreSQL', 'pgvector', 'Google Cloud Run', 'Cloudflare R2'],
-    demo: 'https://lab.cedricnana.fr',
+    demo: pages('RAG-Enterprise-Lab'),
+    demoLabel: 'Voir le site du projet',
     code: gh('RAG-Enterprise-Lab'),
-    site: pages('RAG-Enterprise-Lab'),
     image: 'rag-enterprise.jpg',
-    legende: 'La page du projet, avec la vidéo et l\'accès à la démo.',
+    legende: 'La page du projet, avec sa vidéo de présentation.',
     chiffres: [
       ['14', 'pays'],
       ['165', 'documents PDF'],
@@ -869,9 +904,9 @@ export const competences = [
   ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['qlik-cloud-finops', 'qlikview-ci-cd', 'veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
   ['Power BI', 'Power Query, DAX, Deneb, modèle en étoile, publication', ['observatoire-population-mondiale', 'pilotage-fidelisation', 'lab-sales-analysis']],
   ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion']],
-  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd']],
-  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, Docker, architecture médaillon', ['qlik-airflow', 'duckdb-quality-gate', 'lab-sales-analysis', 'pipeline-lens', 'veloriax-habitat']],
-  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis']],
+  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd', 'bigquery-terraform']],
+  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, architecture médaillon', ['qlik-airflow', 'duckdb-quality-gate', 'lab-sales-analysis', 'pipeline-lens', 'veloriax-habitat', 'bigquery-terraform']],
+  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis', 'bigquery-terraform']],
   ['Python et modèles', 'Scoring, prévision, simulation', ['pilotage-fidelisation', 'veloriax-assurance']],
   ['IA appliquée à la BI', 'Assistants tracés, RAG gouverné, vérification des réponses', ['veloriax-assurance', 'mistral-conversion', 'rag-entreprise', 'brief-bi-telegram', 'agent-six', 'hermes-squad-operations', 'bi-agent-investigator', 'immo-agentic-ai']],
 ];
@@ -892,7 +927,7 @@ export const familles = {
   SQL: 'SQL', DuckDB: 'SQL', SQLite: 'SQL', PostgreSQL: 'SQL', pgvector: 'SQL',
   'Apache Airflow': 'Airflow',
   'Serveur MCP': 'IA générative', 'LLM local': 'IA générative', 'API Mistral': 'IA générative', 'Hermes Agent': 'IA générative',
-  'Google Cloud Run': 'Cloud', 'Cloudflare R2': 'Cloud', Ubuntu: 'Cloud', BigQuery: 'Cloud', Kubernetes: 'Cloud',
+  'Google Cloud Run': 'Cloud', 'Cloudflare R2': 'Cloud', Ubuntu: 'Cloud', BigQuery: 'Cloud', Terraform: 'Cloud', Kubernetes: 'Cloud',
   Docker: 'Docker', 'GitHub Actions': 'CI/CD',
   Dataiku: 'Dataiku', Spotfire: 'Spotfire', IronPython: 'Spotfire',
   'API REST': 'API', Telegram: 'API', Buzz: 'API', systemd: 'Cloud',

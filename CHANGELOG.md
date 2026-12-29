@@ -13,7 +13,11 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Cartes projet agrandies (deux colonnes), contour gris, contour bleu animé au survol.
 - « Dans la file » devient « Backlog ».
 
+### Corrigé
+- Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
+
 ### Ajouté
+- Projet BigQuery FinOps avec Terraform : partition, vue matérialisée et règles testées, avec les octets lus avant et après et une démo interactive en ligne. Le site passe à 23 projets.
 - Fiche QlikView Assurance CI/CD : schéma d'une promotion complète, étape par étape, avec les durées.
 - Projet Technology Spend Intelligence : pilotage des dépenses IT sur données fictives, avec sa démo en ligne. Le site passe à 22 projets.
 - Projet Qlik Cloud FinOps & Observability : cockpit multi-tenant sur données synthétiques, avec sa démo en ligne.

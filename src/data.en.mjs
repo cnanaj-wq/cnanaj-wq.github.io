@@ -12,6 +12,30 @@ export const tagsEn = {
 };
 
 export const projetsEn = {
+  'bigquery-terraform': {
+    titre: 'BigQuery FinOps with Terraform',
+    question: 'Why does a query on a single month read four years of data, and how do you stop it from happening again?',
+    reponse: 'A partitioned table protected by Terraform: 0.40 MiB read for one month instead of 21.32, with identical amounts.',
+    legende: 'The solution: monthly partitions, a materialized view, and Terraform rules tested on every push.',
+    chiffres: [['−98%', 'bytes read for one month'], ['3,360', 'bytes read for the trend since 2023, versus 19.23 MiB'], ['864,000', 'synthetic rows, over 48 months'], ['5', 'structure rules tested without Google Cloud access']],
+    contexte: 'Rent invoicing gathers the amounts charged to tenants every month: rent, service charges and tax. The original table has no partition and stores every column as text: BigQuery reads all 48 months, even when the question is about one.',
+    donnees: 'Synthetic data: 6,000 units over 48 months, or 864,000 rows. The table is deliberately small.',
+    demarche: [
+      'Measure: read the bytes processed and billed in the BigQuery job log, before and after each change.',
+      'Partition: split the table by month and reject any query without a filter on the month.',
+      'Precompute: a 144-row materialized view that BigQuery uses without any change to the SQL.',
+      'Protect: describe the structure in Terraform and block table deletion.',
+      'Check: 5 Terraform rules and 3 offline Python tests, with no Google Cloud credentials in the CI.',
+    ],
+    resultats: [
+      'Amount for one month: 0.40 MiB read instead of 21.32.',
+      'Trend since 2023: 3,360 bytes read instead of 19.23 MiB, thanks to the materialized view.',
+      'Same query run again: 0 bytes billed thanks to the cache, versus at least 10 MiB without it.',
+      'September 2026 rent, service charges and tax identical before and after.',
+      'Limits: one run per situation, no savings in euros claimed; shared Terraform state and deployment from GitHub Actions are still to do.',
+    ],
+    retiens: 'Optimising a table is not enough: the rule has to survive the next change. That is what the tests are for: they fail as soon as the mandatory filter or the partition is removed.',
+  },
   'technology-spend-intelligence': {
     titre: 'Technology Spend Intelligence',
     question: 'What will this IT project really cost, and was the approved budget kept?',
@@ -304,7 +328,7 @@ export const projetsEn = {
       'Growth peaked at 2.13% in 1971; it is down to 0.94% in 2021.',
       'The largest one-year gain was in 1990 (+90.1 M); in 2021, +72.7 M is still considerable.',
       '14 countries exceed 100 M people in 2021, against 4 in 1960.',
-      'A GitHub Pages site replays the report with the same figures, generated from the model, with no Power BI licence.',
+      'A web version, not published to date, replays the report with the same figures, generated from the model, with no Power BI licence.',
     ],
     retiens: 'A file that gives a single number per country and per year can answer three questions, as long as each indicator carries a comparison that gives it meaning. And when a visual does not show a value, I check the data with a DAX query before drawing conclusions. Accepted limit: the published report is a snapshot; scheduled refresh will need an online source.',
   },
@@ -312,7 +336,8 @@ export const projetsEn = {
     titre: 'Governed document assistant',
     question: "How does a document assistant respect each person's access rights?",
     reponse: 'Same question, a different sourced answer depending on country, role and clearance.',
-    legende: 'The project page, with the video and access to the demo.',
+    demoLabel: 'See the project site',
+    legende: 'The project page, with its presentation video.',
     chiffres: [['14', 'countries'], ['165', 'PDF documents'], ['61', 'access profiles'], ['191', 'automated tests']],
     contexte: "In a company, the right answer depends on who is asking, on the document version and on its authority. An assistant that searches everywhere shows what it shouldn't.",
     donnees: 'A fictitious company: 14 countries, 4 business units, 165 synthetic PDF documents, 61 profiles. A catalogue models 5,000 document resources.',
@@ -577,8 +602,8 @@ export const competencesEn = [
   ['Power BI', 'Power Query, DAX, Deneb, star schema, publishing'],
   ['BI migration', 'QlikView, SAS and Spotfire to Qlik Sense, BI estate audit, non-regression'],
   ['Data quality', 'Quality gates, blocking checks, row-level evidence'],
-  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, Docker, medallion architecture'],
-  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB'],
+  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, medallion architecture'],
+  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery'],
   ['Python and models', 'Scoring, forecasting, simulation'],
   ['AI applied to BI', 'Traced assistants, governed RAG, answer verification'],
 ];
