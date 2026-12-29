@@ -133,6 +133,8 @@ export const projets = [
     question: 'Comment livrer une application QlikView jusqu\'en production sans diffuser un montant de primes faux ?',
     reponse: 'Un seul lancement parcourt DEV, UAT, PPROD et PROD ; le moindre écart arrête la livraison.',
     tags: ['QlikView', 'GitHub Actions', 'Observability'],
+    code: gh('qlikView-assurance-ci-cd'),
+    demo: pages('qlikView-assurance-ci-cd'),
     image: 'qlikview-ci-cd.jpg',
     legende: 'Le tableau de bord d\'observabilité, réalisé dans QlikView : versions en service, livraisons et incidents par environnement.',
     chiffres: [
@@ -170,7 +172,7 @@ export const projets = [
       'Promotion complète du 27/12/2026 : les quatre environnements validés en 6 min 11 s.',
       'Primes acquises conformes à la référence dans chaque environnement : 1 607,53 €.',
       '4 échecs sur 26 livraisons, tous en DEV et tous suivis d\'une livraison réussie.',
-      'Limites : démonstrateur sur un seul poste, sans QlikView Server ni Publisher ; historique reconstitué depuis les dossiers livrés ; restauration automatique à éprouver davantage. Le dépôt est privé.',
+      'Limites : démonstrateur sur un seul poste, sans QlikView Server ni Publisher ; historique reconstitué depuis les dossiers livrés ; restauration automatique à éprouver davantage.',
     ],
     retiens:
       "Un rechargement sans erreur ne prouve pas que le chiffre est juste. Même sur un outil ancien comme QlikView, on peut livrer comme un logiciel moderne : même version partout, contrôles bloquants et retour arrière prévu.",

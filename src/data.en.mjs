@@ -117,7 +117,7 @@ export const projetsEn = {
       'Full promotion on 27 December 2026: all four environments validated in 6 min 11 s.',
       'Earned premiums match the reference in every environment: €1,607.53.',
       '4 failures out of 26 releases, all in DEV and all followed by a successful release.',
-      'Limits: demonstrator on a single machine, without QlikView Server or Publisher; history rebuilt from the release folders; automatic rollback needs further testing. The repository is private.',
+      'Limits: demonstrator on a single machine, without QlikView Server or Publisher; history rebuilt from the release folders; automatic rollback needs further testing.',
     ],
     retiens: 'An error-free reload does not prove the figure is right. Even on an older tool such as QlikView, releases can work like modern software: the same version everywhere, blocking checks and a planned way back.',
   },

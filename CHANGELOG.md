@@ -18,7 +18,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 
 ### Ajouté
 - Projet BigQuery FinOps avec Terraform : partition, vue matérialisée et règles testées, avec les octets lus avant et après et une démo interactive en ligne. Le site passe à 23 projets.
-- Fiche QlikView Assurance CI/CD : schéma d'une promotion complète, étape par étape, avec les durées.
+- Fiche QlikView Assurance CI/CD : schéma d'une promotion complète, étape par étape, avec les durées ; code public et démo interactive en ligne.
 - Projet Technology Spend Intelligence : pilotage des dépenses IT sur données fictives, avec sa démo en ligne. Le site passe à 22 projets.
 - Projet Qlik Cloud FinOps & Observability : cockpit multi-tenant sur données synthétiques, avec sa démo en ligne.
 - Projet QlikView Assurance CI/CD : promotion de DEV à PROD par GitHub Actions, contrôles bloquants et tableau de bord d'observabilité.
