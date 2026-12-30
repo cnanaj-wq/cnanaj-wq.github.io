@@ -615,7 +615,7 @@ export const projets = [
     reponse: 'Une vue en direct des rechargements Qlik Sense et QlikView, en lecture seule : section, table, lignes, QVD, alertes.',
     tags: ['Qlik Sense', 'QlikView', 'Observability', 'Python', 'FastAPI', 'API REST', 'React', 'SQLite'],
     code: gh('qlik-reload-monitor'),
-    // À activer quand la démo est en ligne : demo: pages('qlik-reload-monitor'),
+    demo: pages('qlik-reload-monitor'),
     image: 'qlik-reload-monitor.jpg',
     legende: 'L\'architecture : un modèle d\'événement commun à Qlik Sense et QlikView, une API en lecture seule, une vue en direct.',
     chiffres: [
