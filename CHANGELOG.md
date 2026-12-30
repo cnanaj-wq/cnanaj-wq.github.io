@@ -18,6 +18,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
 
 ### Ajouté
+- Fiche Pipeline Lens : démo interactive en ligne, 20 exécutions Airflow avec les lignes lues, écartées et chargées.
 - Fiche Qlik Reload Monitor : démo interactive en ligne, trois rechargements simulés à suivre seconde par seconde.
 - Projet BigQuery FinOps avec Terraform : partition, vue matérialisée et règles testées, avec les octets lus avant et après et une démo interactive en ligne. Le site passe à 23 projets.
 - Fiche QlikView Assurance CI/CD : schéma d'une promotion complète, étape par étape, avec les durées ; code public et démo interactive en ligne.

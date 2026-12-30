@@ -650,6 +650,7 @@ export const projets = [
     reponse: 'Une interface de suivi métier au-dessus d\'Airflow 3 : étapes, statuts, durées, volumes et rejeu contrôlé.',
     tags: ['Apache Airflow', 'Observability', 'API REST', 'Docker', 'PostgreSQL', 'React', 'GitHub Actions'],
     code: gh('pipeline-lens-lab'),
+    demo: pages('pipeline-lens-lab'),
     image: 'pipeline-lens.jpg',
     legende: 'Le lab en local : Pipeline Lens lit l\'API d\'Airflow par un proxy, la supervision technique reste à part.',
     chiffres: [
