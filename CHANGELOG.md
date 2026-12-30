@@ -14,6 +14,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - « Dans la file » devient « Backlog ».
 
 ### Corrigé
+- Fiche DuckDB Quality Gate : chiffres et schéma de la version 1.1.0 (six contrôles, + 4,0 s, 12 tests), avec la démo interactive en ligne.
 - Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
 
 ### Ajouté

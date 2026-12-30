@@ -363,16 +363,17 @@ export const projets = [
     slug: 'duckdb-quality-gate',
     titre: 'DuckDB Quality Gate',
     question: 'Peut-on bloquer des KPI financiers faux sans ralentir la chaîne ?',
-    reponse: 'Quatre contrôles SQL pour 2,8 secondes de plus sur 9,6 millions de lignes.',
+    reponse: 'Six contrôles SQL pour 4 secondes de plus sur 9,6 millions de lignes.',
     tags: ['DuckDB', 'SQL', 'Apache Airflow', 'PostgreSQL', 'Python'],
     code: gh('duckdb-quality-gate'),
+    demo: pages('duckdb-quality-gate'),
     image: 'duckdb-quality-gate.jpg',
     legende: 'Le déroulé de la porte qualité, avant la publication des KPI.',
     chiffres: [
       ['450', 'magasins dans 18 pays'],
       ['9,6 M', 'de lignes testées'],
-      ['4', 'contrôles SQL automatiques'],
-      ['+2,8 s', 'sur le plus gros volume'],
+      ['6', 'contrôles SQL automatiques'],
+      ['+4,0 s', 'sur le plus gros volume'],
     ],
     contexte:
       "Un réseau fictif de 450 magasins, dans 18 pays et 14 devises, envoie chaque jour ses ventes et ses rapports de clôture. Fichier manquant, fichier en double, écart entre ventes et clôture : un pipeline entièrement vert peut produire des KPI faux.",
@@ -380,19 +381,19 @@ export const projets = [
       'Un générateur déterministe : 450 magasins, 18 pays, 14 devises, jusqu\'à 9 560 242 lignes par jour. Les mesures sont réelles et dépendent du poste.',
     demarche: [
       'Charger les fichiers du jour en couches bronze, silver et gold.',
-      'Exécuter quatre contrôles SQL dans DuckDB avant publication : complétude, unicité, cohérence ventes et clôture, KPI.',
+      'Exécuter six contrôles SQL dans DuckDB avant publication : complétude, unicité, cohérence ventes et clôture, tendance, source contre chargement, fichier déjà reçu.',
       'Bloquer la publication si un contrôle bloquant échoue ; la dernière version validée reste en ligne.',
       'Orchestrer avec Airflow et rejouer la journée une fois la source corrigée.',
       'Mesurer le coût des contrôles selon le volume et comparer DuckDB à PostgreSQL.',
     ],
     resultats: [
       'Sans contrôle, le fichier manquant d\'un magasin déplace le CA France de − 3,2 % et un fichier en double celui des États-Unis de + 3,7 %, sans qu\'aucun job échoue.',
-      'Sur 9 560 242 lignes : 27,6 s sans contrôles, 30,4 s avec (médiane de 3 exécutions).',
-      'Les contrôles seuls prennent 3,3 s.',
-      '7 tests automatisés.',
+      'Sur 9 560 242 lignes : 34,8 s sans contrôles, 38,8 s avec (médiane de 3 exécutions).',
+      'Les contrôles et le comptage préalable des fichiers prennent 6,5 s.',
+      '12 tests automatisés.',
     ],
     retiens:
-      "La réussite technique d'un pipeline ne garantit pas la fiabilité des KPI. Trois secondes de plus suffisent pour ne pas publier les anomalies testées ; d'autres anomalies demanderaient d'autres contrôles.",
+      "La réussite technique d'un pipeline ne garantit pas la fiabilité des KPI. Quatre secondes de plus suffisent pour ne pas publier les anomalies testées ; d'autres anomalies demanderaient d'autres contrôles.",
   },
   {
     slug: 'mistral-conversion',
@@ -614,6 +615,7 @@ export const projets = [
     reponse: 'Une vue en direct des rechargements Qlik Sense et QlikView, en lecture seule : section, table, lignes, QVD, alertes.',
     tags: ['Qlik Sense', 'QlikView', 'Observability', 'Python', 'FastAPI', 'API REST', 'React', 'SQLite'],
     code: gh('qlik-reload-monitor'),
+    // À activer quand la démo est en ligne : demo: pages('qlik-reload-monitor'),
     image: 'qlik-reload-monitor.jpg',
     legende: 'L\'architecture : un modèle d\'événement commun à Qlik Sense et QlikView, une API en lecture seule, une vue en direct.',
     chiffres: [
