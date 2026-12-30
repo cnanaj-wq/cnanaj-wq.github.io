@@ -14,10 +14,12 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - « Dans la file » devient « Backlog ».
 
 ### Corrigé
+- Fiche BI Agent Investigator : état du projet à jour, avec les scripts Qlik et le prototype du pont MCP.
 - Fiche DuckDB Quality Gate : chiffres et schéma de la version 1.1.0 (six contrôles, + 4,0 s, 12 tests), avec la démo interactive en ligne.
 - Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
 
 ### Ajouté
+- Fiche BI Agent Investigator : démo interactive en ligne, douze mois de ventes à examiner avec les preuves de chaque constat.
 - Fiche Pipeline Lens : démo interactive en ligne, 20 exécutions Airflow avec les lignes lues, écartées et chargées.
 - Fiche Qlik Reload Monitor : démo interactive en ligne, trois rechargements simulés à suivre seconde par seconde.
 - Projet BigQuery FinOps avec Terraform : partition, vue matérialisée et règles testées, avec les octets lus avant et après et une démo interactive en ligne. Le site passe à 23 projets.

@@ -682,9 +682,10 @@ export const projets = [
     slug: 'bi-agent-investigator',
     titre: 'BI Agent Investigator',
     question: 'Un agent peut-il enquêter sur le chiffre d\'affaires et la marge en justifiant chaque constat ?',
-    reponse: 'Étape 1 livrée : données d\'exercice, anomalies volontaires, règles métier et corrigé, avant de brancher Qlik et l\'agent.',
+    reponse: 'Données d\'exercice, règles métier, corrigé, scripts Qlik et outils de lecture sont écrits. L\'agent n\'est pas encore branché.',
     tags: ['Qlik Sense', 'Python', 'Serveur MCP'],
     code: gh('bi-agent-investigator'),
+    demo: pages('bi-agent-investigator'),
     image: 'bi-agent-investigator.jpg',
     legende: 'La cible : Qlik calcule, l\'agent choisit les investigations, l\'humain décide.',
     chiffres: [
@@ -701,11 +702,12 @@ export const projets = [
       'Générer : un jeu reproductible à l\'identique, avec des anomalies qualité volontaires.',
       'Séparer : données d\'exercice, variante sans coûts, et corrigé réservé à l\'évaluateur.',
       'Documenter : KPI, dictionnaire et protocole avant toute modélisation.',
-      'Prévoir la suite : modèle Qlik, outil MCP en lecture seule, boucle bornée, validation humaine, comparaison sur 5 + 5 exécutions.',
+      'Préparer l\'accès : scripts de chargement Qlik et trois outils MCP en lecture seule, avec des mesures fixées à l\'avance.',
+      'Prévoir la suite : boucle bornée, validation humaine, comparaison sur 5 + 5 exécutions.',
     ],
     resultats: [
-      'Étape 1 livrée : générateur, CSV, scénarios qualité, contrôles et documentation.',
-      'Pas encore réalisé, et écrit comme tel : chargement Qlik, outils MCP, orchestration, comparaison des modèles.',
+      'Livré : générateur, CSV, scénarios qualité, contrôles, documentation, scripts Qlik et prototype du pont MCP.',
+      'Pas encore réalisé, et écrit comme tel : comparaison des chiffres avec Qlik, orchestration, agent et comparaison des modèles.',
       'Limite assumée : un dossier nommé « privé » n\'est pas un contrôle d\'accès ; l\'accès de l\'agent devra être limité techniquement.',
     ],
     retiens:
