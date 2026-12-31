@@ -17,6 +17,42 @@ const pages = (r, p = '') => `https://cnanaj-wq.github.io/${r}/${p}`;
 
 export const projets = [
   {
+    slug: 'aws-hr-data-governance',
+    titre: 'AWS RH Data Governance',
+    question: 'Avant de présenter la masse salariale en comité de direction, comment vérifier les chiffres et retrouver l\'origine d\'un écart ?',
+    reponse: 'Cinq règles contrôlent chaque ligne de paie dans Amazon Athena, AWS Glue documente les champs et QuickSight restitue six écrans.',
+    tags: ['Amazon Athena', 'AWS Glue', 'Amazon S3', 'Amazon QuickSight', 'SQL', 'Python', 'GitHub Actions'],
+    code: gh('aws-hr-data-governance'),
+    demo: pages('aws-hr-data-governance'),
+    image: 'aws-hr-data-governance.jpg',
+    legende: 'L\'écran Executive Overview dans QuickSight. Les six écrans s\'agrandissent dans la démo en ligne. Données fictives.',
+    chiffres: [
+      ['1 802', 'lignes de paie fictives contrôlées'],
+      ['5', 'règles, un seul code par ligne'],
+      ['13', 'champs documentés, dont 11 classés « Restreint »'],
+      ['35', 'tests hors ligne, sans compte AWS'],
+    ],
+    contexte:
+      "Un total de paie juste peut cacher deux erreurs. Un net trop élevé de 20 dans un département et trop faible de 20 dans un autre donnent un écart global de 0, alors qu'il reste 40 à examiner. Le contrôle doit donc se faire ligne par ligne, avant tout calcul.",
+    donnees:
+      "Un lot de paie fictif : 1 802 lignes, 154 départements et 13 champs. Les montants sont en unités monétaires, car la devise de la source n'est pas confirmée.",
+    demarche: [
+      'Décrire : définir les 13 champs, leur classification et leurs dépendances dans AWS Glue, avec des scripts Python rejouables.',
+      'Contrôler : une vue Athena calcule le net attendu et donne à chaque ligne un code, de DQ01 à DQ05.',
+      'Agréger : une seconde vue résume chaque département, puis un rapprochement vérifie qu\'aucune ligne ne manque.',
+      'Restituer : deux datasets SPICE séparés alimentent six écrans QuickSight, de la synthèse à la gouvernance.',
+      'Protéger : un contrôle automatique refuse les données individuelles, les clés et toute image non relue.',
+    ],
+    resultats: [
+      '51 départements sur 154 concentrent 80 % de la masse brute.',
+      '316,84 M de brut moins 96,18 M de déductions donnent bien 220,66 M de net.',
+      'Aucune anomalie sur ce lot fictif ; les cinq codes sont vérifiés sur un jeu de test de 7 lignes.',
+      'Limites : la séparation des accès pour les managers, l\'environnement de recette et la production ne sont pas construits.',
+    ],
+    retiens:
+      "Une conformité de 100 % dit seulement que ces cinq règles passent sur ce lot. Je l'écris à côté du chiffre, pour qu'il ne soit pas pris pour une garantie sur une paie réelle.",
+  },
+  {
     slug: 'bigquery-terraform',
     titre: 'BigQuery FinOps avec Terraform',
     question: 'Pourquoi une requête sur un seul mois lit-elle quatre ans de données, et comment empêcher que cela revienne ?',
@@ -937,11 +973,11 @@ export const competences = [
     ['Migration vers Qlik Cloud avec QAMT', 'https://www.linkedin.com/pulse/migration-vers-qlik-cloud-s%C3%A9curiser-la-continuit%C3%A9-m%C3%A9tier-c%C3%A9dric-nana-rdzje/'],
     ['Migrer un tableau de bord Spotfire vers Qlik Sense', 'https://www.linkedin.com/pulse/migrer-un-tableau-de-bord-spotfire-vers-qlik-sense-%C3%A0-la-c%C3%A9dric-nana-9z2ee/'],
   ]],
-  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd', 'bigquery-terraform'], [
+  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd', 'bigquery-terraform', 'aws-hr-data-governance'], [
     ['Le reload est vert, le CA est faux', 'https://www.linkedin.com/pulse/le-reload-est-vert-ca-faux-une-quality-gate-dans-cha%C3%AEne-c%C3%A9dric-nana-3blce/'],
   ]],
   ['Data engineering', 'Pipelines de données, Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, architecture médaillon', ['lab-sales-analysis', 'qlik-airflow', 'duckdb-quality-gate', 'pipeline-lens', 'veloriax-habitat', 'bigquery-terraform']],
-  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis', 'bigquery-terraform']],
+  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery, Amazon Athena', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis', 'bigquery-terraform', 'aws-hr-data-governance']],
   ['Python et modèles', 'Scoring, prévision, simulation', ['pilotage-fidelisation', 'veloriax-assurance'], [
     ['Prédire le churn client', 'https://www.linkedin.com/pulse/pr%C3%A9dire-le-churn-client-du-besoin-m%C3%A9tier-%C3%A0-la-liste-dappels-nana-znk4e/'],
   ]],
@@ -971,6 +1007,7 @@ export const familles = {
   'Apache Airflow': 'Airflow',
   'Serveur MCP': 'IA générative', 'LLM local': 'IA générative', 'API Mistral': 'IA générative', 'Hermes Agent': 'IA générative',
   'Google Cloud Run': 'Cloud', 'Cloudflare R2': 'Cloud', Ubuntu: 'Cloud', BigQuery: 'Cloud', Terraform: 'Cloud', Kubernetes: 'Cloud',
+  'Amazon Athena': 'Cloud', 'AWS Glue': 'Cloud', 'Amazon S3': 'Cloud', 'Amazon QuickSight': 'Cloud',
   Docker: 'Docker', 'GitHub Actions': 'CI/CD',
   Dataiku: 'Dataiku', Spotfire: 'Spotfire', IronPython: 'Spotfire',
   'API REST': 'API', Telegram: 'API', Buzz: 'API', systemd: 'Cloud',

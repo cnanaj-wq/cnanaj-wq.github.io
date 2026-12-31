@@ -5,7 +5,7 @@
 <h1 align="center">My BI and data projects, in one place</h1>
 
 <p align="center">
-  Portfolio of Cédric NANA, senior BI &amp; Data consultant and Qlik expert: 23 projects with their demos, 12 MVPs and the resume, on a single page.
+  Portfolio of Cédric NANA, senior BI &amp; Data consultant and Qlik expert: 24 projects with their demos, 12 MVPs and the resume, on a single page.
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ cd cnanaj-wq.github.io
 python -m http.server 8000
 ```
 
-Open http://localhost:8000: the home page shows the animated scene, the 23 projects and the MVP section.
+Open http://localhost:8000: the home page shows the animated scene, the 24 projects and the MVP section.
 
 ## Choose your next step
 
@@ -61,7 +61,7 @@ My projects were published on about ten separate GitHub Pages sites with no home
 
 | Item | Count | Where |
 |---|---|---|
-| Project pages (context, data, approach, results, takeaways) | 23 | [projets/](projets/) |
+| Project pages (context, data, approach, results, takeaways) | 24 | [projets/](projets/) |
 | Other repositories listed | 3 | "Autres dépôts" section |
 | MVPs: Finance Check with a live demo, plus qualified ideas | 1 + 11 | "MVP" section, [Finance Check page](projets/finance-check.html) |
 | Technology families in the filter | 16 | [src/data.mjs](src/data.mjs) |

@@ -12,6 +12,29 @@ export const tagsEn = {
 };
 
 export const projetsEn = {
+  'aws-hr-data-governance': {
+    titre: 'AWS HR Data Governance',
+    question: 'Before presenting the payroll total to the executive committee, how do you check the figures and trace the source of a gap?',
+    reponse: 'Five rules check every payroll row in Amazon Athena, AWS Glue documents the fields and QuickSight displays six screens.',
+    legende: 'The Executive Overview screen in QuickSight (in French). All six screens can be enlarged in the live demo. Fictional data.',
+    chiffres: [['1,802', 'fictional payroll rows checked'], ['5', 'rules, a single code per row'], ['13', 'documented fields, 11 of them classified as restricted'], ['35', 'offline tests, no AWS account needed']],
+    contexte: 'A correct payroll total can hide two errors. Net pay that is 20 too high in one department and 20 too low in another gives an overall gap of 0, while 40 still needs review. The check therefore has to be done row by row, before any calculation.',
+    donnees: 'A fictional payroll batch: 1,802 rows, 154 departments and 13 fields. Amounts are in monetary units because the source currency is not confirmed.',
+    demarche: [
+      'Describe: define the 13 fields, their classification and dependencies in AWS Glue, with repeatable Python scripts.',
+      'Check: an Athena view computes the expected net pay and gives each row a code, from DQ01 to DQ05.',
+      'Aggregate: a second view summarises each department, then a reconciliation checks that no row is missing.',
+      'Display: two separate SPICE datasets feed six QuickSight screens, from summary to governance.',
+      'Protect: an automated check rejects individual data, keys and any image that has not been reviewed.',
+    ],
+    resultats: [
+      '51 of 154 departments hold 80% of gross pay.',
+      '316.84 M gross minus 96.18 M deductions equals 220.66 M net.',
+      'No anomaly in this fictional batch; all five codes are verified on a 7-row test set.',
+      'Limits: separate access for managers, the acceptance environment and production are not built.',
+    ],
+    retiens: 'A 100% compliance rate only says that these five rules pass on this batch. I write that next to the figure, so nobody takes it as a guarantee on real payroll.',
+  },
   'bigquery-terraform': {
     titre: 'BigQuery FinOps with Terraform',
     question: 'Why does a query on a single month read four years of data, and how do you stop it from happening again?',
@@ -621,7 +644,7 @@ export const competencesEn = [
   ['BI migration', 'QlikView, SAS and Spotfire to Qlik Sense, BI estate audit, non-regression'],
   ['Data quality', 'Quality gates, blocking checks, row-level evidence'],
   ['Data engineering', 'Data pipelines, Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, medallion architecture'],
-  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery'],
+  ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery, Amazon Athena'],
   ['Python and models', 'Scoring, forecasting, simulation'],
   ['AI applied to BI', 'Traced assistants, governed RAG, multi-LLM solutions with LiteLLM, answer verification'],
 ];

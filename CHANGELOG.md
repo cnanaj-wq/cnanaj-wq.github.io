@@ -22,6 +22,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
 
 ### Ajouté
+- Projet AWS RH Data Governance : contrôle de la paie ligne par ligne avec Athena, Glue et QuickSight, données fictives, avec sa démo interactive et sa vidéo. Le site passe à 24 projets.
 - Parcours : mission Galian-SMABTP détaillée et conception d'une solution multi-LLM pour le rapprochement des factures.
 - Compétences : CI/CD et DataOps, Optimisation et FinOps, Observabilité, et dix articles LinkedIn reliés.
 - Fiche Enterprise BI Discovery : démo interactive en ligne, l'impact de la suppression d'une table sur 36 tables et vues.
