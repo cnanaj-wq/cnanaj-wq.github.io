@@ -3,7 +3,7 @@
 
 export const site = {
   nom: 'Cédric NANA',
-  role: 'Consultant senior BI & Data, expert Qlik',
+  role: 'Lead BI & Data | Agentic & Automation IA',
   url: 'https://cnanaj-wq.github.io/',
   cv: 'assets/CV_Cedric_NANA.pdf',
   linkedin: 'https://www.linkedin.com/in/c%C3%A9dric-nana-68466a28/',
@@ -89,6 +89,54 @@ export const projets = [
     ],
     retiens:
       "Une piste d'optimisation n'est pas une économie. Tant que la finance n'a pas validé la règle de coût, je montre des comptes, des applications et des volumes, pas des euros.",
+  },
+  {
+    slug: 'lab-sales-analysis',
+    titre: 'Lab Sales Analysis, pipeline de données des ventes',
+    question: 'Le chiffre d\'affaires consulté chaque matin est-il complet et sans doublon ?',
+    reponse: 'Un pipeline Airflow, du fichier JSON à Power BI : deux portes qualité bloquent toute donnée incomplète.',
+    tags: ['Python', 'SQL', 'PostgreSQL', 'Apache Airflow', 'Docker', 'Grafana', 'Power BI'],
+    code: gh('lab-sales-analysis'),
+    image: 'lab-sales-analysis.jpg',
+    legende: 'Le rapport Power BI, vue d\'ensemble.',
+    chiffres: [
+      ['30 000', 'tickets de caisse'],
+      ['18', 'pays, montants en devise locale'],
+      ['12', 'questions métier couvertes'],
+      ['2', 'portes qualité'],
+    ],
+    chaine: {
+      titre: 'Le pipeline, du fichier au rapport',
+      total: '30 000',
+      totalLib: 'tickets, identiques dans les trois couches',
+      legende: 'Résultat d\'un run complet du DAG Airflow, planifié chaque jour à minuit. Si une porte qualité trouve un écart, la suite ne tourne pas et une alerte part par mail.',
+      etapes: [
+        ['Bronze', 'Chargement du JSON', 'données brutes'],
+        ['Silver', 'Construction', 'données préparées'],
+        ['Porte RC01', 'Bronze = silver', '3 mesures'],
+        ['Gold', 'Tables d\'analyse', 'modèle en étoile'],
+        ['Porte RC02', 'Silver = gold', '3 mesures'],
+        ['Bilan', 'Compte rendu', 'par mail'],
+      ],
+    },
+    contexte:
+      "La direction d'un réseau international de magasins de sport veut une vue complète de son activité. Le chiffre d'affaires consulté chaque matin peut être faussé par une livraison en retard ou en double, sans que rien ne le signale.",
+    donnees:
+      '30 000 tickets de caisse enregistrés entre 2023 et 2025 dans 18 pays : magasin, pays, devise, moyen de paiement, articles.',
+    demarche: [
+      'Cadrage métier, profilage du fichier source, contrat de données et modèle physique.',
+      'Chargement en couches bronze, silver et gold, puis modèle en étoile dans PostgreSQL.',
+      'DAG Airflow quotidien de 7 tâches avec deux portes qualité : tickets, CA et quantité comparés d\'une couche à l\'autre.',
+      'Journal des tâches et des contrôles, alertes mail et suivi en temps réel dans Grafana.',
+      'Rapport Power BI en lecture seule, avec bandeau de fraîcheur et sans addition de devises différentes.',
+    ],
+    resultats: [
+      'Run complet : 30 000 tickets, 19 450 000,75 de CA et 180 091 articles, identiques dans bronze, silver et gold.',
+      'Les douze questions métier ont leur requête.',
+      'Chaque page Power BI indique la dernière journée chargée et le résultat de la porte qualité.',
+    ],
+    retiens:
+      "Réessayer ne corrige pas un écart de données : les portes qualité n'ont aucun nouvel essai automatique. Et un rapport doit dire jusqu'à quelle date ses chiffres sont complets.",
   },
   {
     slug: 'technology-spend-intelligence',
@@ -431,40 +479,6 @@ export const projets = [
     ],
     retiens:
       "Une conversion peut ressembler à du Qlik correct, se lire très bien et ne rien calculer. C'est la boucle convertir, exécuter, corriger qui fait passer de 1 à 5 sur 5, pas la conversion seule. Cinq expressions ne suffisent pas pour conclure sur un tableau de bord entier.",
-  },
-  {
-    slug: 'lab-sales-analysis',
-    titre: 'Ventes d\'un réseau multi-pays',
-    question: 'Le chiffre d\'affaires consulté chaque matin est-il complet et sans doublon ?',
-    reponse: 'Deux portes qualité entre les couches : rien d\'incomplet n\'arrive dans Power BI.',
-    tags: ['Python', 'SQL', 'PostgreSQL', 'Apache Airflow', 'Docker', 'Power BI'],
-    code: gh('lab-sales-analysis'),
-    image: 'lab-sales-analysis.jpg',
-    legende: 'Le rapport Power BI, vue d\'ensemble.',
-    chiffres: [
-      ['30 000', 'tickets de caisse'],
-      ['18', 'pays, montants en devise locale'],
-      ['12', 'questions métier couvertes'],
-      ['2', 'portes qualité'],
-    ],
-    contexte:
-      "La direction d'un réseau international de magasins de sport veut une vue complète de son activité. Le chiffre d'affaires consulté chaque matin peut être faussé par une livraison en retard ou en double, sans que rien ne le signale.",
-    donnees:
-      '30 000 tickets de caisse enregistrés entre 2023 et 2025 dans 18 pays : magasin, pays, devise, moyen de paiement, articles.',
-    demarche: [
-      'Cadrage métier, profilage du fichier source, contrat de données et modèle physique.',
-      'Chargement en couches bronze, silver et gold, puis modèle en étoile dans PostgreSQL.',
-      'DAG Airflow quotidien de 7 tâches avec deux portes qualité : tickets, CA et quantité comparés d\'une couche à l\'autre.',
-      'Journal des tâches et des contrôles, alertes mail et suivi en temps réel dans Grafana.',
-      'Rapport Power BI en lecture seule, avec bandeau de fraîcheur et sans addition de devises différentes.',
-    ],
-    resultats: [
-      'Run complet : 30 000 tickets, 19 450 000,75 de CA et 180 091 articles, identiques dans bronze, silver et gold.',
-      'Les douze questions métier ont leur requête.',
-      'Chaque page Power BI indique la dernière journée chargée et le résultat de la porte qualité.',
-    ],
-    retiens:
-      "Réessayer ne corrige pas un écart de données : les portes qualité n'ont aucun nouvel essai automatique. Et un rapport doit dire jusqu'à quelle date ses chiffres sont complets.",
   },
   {
     slug: 'observatoire-population-mondiale',
@@ -908,19 +922,40 @@ export const mvps = [
   { secteur: 'Conformité', probleme: 'Assembler les preuves d\'un contrôle sur pièces', pour: 'DPO, contrôle interne', idee: 'Index des justificatifs et liste des pièces manquantes.', statut: 'reserve' },
 ];
 
+// Titre, description, projets, articles LinkedIn (facultatif : titre court et adresse).
 export const competences = [
-  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['qlik-cloud-finops', 'qlikview-ci-cd', 'veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation']],
+  ['Qlik Sense et QlikView', 'Modélisation, scripting, performance, administration et MCO', ['qlik-cloud-finops', 'qlikview-ci-cd', 'veloriax-assurance', 'migration-spotfire-qlik', 'qlik-airflow', 'qlik-reload-monitor', 'pilotage-fidelisation'], [
+    ['De la QMC à Qlik Automate', 'https://www.linkedin.com/pulse/de-la-qmc-%C3%A0-qlik-automate-orchestrer-un-pipeline-bronze-c%C3%A9dric-nana-zdkke/'],
+  ]],
   ['Power BI', 'Power Query, DAX, Deneb, modèle en étoile, publication', ['observatoire-population-mondiale', 'pilotage-fidelisation', 'lab-sales-analysis']],
-  ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion']],
-  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd', 'bigquery-terraform']],
-  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, architecture médaillon', ['qlik-airflow', 'duckdb-quality-gate', 'lab-sales-analysis', 'pipeline-lens', 'veloriax-habitat', 'bigquery-terraform']],
+  ['CI/CD et DataOps', 'GitHub Actions, promotion de DEV à PROD, contrôles bloquants, tests automatisés', ['qlikview-ci-cd', 'bigquery-terraform'], [
+    ['Qlik : de la CI/CD à l\'observabilité', 'https://www.linkedin.com/pulse/qlik-de-la-cicd-%C3%A0-lobservabilit%C3%A9-c%C3%A9dric-nana-yf3re/'],
+  ]],
+  ['Optimisation et FinOps', 'BigQuery : partitions, vues matérialisées, octets lus ; coûts Qlik Cloud et dépenses IT', ['bigquery-terraform', 'qlik-cloud-finops', 'technology-spend-intelligence']],
+  ['Observabilité', 'Suivi des livraisons, des rechargements et des pipelines, historique des exécutions', ['qlikview-ci-cd', 'qlik-cloud-finops', 'qlik-reload-monitor', 'pipeline-lens', 'lab-sales-analysis']],
+  ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion'], [
+    ['Migration vers Qlik Cloud avec QAMT', 'https://www.linkedin.com/pulse/migration-vers-qlik-cloud-s%C3%A9curiser-la-continuit%C3%A9-m%C3%A9tier-c%C3%A9dric-nana-rdzje/'],
+    ['Migrer un tableau de bord Spotfire vers Qlik Sense', 'https://www.linkedin.com/pulse/migrer-un-tableau-de-bord-spotfire-vers-qlik-sense-%C3%A0-la-c%C3%A9dric-nana-9z2ee/'],
+  ]],
+  ['Qualité des données', 'Portes qualité, contrôles bloquants, preuve à la ligne', ['finance-check', 'duckdb-quality-gate', 'qlik-airflow', 'lab-sales-analysis', 'veloriax-habitat', 'qlikview-ci-cd', 'bigquery-terraform'], [
+    ['Le reload est vert, le CA est faux', 'https://www.linkedin.com/pulse/le-reload-est-vert-ca-faux-une-quality-gate-dans-cha%C3%AEne-c%C3%A9dric-nana-3blce/'],
+  ]],
+  ['Data engineering', 'Pipelines de données, Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, architecture médaillon', ['lab-sales-analysis', 'qlik-airflow', 'duckdb-quality-gate', 'pipeline-lens', 'veloriax-habitat', 'bigquery-terraform']],
   ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery', ['migration-spotfire-qlik', 'duckdb-quality-gate', 'lab-sales-analysis', 'bigquery-terraform']],
-  ['Python et modèles', 'Scoring, prévision, simulation', ['pilotage-fidelisation', 'veloriax-assurance']],
-  ['IA appliquée à la BI', 'Assistants tracés, RAG gouverné, vérification des réponses', ['veloriax-assurance', 'mistral-conversion', 'rag-entreprise', 'brief-bi-telegram', 'agent-six', 'hermes-squad-operations', 'bi-agent-investigator', 'immo-agentic-ai']],
+  ['Python et modèles', 'Scoring, prévision, simulation', ['pilotage-fidelisation', 'veloriax-assurance'], [
+    ['Prédire le churn client', 'https://www.linkedin.com/pulse/pr%C3%A9dire-le-churn-client-du-besoin-m%C3%A9tier-%C3%A0-la-liste-dappels-nana-znk4e/'],
+  ]],
+  ['IA appliquée à la BI', 'Assistants tracés, RAG gouverné, solutions multi-LLM avec LiteLLM, vérification des réponses', ['veloriax-assurance', 'mistral-conversion', 'rag-entreprise', 'brief-bi-telegram', 'agent-six', 'hermes-squad-operations', 'bi-agent-investigator', 'immo-agentic-ai'], [
+    ['Convertir des expressions avec l\'API Mistral', 'https://www.linkedin.com/pulse/api-mistral-et-python-convertir-5-expressions-spotfire-c%C3%A9dric-nana-8seue/'],
+    ['Installer Hermes, du VPS au brief BI', 'https://www.linkedin.com/pulse/installer-hermes-du-vps-au-brief-bi-dans-telegram-c%C3%A9dric-nana-pvxoe/'],
+    ['Construire un RAG d\'entreprise gouverné', 'https://www.linkedin.com/pulse/construire-un-rag-dentreprise-gouvern%C3%A9-pourquoi-le-llm-c%C3%A9dric-nana-2erne/'],
+    ['AI Ops Investigator, du LLM à l\'agent IA', 'https://www.linkedin.com/pulse/ai-ops-investigator-du-llm-%C3%A0-lagent-ia-de-production-c%C3%A9dric-nana-ek2ee/'],
+  ]],
 ];
 
 export const parcours = [
-  ['Depuis 2023', 'Lead BI, référent plateforme Qlik Sense et MCO', 'Galian-SMABTP, Paris', 'Deux migrations Qlik Sense, reportings SQL Server vers PostgreSQL, décommissionnement SAS, supervision des rechargements.'],
+  ['Depuis 2023', 'Lead BI, référent plateforme Qlik Sense et MCO', 'Galian-SMABTP, Paris', 'Deux migrations Qlik Sense, reportings SQL Server vers PostgreSQL, décommissionnement SAS. Applications sinistres, contrats, facturation et finance. Supervision des rechargements, lignage et réconciliation des données avec DataGalaxy.'],
+  ['Pilote IA de la mission', 'Conception d\'une solution multi-LLM pour le rapprochement des factures', 'Galian-SMABTP, Paris', 'Contrôle de la facturation et détection d\'anomalies avec Python et LiteLLM : routage entre modèles, comparaison des modèles, suivi des coûts, de la qualité et des performances dans Power BI.'],
   ['2023', 'Développeur BI Qlik Sense', 'Mercuria, Genève', 'Réconciliation de deux portefeuilles de trading et tableaux de bord de suivi.'],
   ['2022 – 2023', 'Expert BI Qlik Sense et MCO', 'BNP Paribas Cardif, Nanterre', 'Applications de 535 millions de lignes optimisées, migration de plateforme, MCO.'],
   ['2021 – 2022', 'Référent technique BI Qlik Sense', 'Airbus, Toulouse', 'Reporting des programmes A320 à A380, agilité SAFe.'],
@@ -939,6 +974,6 @@ export const familles = {
   Docker: 'Docker', 'GitHub Actions': 'CI/CD',
   Dataiku: 'Dataiku', Spotfire: 'Spotfire', IronPython: 'Spotfire',
   'API REST': 'API', Telegram: 'API', Buzz: 'API', systemd: 'Cloud',
-  FinOps: 'FinOps', Observability: 'Observability',
+  FinOps: 'FinOps', Observability: 'Observability', Grafana: 'Observability',
   React: 'Web', 'Next.js': 'Web', 'Node.js': 'Web', Looker: 'Looker',
 };

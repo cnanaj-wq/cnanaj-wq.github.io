@@ -5,6 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 ## [Non publié]
 
 ### Modifié
+- Fiche Lab Sales Analysis : le nom du dépôt et le mot « pipeline » dans le titre, schéma des étapes, troisième position au lieu de la douzième.
+- CV à télécharger : nouvelle version de deux pages.
+- Titre : « Lead BI & Data | Agentic & Automation IA », le même que sur le CV.
 - Filtre : tuiles FinOps et Observability, technologies complétées sur huit projets, projets les plus récents en tête.
 - Signature : « Expert Qlik » remplace « Expert Qlik Sense », pour couvrir Qlik Sense et QlikView.
 - Page entièrement blanche : fond, section MVP et pied de page.
@@ -19,6 +22,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
 
 ### Ajouté
+- Parcours : mission Galian-SMABTP détaillée et conception d'une solution multi-LLM pour le rapprochement des factures.
+- Compétences : CI/CD et DataOps, Optimisation et FinOps, Observabilité, et dix articles LinkedIn reliés.
 - Fiche Enterprise BI Discovery : démo interactive en ligne, l'impact de la suppression d'une table sur 36 tables et vues.
 - Fiche BI Agent Investigator : démo interactive en ligne, douze mois de ventes à examiner avec les preuves de chaque constat.
 - Fiche Pipeline Lens : démo interactive en ligne, 20 exécutions Airflow avec les lignes lues, écartées et chargées.

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
-<title>Ventes d'un réseau multi-pays · Cédric NANA</title>
-<meta name="description" content="Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ? Deux portes qualité entre les couches : rien d'incomplet n'arrive dans Power BI.">
+<title>Lab Sales Analysis, pipeline de données des ventes · Cédric NANA</title>
+<meta name="description" content="Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ? Un pipeline Airflow, du fichier JSON à Power BI : deux portes qualité bloquent toute donnée incomplète.">
 <link rel="canonical" href="https://cnanaj-wq.github.io/projets/lab-sales-analysis.html">
-<meta property="og:title" content="Ventes d'un réseau multi-pays · Cédric NANA">
-<meta property="og:description" content="Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ? Deux portes qualité entre les couches : rien d'incomplet n'arrive dans Power BI.">
+<meta property="og:title" content="Lab Sales Analysis, pipeline de données des ventes · Cédric NANA">
+<meta property="og:description" content="Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ? Un pipeline Airflow, du fichier JSON à Power BI : deux portes qualité bloquent toute donnée incomplète.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cnanaj-wq.github.io/projets/lab-sales-analysis.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
 <script src="../assets/vendor/motion.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body data-title-fr="Ventes d'un réseau multi-pays · Cédric NANA" data-title-en="Sales of a multi-country network · Cédric NANA">
+<body data-title-fr="Lab Sales Analysis, pipeline de données des ventes · Cédric NANA" data-title-en="Lab Sales Analysis, sales data pipeline · Cédric NANA">
 <a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 <header class="top">
   <div class="wrap top-in">
@@ -44,10 +44,10 @@
 <article class="detail">
   <div class="wrap detail-head">
     <a class="crumb" href="../index.html#projets"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span lang="fr">Projets</span><span lang="en">Projects</span></a>
-    <h1><span lang="fr">Ventes d'un réseau multi-pays</span><span lang="en">Sales of a multi-country network</span></h1>
+    <h1><span lang="fr">Lab Sales Analysis, pipeline de données des ventes</span><span lang="en">Lab Sales Analysis, sales data pipeline</span></h1>
     <p class="d-q"><span lang="fr">Le chiffre d'affaires consulté chaque matin est-il complet et sans doublon ?</span><span lang="en">Is the revenue checked every morning complete and free of duplicates?</span></p>
-    <p class="d-a"><span lang="fr">Deux portes qualité entre les couches : rien d'incomplet n'arrive dans Power BI.</span><span lang="en">Two quality gates between layers: nothing incomplete reaches Power BI.</span></p>
-    <p class="d-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">Apache Airflow</span><span class="tag">Docker</span><span class="tag">Power BI</span></p>
+    <p class="d-a"><span lang="fr">Un pipeline Airflow, du fichier JSON à Power BI : deux portes qualité bloquent toute donnée incomplète.</span><span lang="en">An Airflow pipeline, from the JSON file to Power BI: two quality gates block any incomplete data.</span></p>
+    <p class="d-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">Apache Airflow</span><span class="tag">Docker</span><span class="tag">Grafana</span><span class="tag">Power BI</span></p>
     <div class="actions">
         <a class="btn btn-ghost" href="https://github.com/cnanaj-wq/lab-sales-analysis" rel="noopener"><span lang="fr">Voir le code sur GitHub</span><span lang="en">See the code on GitHub</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5"/></svg></a>
     </div>
@@ -63,6 +63,23 @@
       <img src="../assets/img/lab-sales-analysis.jpg" alt="Le rapport Power BI, vue d'ensemble." data-i18n-attr="alt" data-fr="Le rapport Power BI, vue d'ensemble." data-en="The Power BI report, overview." width="1280" height="800" decoding="async">
       <figcaption><span lang="fr">Le rapport Power BI, vue d'ensemble.</span><span lang="en">The Power BI report, overview.</span></figcaption>
     </figure>
+    <figure class="flow">
+      <div class="flow-card">
+        <div class="flow-head">
+          <p class="flow-title"><span lang="fr">Le pipeline, du fichier au rapport</span><span lang="en">The pipeline, from file to report</span></p>
+          <p class="flow-total"><strong><span lang="fr">30 000</span><span lang="en">30,000</span></strong> <span lang="fr">tickets, identiques dans les trois couches</span><span lang="en">receipts, identical in all three layers</span></p>
+        </div>
+        <ol class="flow-steps">
+          <li style="--i:0"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only"><span lang="fr">Réussie : </span><span lang="en">Passed: </span></span></span><span class="flow-name">Bronze</span><span class="flow-text"><span lang="fr">Chargement du JSON</span><span lang="en">JSON loading</span></span><span class="flow-time"><span lang="fr">données brutes</span><span lang="en">raw data</span></span></li>
+          <li style="--i:1"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only"><span lang="fr">Réussie : </span><span lang="en">Passed: </span></span></span><span class="flow-name">Silver</span><span class="flow-text"><span lang="fr">Construction</span><span lang="en">Build</span></span><span class="flow-time"><span lang="fr">données préparées</span><span lang="en">prepared data</span></span></li>
+          <li style="--i:2"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only"><span lang="fr">Réussie : </span><span lang="en">Passed: </span></span></span><span class="flow-name"><span lang="fr">Porte RC01</span><span lang="en">Gate RC01</span></span><span class="flow-text">Bronze = silver</span><span class="flow-time"><span lang="fr">3 mesures</span><span lang="en">3 measures</span></span></li>
+          <li style="--i:3"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only"><span lang="fr">Réussie : </span><span lang="en">Passed: </span></span></span><span class="flow-name">Gold</span><span class="flow-text"><span lang="fr">Tables d'analyse</span><span lang="en">Analysis tables</span></span><span class="flow-time"><span lang="fr">modèle en étoile</span><span lang="en">star schema</span></span></li>
+          <li style="--i:4"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only"><span lang="fr">Réussie : </span><span lang="en">Passed: </span></span></span><span class="flow-name"><span lang="fr">Porte RC02</span><span lang="en">Gate RC02</span></span><span class="flow-text">Silver = gold</span><span class="flow-time"><span lang="fr">3 mesures</span><span lang="en">3 measures</span></span></li>
+          <li style="--i:5"><span class="flow-dot"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.7 11.5 12.5 5"/></svg><span class="sr-only"><span lang="fr">Réussie : </span><span lang="en">Passed: </span></span></span><span class="flow-name"><span lang="fr">Bilan</span><span lang="en">Summary</span></span><span class="flow-text"><span lang="fr">Compte rendu</span><span lang="en">Run report</span></span><span class="flow-time"><span lang="fr">par mail</span><span lang="en">by email</span></span></li>
+        </ol>
+      </div>
+      <figcaption><span lang="fr">Résultat d'un run complet du DAG Airflow, planifié chaque jour à minuit. Si une porte qualité trouve un écart, la suite ne tourne pas et une alerte part par mail.</span><span lang="en">Result of a full run of the Airflow DAG, scheduled every day at midnight. If a quality gate finds a gap, the rest does not run and an email alert is sent.</span></figcaption>
+    </figure>
     <div class="prose">
       <section><h2><span lang="fr">Contexte</span><span lang="en">Context</span></h2><p><span lang="fr">La direction d'un réseau international de magasins de sport veut une vue complète de son activité. Le chiffre d'affaires consulté chaque matin peut être faussé par une livraison en retard ou en double, sans que rien ne le signale.</span><span lang="en">The management of an international network of sports stores wants a complete view of its business. The revenue checked every morning can be skewed by a late or duplicate delivery, without anything flagging it.</span></p></section>
       <section><h2><span lang="fr">Données</span><span lang="en">Data</span></h2><p><span lang="fr">30 000 tickets de caisse enregistrés entre 2023 et 2025 dans 18 pays : magasin, pays, devise, moyen de paiement, articles.</span><span lang="en">30,000 receipts recorded between 2023 and 2025 in 18 countries: store, country, currency, payment method, items.</span></p></section>
@@ -71,7 +88,7 @@
       <section class="takeaway"><h2><span lang="fr">Ce que j'en retiens</span><span lang="en">What I take away</span></h2><p><span lang="fr">Réessayer ne corrige pas un écart de données : les portes qualité n'ont aucun nouvel essai automatique. Et un rapport doit dire jusqu'à quelle date ses chiffres sont complets.</span><span lang="en">Retrying does not fix a data gap: the quality gates have no automatic retry. And a report must say up to which date its figures are complete.</span></p></section>
     </div>
     <nav class="next" aria-label="Projet suivant" data-i18n-attr="aria-label" data-fr="Projet suivant" data-en="Next project">
-      <a href="observatoire-population-mondiale.html"><span class="muted"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></span><span class="next-title"><span lang="fr">Observatoire de la population mondiale</span><span lang="en">World population observatory</span></span></a>
+      <a href="technology-spend-intelligence.html"><span class="muted"><span lang="fr">Projet suivant</span><span lang="en">Next project</span></span><span class="next-title">Technology Spend Intelligence</span></a>
     </nav>
   </div>
 </article>

@@ -365,6 +365,8 @@ html[data-theme="dark"] .bar3d { --c-top: #a9c6ee; --c-a: #7b9fd0; --c-b: #5a7db
 .skill-d { color: var(--muted); font-size: var(--t-s); }
 .skill-p { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--t-s); }
 .skill-p a { color: var(--ink-2); text-underline-offset: 3px; }
+.skill-a { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--t-s); color: var(--muted); }
+.skill-a a { color: var(--ink-2); text-underline-offset: 3px; }
 .timeline { list-style: none; margin: 0 0 var(--s5); padding: 0; border-left: 2px solid var(--line); }
 .timeline li { position: relative; display: grid; gap: 2px; padding: 0 0 var(--s5) var(--s5); }
 .timeline li::before { content: ""; position: absolute; left: -6px; top: .45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-2); }

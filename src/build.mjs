@@ -122,7 +122,7 @@ const home = `
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="hero-title">${esc(site.nom)}</h1>
-      <p class="hero-role">${L('Consultant senior BI & Data | Expert Qlik', 'Senior BI & Data consultant | Qlik expert')}</p>
+      <p class="hero-role">${L('Lead BI & Data | Agentic & Automation IA', 'Lead BI & Data | Agentic AI & Automation')}</p>
       <p class="hero-areas">Analytics Engineering · Data Engineering · Agentic AI</p>
     </div>
     <div class="hero-side">
@@ -215,9 +215,9 @@ const home = `
   <div class="wrap comp-grid">
     <div>
       <h2 id="comp-title">${L('Compétences', 'Skills')}</h2>
-      <p class="muted">${L('Chaque compétence renvoie aux projets qui la montrent.', 'Each skill links to the projects that show it.')}</p>
+      <p class="muted">${L('Chaque compétence renvoie aux projets qui la montrent et à mes articles LinkedIn.', 'Each skill links to the projects that show it and to my LinkedIn articles.')}</p>
       <dl class="skills">
-        ${competences.map(([k, d, ps], i) => `<div class="skill"><dt>${L(k, competencesEn[i][0])}</dt><dd><span class="skill-d">${L(d, competencesEn[i][1])}</span><span class="skill-p">${ps.map((s) => `<a href="projets/${s}.html">${L(bySlug[s].titre, en(bySlug[s]).titre)}</a>`).join('')}</span></dd></div>`).join('\n        ')}
+        ${competences.map(([k, d, ps, arts], i) => `<div class="skill"><dt>${L(k, competencesEn[i][0])}</dt><dd><span class="skill-d">${L(d, competencesEn[i][1])}</span><span class="skill-p">${ps.map((s) => `<a href="projets/${s}.html">${L(bySlug[s].titre, en(bySlug[s]).titre)}</a>`).join('')}</span>${arts ? `<span class="skill-a">${L('À lire :', 'Read (in French):')} ${arts.map(([t, u]) => `<a href="${u}" hreflang="fr" target="_blank" rel="noopener">${t}</a>`).join('')}</span>` : ''}</dd></div>`).join('\n        ')}
       </dl>
     </div>
     <div>

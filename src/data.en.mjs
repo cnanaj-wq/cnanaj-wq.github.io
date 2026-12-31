@@ -2,7 +2,7 @@
 // Any missing field falls back to French.
 
 export const siteEn = {
-  role: 'Senior BI & Data consultant, Qlik expert',
+  role: 'Lead BI & Data | Agentic AI & Automation',
   description: 'Portfolio of Cédric NANA, senior BI & Data consultant and Qlik expert: BI, data engineering and data quality projects, with live demos.',
 };
 
@@ -287,11 +287,25 @@ export const projetsEn = {
     retiens: "A conversion can look like correct Qlik, read very well and compute nothing. It's the convert, run, correct loop that takes you from 1 to 5 out of 5, not the conversion alone. Five expressions are not enough to conclude on a whole dashboard.",
   },
   'lab-sales-analysis': {
-    titre: 'Sales of a multi-country network',
+    titre: 'Lab Sales Analysis, sales data pipeline',
     question: 'Is the revenue checked every morning complete and free of duplicates?',
-    reponse: 'Two quality gates between layers: nothing incomplete reaches Power BI.',
+    reponse: 'An Airflow pipeline, from the JSON file to Power BI: two quality gates block any incomplete data.',
     legende: 'The Power BI report, overview.',
     chiffres: [['30,000', 'receipts'], ['18', 'countries, amounts in local currency'], ['12', 'business questions covered'], ['2', 'quality gates']],
+    chaine: {
+      titre: 'The pipeline, from file to report',
+      total: '30,000',
+      totalLib: 'receipts, identical in all three layers',
+      legende: 'Result of a full run of the Airflow DAG, scheduled every day at midnight. If a quality gate finds a gap, the rest does not run and an email alert is sent.',
+      etapes: [
+        ['Bronze', 'JSON loading', 'raw data'],
+        ['Silver', 'Build', 'prepared data'],
+        ['Gate RC01', 'Bronze = silver', '3 measures'],
+        ['Gold', 'Analysis tables', 'star schema'],
+        ['Gate RC02', 'Silver = gold', '3 measures'],
+        ['Summary', 'Run report', 'by email'],
+      ],
+    },
     contexte: 'The management of an international network of sports stores wants a complete view of its business. The revenue checked every morning can be skewed by a late or duplicate delivery, without anything flagging it.',
     donnees: '30,000 receipts recorded between 2023 and 2025 in 18 countries: store, country, currency, payment method, items.',
     demarche: [
@@ -601,16 +615,20 @@ export const mvpsEn = [
 export const competencesEn = [
   ['Qlik Sense and QlikView', 'Modelling, scripting, performance, administration and run support'],
   ['Power BI', 'Power Query, DAX, Deneb, star schema, publishing'],
+  ['CI/CD and DataOps', 'GitHub Actions, DEV to PROD promotion, blocking checks, automated tests'],
+  ['Optimisation and FinOps', 'BigQuery: partitions, materialised views, bytes read; Qlik Cloud costs and IT spend'],
+  ['Observability', 'Release, reload and pipeline monitoring, run history'],
   ['BI migration', 'QlikView, SAS and Spotfire to Qlik Sense, BI estate audit, non-regression'],
   ['Data quality', 'Quality gates, blocking checks, row-level evidence'],
-  ['Data engineering', 'Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, medallion architecture'],
+  ['Data engineering', 'Data pipelines, Airflow, DuckDB, PostgreSQL, BigQuery, Terraform, Docker, medallion architecture'],
   ['SQL', 'SQL Server, PostgreSQL, Oracle, DuckDB, BigQuery'],
   ['Python and models', 'Scoring, forecasting, simulation'],
-  ['AI applied to BI', 'Traced assistants, governed RAG, answer verification'],
+  ['AI applied to BI', 'Traced assistants, governed RAG, multi-LLM solutions with LiteLLM, answer verification'],
 ];
 
 export const parcoursEn = [
-  ['Since 2023', 'BI lead, Qlik Sense platform owner and run support', 'Galian-SMABTP, Paris', 'Two Qlik Sense migrations, SQL Server to PostgreSQL reporting, SAS decommissioning, reload monitoring.'],
+  ['Since 2023', 'BI lead, Qlik Sense platform owner and run support', 'Galian-SMABTP, Paris', 'Two Qlik Sense migrations, SQL Server to PostgreSQL reporting, SAS decommissioning. Claims, contracts, billing and finance applications. Reload monitoring, data lineage and reconciliation with DataGalaxy.'],
+  ['AI pilot within this assignment', 'Design of a multi-LLM solution for invoice reconciliation', 'Galian-SMABTP, Paris', 'Billing checks and anomaly detection with Python and LiteLLM: routing between models, model benchmarking, cost, quality and performance monitoring in Power BI.'],
   ['2023', 'Qlik Sense BI developer', 'Mercuria, Geneva', 'Reconciliation of two trading portfolios and monitoring dashboards.'],
   ['2022 – 2023', 'Qlik Sense BI expert and run support', 'BNP Paribas Cardif, Nanterre', '535-million-row applications optimised, platform migration, run support.'],
   ['2021 – 2022', 'Qlik Sense BI technical lead', 'Airbus, Toulouse', 'Reporting for the A320 to A380 programmes, SAFe agile.'],
