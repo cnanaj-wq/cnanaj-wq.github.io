@@ -19,6 +19,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 - Liens morts retirés : démo et dépôt de l'Observatoire de la population mondiale ; l'Assistant documentaire gouverné renvoie vers le site du projet.
 
 ### Ajouté
+- Fiche Enterprise BI Discovery : démo interactive en ligne, l'impact de la suppression d'une table sur 36 tables et vues.
 - Fiche BI Agent Investigator : démo interactive en ligne, douze mois de ventes à examiner avec les preuves de chaque constat.
 - Fiche Pipeline Lens : démo interactive en ligne, 20 exécutions Airflow avec les lignes lues, écartées et chargées.
 - Fiche Qlik Reload Monitor : démo interactive en ligne, trois rechargements simulés à suivre seconde par seconde.

@@ -293,6 +293,7 @@ export const projets = [
     reponse: 'Un audit automatisé : inventaire des métadonnées, dépendances, analyse d\'impact et historique des traitements, avant toute migration.',
     tags: ['Python', 'BigQuery', 'SQL'],
     code: gh('enterprise-bi-discovery'),
+    demo: pages('enterprise-bi-discovery'),
     image: 'enterprise-bi-discovery.jpg',
     legende: 'L\'architecture : collecte, modèle commun de métadonnées, lineage et suivi des traitements, puis restitution.',
     chiffres: [
