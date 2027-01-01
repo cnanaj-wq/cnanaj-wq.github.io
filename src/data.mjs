@@ -25,12 +25,12 @@ export const projets = [
     code: gh('aws-hr-data-governance'),
     demo: pages('aws-hr-data-governance'),
     image: 'aws-hr-data-governance.jpg',
-    legende: 'L\'écran Executive Overview dans QuickSight. Les six écrans s\'agrandissent dans la démo en ligne. Données fictives.',
+    legende: 'L\'écran Executive Overview dans QuickSight. Les six écrans s\'agrandissent dans la démo en ligne, en français et en anglais. Données fictives.',
     chiffres: [
       ['1 802', 'lignes de paie fictives contrôlées'],
       ['5', 'règles, un seul code par ligne'],
       ['13', 'champs documentés, dont 11 classés « Restreint »'],
-      ['35', 'tests hors ligne, sans compte AWS'],
+      ['37', 'tests hors ligne, sans compte AWS'],
     ],
     contexte:
       "Un total de paie juste peut cacher deux erreurs. Un net trop élevé de 20 dans un département et trop faible de 20 dans un autre donnent un écart global de 0, alors qu'il reste 40 à examiner. Le contrôle doit donc se faire ligne par ligne, avant tout calcul.",
@@ -968,7 +968,9 @@ export const competences = [
     ['Qlik : de la CI/CD à l\'observabilité', 'https://www.linkedin.com/pulse/qlik-de-la-cicd-%C3%A0-lobservabilit%C3%A9-c%C3%A9dric-nana-yf3re/'],
   ]],
   ['Optimisation et FinOps', 'BigQuery : partitions, vues matérialisées, octets lus ; coûts Qlik Cloud et dépenses IT', ['bigquery-terraform', 'qlik-cloud-finops', 'technology-spend-intelligence']],
-  ['Observabilité', 'Suivi des livraisons, des rechargements et des pipelines, historique des exécutions', ['qlikview-ci-cd', 'qlik-cloud-finops', 'qlik-reload-monitor', 'pipeline-lens', 'lab-sales-analysis']],
+  ['Observabilité', 'Suivi des livraisons, des rechargements et des pipelines, historique des exécutions', ['qlikview-ci-cd', 'qlik-cloud-finops', 'qlik-reload-monitor', 'pipeline-lens', 'lab-sales-analysis'], [
+    ['Qlik : de la CI/CD à l\'observabilité', 'https://www.linkedin.com/pulse/qlik-de-la-cicd-%C3%A0-lobservabilit%C3%A9-c%C3%A9dric-nana-yf3re/'],
+  ]],
   ['Migration BI', 'QlikView, SAS et Spotfire vers Qlik Sense, audit du patrimoine, non-régression', ['enterprise-bi-discovery', 'migration-spotfire-qlik', 'mistral-conversion'], [
     ['Migration vers Qlik Cloud avec QAMT', 'https://www.linkedin.com/pulse/migration-vers-qlik-cloud-s%C3%A9curiser-la-continuit%C3%A9-m%C3%A9tier-c%C3%A9dric-nana-rdzje/'],
     ['Migrer un tableau de bord Spotfire vers Qlik Sense', 'https://www.linkedin.com/pulse/migrer-un-tableau-de-bord-spotfire-vers-qlik-sense-%C3%A0-la-c%C3%A9dric-nana-9z2ee/'],

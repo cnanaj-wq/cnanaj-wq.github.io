@@ -16,8 +16,8 @@ export const projetsEn = {
     titre: 'AWS HR Data Governance',
     question: 'Before presenting the payroll total to the executive committee, how do you check the figures and trace the source of a gap?',
     reponse: 'Five rules check every payroll row in Amazon Athena, AWS Glue documents the fields and QuickSight displays six screens.',
-    legende: 'The Executive Overview screen in QuickSight (in French). All six screens can be enlarged in the live demo. Fictional data.',
-    chiffres: [['1,802', 'fictional payroll rows checked'], ['5', 'rules, a single code per row'], ['13', 'documented fields, 11 of them classified as restricted'], ['35', 'offline tests, no AWS account needed']],
+    legende: 'The Executive Overview screen in QuickSight (in French). All six screens are also available in English in the live demo. Fictional data.',
+    chiffres: [['1,802', 'fictional payroll rows checked'], ['5', 'rules, a single code per row'], ['13', 'documented fields, 11 of them classified as restricted'], ['37', 'offline tests, no AWS account needed']],
     contexte: 'A correct payroll total can hide two errors. Net pay that is 20 too high in one department and 20 too low in another gives an overall gap of 0, while 40 still needs review. The check therefore has to be done row by row, before any calculation.',
     donnees: 'A fictional payroll batch: 1,802 rows, 154 departments and 13 fields. Amounts are in monetary units because the source currency is not confirmed.',
     demarche: [
